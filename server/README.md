@@ -12,7 +12,7 @@ In [Cloudflare](https://dash.cloudflare.com/?to=/:account/workers-and-pages) ope
 
 | Field | Value |
 |---|---|
-| Project name | `leafmind-ai` |
+| Project name | `leafmind` |
 | Build command | leave empty |
 | Deploy command | `npx wrangler deploy` |
 | Enable Preview Builds | off |
@@ -45,7 +45,7 @@ The limit in the Claude Console is your safety net. It works even if this server
 
 ## 3. Give the key to the server
 
-1. In Cloudflare open **Workers & Pages**, `leafmind-ai`, **Settings**.
+1. In Cloudflare open **Workers & Pages**, `leafmind`, **Settings**.
 2. Under **Variables and Secrets** press **Add**. This is not the list **Build variables and secrets** in the part **Build**: what stands there never reaches the running server.
 3. Choose the type **Secret**, enter the name `ANTHROPIC_API_KEY`, paste the key as the value, and press **Deploy**.
 
@@ -53,7 +53,7 @@ Later builds keep the key and all settings you type there.
 
 ## 4. Check it
 
-Your server has an address like `https://leafmind-ai.your-name.workers.dev`. It stands on the overview of the Worker. Open it with `/health` at the end:
+Your server has an address like `https://leafmind.your-name.workers.dev`. It stands on the overview of the Worker. Open it with `/health` at the end:
 
 - `"state":"live"` and `"free":{"open":true,...}`: visitors can use the AI.
 - `"state":"setup"`: something is missing or mistyped. `to_fix` names it.
@@ -66,7 +66,7 @@ Then put the address, without `/health` and without a slash at the end, into `co
 
 ## 5. Build only when the server changes
 
-By default each change of the website builds the server again. In Cloudflare open `leafmind-ai`, **Settings**, **Build**, **Build watch paths**, and enter `server/*` under **Include paths** in place of `*`. Leave **Exclude paths** empty. A push with 20 or more commits is still built, which does no harm.
+By default each change of the website builds the server again. In Cloudflare open `leafmind`, **Settings**, **Build**, **Build watch paths**, and enter `server/*` under **Include paths** in place of `*`. Leave **Exclude paths** empty. A push with 20 or more commits is still built, which does no harm.
 
 ## Turn it off
 
