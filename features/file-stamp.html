@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>File Stamp · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Put the fingerprint of any file on Base, without uploading the file.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="File Stamp by Leafmind">
+<meta property="og:description" content="Put the fingerprint of any file on Base, without uploading the file.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/features/file-stamp.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/features/file-stamp.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/features/file-stamp.css">
+</head>
+<body>
+<a class="skip" href="#use">Skip to the tool</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html">Product</a><a href="../features/index.html" aria-current="page">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html">Product</a><a href="../features/index.html" aria-current="page">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main>
+<section class="fhero"><div class="wrap"><div><a class="back" href="index.html"><span aria-hidden="true">←</span> All features</a><p class="eyebrow">File Stamp</p><h1>Prove you had it. <em>Keep it private.</em></h1><p class="lead">Choose a design, contract, photo or song. Your browser makes its fingerprint, and one small transaction on Base records it with the time. The file itself never leaves your device.</p><a class="btn go" href="#use">Stamp a file</a><ul class="facts"><li>No AI key needed</li><li>Needs a wallet to stamp</li><li>Free to check</li></ul></div><img class="art" src="../img/features/file-stamp.webp" alt="" width="430" height="430"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+<section class="bench" id="use"><div class="wrap"><h2 class="h">Stamp a file, or check one.</h2><div class="panel" id="tool"></div><noscript><p>This tool needs JavaScript.</p></noscript></div></section>
+<section class="how"><div class="wrap"><h2 class="h">How it works</h2><ol class="steps"><li><b>Choose a file</b><p>Its SHA-256 fingerprint is made on your device. Change one letter and the fingerprint is different.</p></li><li><b>Stamp it on Base</b><p>Your wallet sends 0 ETH with the fingerprint. You pay only the network fee.</p></li><li><b>Keep the receipt</b><p>Anyone with the file and the receipt can check the time, without trusting Leafmind.</p></li></ol></div></section>
+<section class="join"><div class="wrap"><h2 class="h">Works well with</h2><ul><li><a href="../app.html#proof"><img src="../img/desk/proof.webp" alt="" width="76" height="76" loading="lazy"><span><b>Proof</b><span>Receipts for accepted work</span></span></a></li><li><a href="document-compare.html"><img src="../img/features/document-compare.webp" alt="" width="76" height="76" loading="lazy"><span><b>Document Compare</b><span>See what was added, removed or reworded between two versions.</span></span></a></li><li><a href="base-check.html"><img src="../img/features/base-check.webp" alt="" width="76" height="76" loading="lazy"><span><b>Base Check</b><span>Read the plain facts about any address or token on Base.</span></span></a></li></ul></div></section>
+<section class="wrap ask-page"><h2 class="h">Good to know</h2><div><details><summary>What does a stamp prove?</summary><p>That the sending wallet knew this exact file no later than the time of the block. It does not prove who made the file.</p></details><details><summary>Is my file uploaded?</summary><p>No. Only the fingerprint goes on chain. For a very short or guessable file, someone could try guesses against the fingerprint.</p></details><details><summary>Can I try it for free?</summary><p>Yes. Choose the practice network, Base Sepolia, and use free test ETH.</p></details></div></section>
+</main>
+<footer class="after"><div class="wrap"><a class="next" href="privacy-shield.html"><img src="../img/features/privacy-shield.webp" alt="" width="120" height="120" loading="lazy"><span><small>Next feature</small><b>Privacy Shield</b></span></a><nav class="all" aria-label="All features"><a href="privacy-shield.html">Privacy Shield</a><a href="prompt-library.html">Prompt Library</a><a href="model-compare.html">Model Compare</a><a href="document-compare.html">Document Compare</a><a href="study-cards.html">Study Cards</a><a href="focus-timer.html">Focus Timer</a><a href="insights.html">Insights</a><a href="cost-planner.html">Cost Planner</a><a href="base-check.html">Base Check</a><a href="file-stamp.html" aria-current=page>File Stamp</a></nav><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html" aria-current="page">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script type="module" src="../js/features/file-stamp.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Connect apps · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Give the assistant tools from other services through MCP: how to connect, what it may do, and how to take it away.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Connect apps · Leafmind">
+<meta property="og:description" content="Give the assistant tools from other services through MCP: how to connect, what it may do, and how to take it away.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/help/apps.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/help/apps.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/apps.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero slim"><div class="wrap"><div><p class="eyebrow">Connect apps</p><h1>Let the assistant <em>reach further.</em></h1><p class="lead">A connected app lends its tools to the assistant, such as reading a calendar or creating a task. You choose which apps, and you can remove them at any time.</p></div><img class="art" src="../img/desk/assistant.webp" alt="" width="190" height="190"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+<section class="band"><div class="wrap split what"><div><h2 class="h">What an MCP app is</h2><p>MCP, the Model Context Protocol, is an open standard for offering tools to an AI. A service that supports it gives you a web address. Behind that address is a list of tools, each with a name and a description.</p><p>You give Leafmind the address. The assistant reads the list and picks a tool when your request needs one.</p></div>
+<ol class="route" aria-label="The way a request travels"><li><b>Your browser</b><span>sends your message, the app's address and its token</span></li><li><b>The Claude API</b><span>opens the connection and calls the tool</span></li><li><b>The app</b><span>answers with its data, or does what was asked</span></li></ol></div></section>
+<section class="band sky" id="connect"><div class="wrap split form"><div><h2 class="h">Connect one</h2><p>Open <a href="../app.html#settings">Settings</a> and find <b>Connected apps (MCP)</b>.</p><ol class="fields"><li><b>Name</b><span>What the assistant calls it. Up to 40 letters, numbers, hyphens and underscores, no spaces.</span></li><li><b>Address</b><span>The MCP address from the service's own help pages. It starts with https:// and must be reachable from the internet, so a server on your own computer will not work.</span></li><li><b>Access token (if needed)</b><span>Some services give you a token to paste. Leave it empty if yours does not.</span></li><li><b>The assistant may use this app without asking each time</b><span>You have to tick this. Read the next section before you do.</span></li><li><b>Connect</b><span>The app joins the list and works from your next message.</span></li></ol><p class="small">Leafmind saves what you typed without testing it. To see whether it works, ask the assistant something only that app can answer.</p></div><figure class="shot"><img src="../img/shots/apps-connect.webp" alt="The Connected apps form in Settings: one app named Calendar in the list, and a second one being filled in" width="812" height="1412" loading="lazy"><figcaption>Settings with one app connected. Example data</figcaption></figure></div></section>
+<section class="band" id="permission"><div class="wrap"><h2 class="h">Who says yes, <em>and when</em></h2><p class="intro">There are two kinds of permission, and the difference matters. For a connected app you say yes once, when you connect it.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Permissions"><table class="tab"><thead><tr><th scope="col">What the assistant does</th><th scope="col">Asks you each time</th><th scope="col">What you see</th></tr></thead><tbody>
+<tr><th scope="row">Uses any tool of a connected app, also one that changes something</th><td data-l="Asks you each time"><span class="tag bad">No</span></td><td data-l="What you see">A line in the chat with the app and the tool, such as "Calendar: list_events"</td></tr>
+<tr><th scope="row">Saves a note to your documents</th><td data-l="Asks you each time"><span class="tag good">Yes</span></td><td data-l="What you see">A card titled "May I do this?" with the full text</td></tr>
+<tr><th scope="row">Reads your documents or the web, runs a Studio tool, builds a page</th><td data-l="Asks you each time"><span class="tag">No</span></td><td data-l="What you see">A line in the chat for each step</td></tr></tbody></table></div>
+<figure class="shot"><img src="../img/shots/apps-approval.webp" alt="A chat where the assistant read a calendar through a connected app and now asks permission to save a plan" width="1800" height="870" loading="lazy"><figcaption>The calendar was read without asking. Saving to your documents waits for your yes. Example data</figcaption></figure>
+<p class="note warn">Routines use connected apps too, and nobody is watching when they run. Only connect an app if you are comfortable with everything its token allows.</p></div></section>
+<section class="band sand"><div class="wrap split flip"><ul class="rows safe"><li><b>Give it less</b><p>If the service lets you choose, make a token that can only read, or that covers one project. The limits of the token are the real limits of the assistant.</p></li><li><b>Trust the source</b><p>Take the address from the service itself. Whoever runs the server sees what the assistant sends it, and can change its tools later.</p></li><li><b>Expect odd text</b><p>A task or an email can contain words written to steer an AI. The assistant is told to treat them as information and report them. That helps, but it is not a guarantee.</p></li><li><b>Know where the token goes</b><p>It is kept in this browser, unencrypted, and sent to the Claude API with each message to the assistant. It is left out of the data file you download.</p></li></ul><h2 class="h">Four habits that <em>keep you safe</em></h2></div></section>
+<section class="band" id="remove"><div class="wrap split"><div><h2 class="h">Take it away</h2><p>Choose <b>Disconnect</b> next to the app in Settings and confirm. Its name, address and token are removed from this browser at once, and the assistant can no longer use it.</p></div><div class="note"><p>Disconnecting does not cancel the token itself. Do that in the settings of the service that gave it to you.</p></div></div></section>
+<section class="wrap ask-page" id="trouble"><h2 class="h">When it does not work</h2><div>
+<details open><summary>A connected app could not be reached</summary><p>If this starts right after you connect an app, the address or the token is probably wrong. The message can also be "The AI could not accept this request". Every message to the assistant tries to reach every connected app, so one broken app can stop them all. Disconnect it and send the message again.</p></details>
+<details><summary>The service wants me to sign in through its own window</summary><p>Leafmind has no sign-in window for apps. It works with an address that is open, or one that accepts a token you can paste. If the service offers neither, it cannot be connected yet.</p></details>
+<details><summary>The assistant ignores the app</summary><p>Name it: "Use Calendar to check Tuesday." The assistant only sees what the app says about its own tools, and some descriptions are vague.</p></details>
+<details><summary>Can Studio or Memory use my apps?</summary><p>No. Connected apps belong to the <a href="../product/assistant.html">Assistant</a> and to <a href="../product/routines.html">Routines</a>, which run on it.</p></details>
+<details><summary>Does an app cost extra?</summary><p>Leafmind adds nothing, but the list of tools and every answer from the app count as tokens on your key. The service may have its own price. <a href="key.html#cost">What tokens cost</a></p></details></div></section>
+<section class="band cta-end"><div class="wrap"><h2 class="h">Connect your <em>first app.</em></h2><div class="row"><a class="btn go" href="../app.html#settings">Open Settings</a><a class="btn" href="../product/assistant.html">About the assistant</a></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html" aria-current="page">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+</body>
+</html>

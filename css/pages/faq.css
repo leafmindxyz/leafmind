@@ -1,0 +1,5 @@
+.sift{background:#e9f1f9;border-bottom:1px solid #cfdbe8;padding:22px 0}.sift .wrap{display:grid;grid-template-columns:minmax(220px,330px) minmax(0,1fr) auto;gap:16px 24px;align-items:end}.sift label{margin:0 0 6px}.sift input{min-height:46px}.sift #n{min-height:44px;display:flex;align-items:center;white-space:nowrap}
+#qa{padding:clamp(20px,3vw,44px) 0}#qa .ask-page{padding:clamp(26px,3.4vw,48px) 0}#qa .h{font-size:clamp(28px,2.7vw,38px)}#qa details[id],#qa section{scroll-margin-top:88px}#qa details:target>summary{color:var(--blue)}#qa summary{padding:8px 0;line-height:1.35}
+.none{padding:64px 0}.none p{margin:8px 0 18px}.band p{color:#28324c;font-size:18px;max-width:54ch}.go-check{margin-top:22px!important}
+@media(max-width:1100px){.sift .wrap{grid-template-columns:minmax(0,1fr) auto}.sift .seg{grid-column:1/-1;grid-row:2}}
+@media(max-width:620px){.sift .seg{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:3px 20px}.sift .seg button{white-space:nowrap;flex:none}}

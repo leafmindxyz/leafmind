@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Leafmind</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leafmind">
+<meta property="og:description" content="Everyday AI tools that learn from your corrections, with proof of the work you accepted on Base.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/app.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/app.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Everyday AI tools that learn from your corrections, with proof of the work you accepted on Base.">
+<meta name="theme-color" content="#3f73b0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leafmind">
+<meta name="application-name" content="Leafmind">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/studio.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('leafmind-theme') || 'day'; } catch { document.documentElement.dataset.theme = 'day'; }</script>
+</head>
+<body data-view="home">
+<a class="skip" href="#view" data-act="skip">Skip to content</a>
+<div class="sky" aria-hidden="true"><img src="img/desk/clouds.webp" alt=""></div>
+<div class="win">
+  <header class="menu"><a class="logo" href="#home"><img src="logo.svg" alt="" width="30" height="23"><b>Leafmind</b></a>
+    <nav aria-label="Menu" id="nav"></nav>
+    <div class="foot"><button id="join" type="button" data-act="join">Connect wallet</button><button id="tidy" type="button" data-act="tidy" hidden>Tidy up the desk</button><a href="index.html">Website</a><a href="help/index.html">Help</a>
+      <p id="meter"></p><time id="clock"></time><p class="note">AI can be wrong. Check anything important.</p></div></header>
+  <div class="screen"><div id="notice" role="status"></div><main id="view" tabindex="-1"><p class="step" style="padding:32px">Opening your desk</p><noscript><p>Leafmind needs JavaScript.</p></noscript></main></div>
+</div>
+<div id="toast" role="status"></div>
+<div id="told" class="vh" role="status"></div>
+<script src="js/vendor/marked.js" defer></script>
+<script src="js/vendor/purify.js" defer></script>
+<script src="js/vendor/anthropic.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Journal · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One private page a day with a question, a photo and your own words, kept in your browser. Days are UTC days.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Journal · Leafmind">
+<meta property="og:description" content="One private page a day with a question, a photo and your own words, kept in your browser. Days are UTC days.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/product/journal.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/product/journal.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/journal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero slim"><div class="wrap"><div><p class="eyebrow">Journal</p><h1>One page a day, <em>and it stays yours.</em></h1><p class="lead">A question to start from, room for a photo, and lines to write on. The AI does not read it unless you hand it over.</p></div><img class="art" src="../img/desk/journal.webp" alt="" width="190" height="190"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+
+<section class="bench desk-top"><div class="wrap"><h2 class="vh">Try a page</h2><div class="jbook"><div class="jleaf left"><div class="jdate" id="jdate"></div><div class="jphoto"><img id="jart" width="1200" height="800" src="../img/island-1280.webp" alt=""><span>Your photo goes here</span></div><div class="jweek" id="jweek" role="group" aria-label="Days of this week, UTC"></div></div><i class="jring" style="top:9%"></i><i class="jring" style="top:49%"></i><i class="jring" style="top:89%"></i>
+<div class="jleaf"><div class="jask"><span class="small">Something to think about</span><p id="jq" aria-live="polite">What went better today than you expected?</p><button type="button" id="jnext" aria-label="Another question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg></button></div><label class="vh" for="jtext">Try writing a line</label><textarea id="jtext" maxlength="2000" placeholder="Try a line here. This page does not save it."></textarea></div></div><p class="small under">A page to try, built like the one in the app. What you type here is gone when you leave. <a href="../app.html#journal">Open the real one</a></p></div></section>
+
+<section class="band"><div class="wrap split words"><div><h2 class="h">Help with the first line, then silence</h2></div><div class="says2"><p>There are fourteen questions, one after the other, a new one each day. If today's does not suit you, ask for another or ignore it. The question is saved with your entry, so an old page still makes sense later.</p><p>There is no save button. The page is stored about half a second after you stop typing. If you clear everything on it, the page is gone too.</p><p>No reminders, and no suggestions while you write.</p></div></div></section>
+
+<section class="band sand"><div class="wrap split kept"><figure class="shot"><img src="../img/shots/journal-page.webp" width="882" height="1692" loading="lazy" alt="The writing page of the Journal screen, with the question Who helped you lately, a short entry in italic letters, the place Kitchen table, and the links Talk it through and Add to Memory"><figcaption>A page in the app. Example data.</figcaption></figure><div><h2 class="h">What a page can hold</h2><ul class="rows notes"><li><b>A photo for the day</b><p>One per page. It is made smaller, at most 1,400 pixels on the long side, and saved as a new picture. Location and camera details in the original file are not carried over.</p></li><li><b>Where you were</b><p>A short line of up to 120 characters, typed by you. Leafmind never asks for your location.</p></li><li><b>Room to write</b><p>Up to 100,000 characters a day.</p></li><li><b>Going back</b><p>The strip lists your 60 latest pages. Choose Older for the rest. You can also fill in earlier days of the week you are looking at. Days ahead stay closed.</p></li></ul></div></div></section>
+
+<section class="band"><div class="wrap split streak"><div><h2 class="h">Days in a row</h2><p>The count goes back from today until the first empty day. If today is still empty it starts from yesterday, so you keep it until the day is over.</p><p>A day here is a UTC day. It turns at 00:00 UTC for everyone, which may be in the middle of your afternoon or morning. If you write late, check the date at the top of the page.</p></div><div class="panel pad"><h3>Mark the days you wrote</h3><div class="days10" id="days10" role="group" aria-label="The last ten days, UTC"></div><p class="count" id="count" aria-live="polite"></p><p class="small" id="why"></p></div></div></section>
+
+<section class="band ink"><div class="wrap"><h2 class="h">Private until <em>you press a button</em></h2><div class="doors"><div><h3>Talk it through</h3><p>Puts the question and your text into the assistant's message box. Nothing goes to the Claude API until you choose Send, and you can edit it first.</p></div><div><h3>Add to Memory</h3><p>Copies the question and text to your documents, named after the date. From then on the assistant can find it. The photo and place stay behind. Adding the same day again replaces the first copy.</p></div><div><h3>Neither</h3><p>The page stays in this browser. It is not encrypted, so someone who can use your browser profile can read it. Use Download my data in Settings before you clear the browser or change computers.</p></div></div></div></section>
+
+<section class="band cta-end"><div class="wrap"><h2 class="h">One line <em>is enough to start.</em></h2><div class="row"><a class="btn go" href="../app.html#journal">Write today's page</a><a class="btn" href="memory.html">See how Memory works</a></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html" aria-current="page">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/journal.js"></script>
+</body>
+</html>

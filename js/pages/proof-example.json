@@ -1,0 +1,18 @@
+{
+  "leafmind": 1,
+  "receipt": {
+    "v": 1,
+    "id": "5a6ea74c-0edb-4b78-9546-4d06e6a4288b",
+    "tool": "read-letter",
+    "playbook": "578ec9ff6f602b701dbfc87882808797295108c9ee9699b3773d53cc3d172943",
+    "playbookVersion": 1,
+    "model": "example text, no AI model was used",
+    "edited": false,
+    "input": "3c384e109e2d1ba96856074b4c6483f8469e04f499931cd3072514df748155da",
+    "output": "b552dfe53ac0abe42364374ae368aacff1155d94a695ae4ba0ce9e3dcc34418d",
+    "acceptedAt": "2026-12-23T18:38:37.921Z"
+  },
+  "salt": "579fd67b374ca26122b75e60fe9c5df7",
+  "input": "{\"letter\":\"Dear customer, your heating contract runs until 31 March 2027. It renews for twelve months unless you cancel in writing by 31 January 2027.\",\"question\":\"Can I still cancel?\"}",
+  "output": "Yes. Your contract ends on 31 March 2027, and it renews for twelve months unless you cancel in writing.\n\nWhat to do: send a letter or email by 31 January 2027 and ask for a confirmation."
+}

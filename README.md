@@ -1,0 +1,262 @@
+<p align="center">
+  <a href="https://leafmind.xyz"><img src="docs/images/banner.webp" alt="Leafmind. Grow intelligence on your own soil." width="100%"></a>
+</p>
+
+<h1 align="center">Leafmind</h1>
+
+<p align="center">
+  <b>AI tools that learn from your corrections, with proof of your work on Base.</b><br>
+  One desk for everyday work. Your own AI key. Your data in your own browser.
+</p>
+
+<p align="center">
+  <a href="https://leafmind.xyz"><img src="https://img.shields.io/badge/Website-leafmind.xyz-0A1A33?style=flat-square" alt="Website"></a>
+  <a href="https://x.com/leafmindxyz"><img src="https://img.shields.io/badge/X-@leafmindxyz-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
+  <img src="https://img.shields.io/badge/Built_on-Base-0052FF?style=flat-square" alt="Built on Base">
+  <img src="https://img.shields.io/badge/AI-Claude-D92D10?style=flat-square" alt="Runs on Claude">
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-2E7D32?style=flat-square" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#the-desk">The desk</a> ·
+  <a href="#ten-focused-tools">Tools</a> ·
+  <a href="#how-it-learns">Learning</a> ·
+  <a href="#proof-on-base">Proof</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#deployment">Deployment</a>
+</p>
+
+## Overview
+
+Most AI tools forget what you told them yesterday. Leafmind keeps your corrections, turns them into better instructions, and tests those instructions before it uses them. When you accept an answer, you get a receipt that you can seal on Base.
+
+| What | How it works |
+|---|---|
+| **Learns from you** | Correct an answer and it becomes a lesson. A new version of a tool must beat the old one on lessons it has not seen. |
+| **Stays with you** | No account and no Leafmind server. Your work is saved in your browser, and you can download all of it. |
+| **Runs on your key** | Requests go from your browser straight to the Claude API. You see an estimate of what you spent each day. |
+| **Proves your work** | One transaction of 0 ETH on Base seals a whole batch of receipts. Anyone can check a proof file for free. |
+
+<p align="center"><img src="docs/images/site-home.webp" alt="The Leafmind website" width="100%"></p>
+
+## The desk
+
+<p align="center"><img src="docs/images/desk.webp" alt="The Leafmind desk with ten screens" width="100%"></p>
+
+| Screen | What you do there |
+|---|---|
+| **Assistant** | Hand over a task. It uses your tools, your documents, the web and the apps you connect. |
+| **Studio** | Eleven ready-made tools, from checking a suspicious message to turning meeting notes into actions. Add your own by describing the job. |
+| **Build** | Describe a web page and get working code with a live preview and version history. |
+| **Memory** | Add PDF and text files, then ask questions. Quoted sources open next to the answer. |
+| **Journal** | One page a day with a question to start from. |
+| **Routines** | Tasks that run on a schedule while the app is open. |
+| **Evolve** | See the lessons, exams and versions of each tool. |
+| **Proof** | Receipts, seals and proof files. |
+| **Desk and Settings** | Themes, your AI key, connected apps, your wallet, backup and restore. |
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/assistant.webp" alt="The assistant asks before it saves a note"><br><b>Assistant.</b> Asks before it adds anything to your documents.</td>
+    <td width="50%" valign="top"><img src="docs/images/studio.webp" alt="A Studio tool checks a suspicious message"><br><b>Studio.</b> Checks a suspicious message and lists the warning signs.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/images/build.webp" alt="A page made in Build"><br><b>Build.</b> A page from a sentence, shown in a closed frame.</td>
+    <td valign="top"><img src="docs/images/memory.webp" alt="An answer with its source in Memory"><br><b>Memory.</b> Answers from your own files, with the exact words.</td>
+  </tr>
+</table>
+
+## Ten focused tools
+
+Each one has its own page and does one job. Nine of them do their main job without an AI key. Model Compare needs one.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="20%"><img src="img/features/privacy-shield.webp" width="96" alt=""><br><b>Privacy Shield</b><br><sub>Replaces personal details with labels, and puts them back</sub></td>
+    <td align="center" valign="top" width="20%"><img src="img/features/prompt-library.webp" width="96" alt=""><br><b>Prompt Library</b><br><sub>Saves prompts with blanks to fill in</sub></td>
+    <td align="center" valign="top" width="20%"><img src="img/features/model-compare.webp" width="96" alt=""><br><b>Model Compare</b><br><sub>Asks two Claude models the same question</sub></td>
+    <td align="center" valign="top" width="20%"><img src="img/features/document-compare.webp" width="96" alt=""><br><b>Document Compare</b><br><sub>Marks every change between two versions</sub></td>
+    <td align="center" valign="top" width="20%"><img src="img/features/study-cards.webp" width="96" alt=""><br><b>Study Cards</b><br><sub>Flashcards with a review schedule</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="img/features/focus-timer.webp" width="96" alt=""><br><b>Focus Timer</b><br><sub>Work sessions and a weekly record</sub></td>
+    <td align="center" valign="top"><img src="img/features/insights.webp" width="96" alt=""><br><b>Insights</b><br><sub>Cost, corrections and progress</sub></td>
+    <td align="center" valign="top"><img src="img/features/cost-planner.webp" width="96" alt=""><br><b>Cost Planner</b><br><sub>Estimates a job on each model</sub></td>
+    <td align="center" valign="top"><img src="img/features/base-check.webp" width="96" alt=""><br><b>Base Check</b><br><sub>Reads the facts about an address on Base</sub></td>
+    <td align="center" valign="top"><img src="img/features/file-stamp.webp" width="96" alt=""><br><b>File Stamp</b><br><sub>Puts the fingerprint of a file on Base</sub></td>
+  </tr>
+</table>
+
+## How it learns
+
+<p align="center"><img src="docs/images/learning.webp" alt="A tool that passed its exam" width="100%"></p>
+
+```mermaid
+flowchart TB
+  A[You correct an answer] --> B[Lesson]
+  B --> C{Four lessons?}
+  C -- not yet --> A
+  C -- yes, learn --> D[New instructions]
+  D --> E[Exam on unseen lessons]
+  E -- better --> F[New version goes live]
+  E -- not better --> G[Old version stays]
+```
+
+- Learning starts when you press **Learn now**, or by itself after every four new lessons if you turn that on.
+- Lessons are split in two: up to six recent ones to study, and up to four recent ones kept for the exam.
+- The grader does not know which version wrote an answer.
+- A new version wins only if its average is higher and no exam question got worse.
+- Every version stays in the list, and you can switch back at any time.
+
+## Proof on Base
+
+<p align="center"><img src="docs/images/proof.webp" alt="Receipts waiting to be sealed" width="100%"></p>
+
+```mermaid
+flowchart TB
+  A[Accepted answers] --> B[Salted SHA-256 receipts]
+  B --> C[Merkle tree]
+  C --> D[0 ETH transaction on Base]
+  D --> E[Proof file]
+  E --> F[Anyone checks it in a browser]
+```
+
+| Part | Value |
+|---|---|
+| Network | Base (`8453`), with Base Sepolia (`84532`) for practice |
+| Recipient | `0x000000000000000000000000000000000000dEaD` |
+| Value | 0 ETH. The wallet pays only the network fee. |
+| Data | `LEAFM1`, then the 32-byte Merkle root, then the number of receipts as 4 bytes |
+| Contract | None |
+
+Only fingerprints go on chain, never your text. A proof shows that a wallet had an exact text no later than the time of the block. Checking one needs no key, no wallet and no account.
+
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph Browser["Your browser"]
+    UI[Website and app] --> Store[(IndexedDB)]
+    UI --> Frame[Closed preview frame]
+    UI --> Wallet[Your wallet]
+  end
+  UI -- your key --> Claude[Claude API]
+  Claude --> MCP[Apps you connect over MCP]
+  UI -- read only --> RPC[Public Base servers]
+  Wallet -- seal --> Base[(Base)]
+```
+
+- **Static.** Plain HTML, CSS and JavaScript modules. No framework, no build step and no backend.
+- **Strict by default.** A Content Security Policy limits scripts to the files of this site and calls to the Claude API and the listed Base servers.
+- **Isolated previews.** Pages written by AI run in a frame with no network, no storage and no access to the app.
+- **Steady under load.** Several Base servers per network, saves that merge between tabs, and routines that run in one tab only.
+
+<details>
+<summary><b>Project structure</b></summary>
+
+<br>
+
+```text
+leafmind/
+├── index.html          Website
+├── app.html            The app
+├── preview.html        Closed frame for pages made in Build
+├── config.js           Domain, links, contract address, contact
+├── product/            One page for each part of the product
+├── features/           The ten tools
+├── help/               Getting started, AI key, apps, questions, security
+├── legal/              Privacy and terms
+├── css/                Styles
+├── fonts/              Mona Sans and Source Serif 4
+├── js/
+│   ├── app.js          Screens
+│   ├── engine.js       Running tools, lessons, exams, assistant, routines, seals
+│   ├── tools.js        The built-in Studio tools and their instructions
+│   ├── ai.js           Calls to the Claude API, models and prices
+│   ├── proof.js        Receipts, Merkle tree and Base
+│   ├── wallet.js       Finding and using a wallet
+│   ├── store.js        Saving in the browser
+│   ├── backup.js       Download and restore
+│   ├── features/       Code of the ten tools
+│   ├── pages/          Code of the product and help pages
+│   └── vendor/         Libraries
+├── img/                Artwork and screenshots
+├── docs/               Launch guide and README images
+└── tools/              launch.mjs, check.mjs and the rules they share
+```
+
+</details>
+
+## Quick start
+
+```bash
+python3 -m http.server 8000
+```
+
+Run it in the project folder and open http://localhost:8000. Any static file server works.
+
+To use the AI:
+
+1. Create an API key in the [Claude Console](https://platform.claude.com/).
+2. Open the app, go to **Settings** and add the key. It is kept in your browser.
+3. Open **Studio**, pick a tool and run it.
+
+Claude Opus 5.6, the default model, needs an API account with 30-day data retention. You can choose Sonnet or Haiku in Settings.
+
+## Configuration
+
+Everything you set is in [`config.js`](config.js).
+
+| Value | Purpose |
+|---|---|
+| `domain` | Web address, used for link previews, canonical links and the sitemap |
+| `x` | X profile |
+| `github` | Repository |
+| `ca` | Token contract address |
+| `operator` | Name shown in Privacy and Terms |
+| `email` | Public contact address |
+
+Then write the values into the pages and check the result. Both commands need Node.js 20 or newer and install nothing.
+
+```bash
+node tools/launch.mjs
+```
+
+```bash
+node tools/check.mjs
+```
+
+## Deployment
+
+The folder is the site. There is no build command, and the output directory is the root of the repository.
+
+| Host | Settings used |
+|---|---|
+| Vercel | `vercel.json` |
+| Netlify | `_headers`, `_redirects` |
+| Cloudflare Pages | `_headers`, `_redirects` |
+| GitHub Pages | `.nojekyll`, and the security policy inside each page |
+
+The full steps are in the [launch guide](docs/LAUNCH.md).
+
+## Technology
+
+| Area | Used |
+|---|---|
+| AI | Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5 through the Anthropic TypeScript SDK, with MCP for connected apps |
+| Chain | Base, EIP-1193 and EIP-6963 wallets, JSON-RPC |
+| Storage | IndexedDB, with Web Locks and BroadcastChannel between tabs |
+| Documents | PDF.js, Marked, DOMPurify |
+| Type | Mona Sans and Source Serif 4 |
+
+## Security
+
+The key stays in the visitor's browser and is sent only to the Claude API. The [security page](https://leafmind.xyz/help/security.html) lists what is stored, where data goes and how to remove it.
+
+To report a problem, message [@leafmindxyz](https://x.com/leafmindxyz) on X and ask for a private channel. Please do not post details in public.
+
+## License
+
+[MIT](LICENSE.txt). Based on [Grove](https://github.com/charles-grove/grove). Libraries, fonts and logos are listed in [third-party notices](THIRD-PARTY-NOTICES.txt).

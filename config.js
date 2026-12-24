@@ -1,0 +1,10 @@
+// The only file you need to edit to launch. Leave a value empty until you have it.
+// Keep the quotes and the comma. After each change, run: node tools/launch.mjs
+window.SITE = {
+  domain: 'leafmind.xyz',   // your web address, for example example.com
+  x: 'https://x.com/leafmindxyz', // full link to your X profile, for example https://x.com/yourname
+  github: 'https://github.com/leafmindxyz/leafmind', // full link to your repository, for example https://github.com/you/leafmind
+  ca: '',       // token contract address, 0x followed by 40 characters
+  operator: '', // the person or company that runs this site, shown in Privacy and Terms
+  email: '',    // public contact address, shown on Help, Privacy and Terms
+};

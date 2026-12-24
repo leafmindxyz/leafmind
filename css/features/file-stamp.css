@@ -1,0 +1,7 @@
+.msg:empty{display:none}.msg{margin:10px 0}.gap{margin-top:18px}.lab{font-weight:600;margin:24px 0 8px}.two h2+.small{margin-top:4px}.two .net{margin-bottom:16px}.two .net button{flex:1 1 200px}
+.drop{margin:12px 0;min-height:76px;display:grid;place-items:center;border-radius:var(--r)}.drop:has(input:disabled){opacity:.55;cursor:not-allowed}
+.fp{border:1px solid var(--line);border-radius:var(--r);background:#fff;margin:12px 0 4px}.fp div{padding:10px 14px}.fp div+div{border-top:1px solid var(--line)}.fp dt{font-size:14px;color:var(--soft)}.fp dd{overflow-wrap:anywhere}
+.dots{list-style:disc;padding:12px 0 6px 1.2em}.dots li+li{margin-top:6px}.ver.gap{border-bottom:1px solid var(--line)}.ver summary{min-height:44px;display:flex;align-items:center;padding:0}.ver{padding:4px 0}.ver summary::before{content:"+";width:22px;color:var(--blue)}.ver[open] summary::before{content:"–"}
+.checks{overflow-wrap:anywhere}.checks li{font-size:15px}.judge{overflow-wrap:anywhere}.judge p{margin-top:6px}.judge h3{font-size:18px}.judge:focus{outline:0}.step{overflow-wrap:anywhere}.step::before{flex:none}
+.mine{border-top:1px solid var(--line)}.mine .list p{margin-top:2px}.mine .step{margin-top:6px}
+@media(max-width:700px){.mine .list li{flex-direction:column;align-items:stretch;gap:4px}.mine .list .row{gap:4px 20px}}

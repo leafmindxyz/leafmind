@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>Preview frame</title>
+<meta name="robots" content="noindex">
+<script>
+/* Shows one page written by the AI. Works only in a closed frame of this site, where it cannot reach Leafmind. */
+if (self.origin === 'null' && parent !== self) {
+  addEventListener('message', e => { if (e.source === parent && e.origin === location.origin && typeof e.data?.page === 'string') {
+    document.open(); addEventListener('submit', e => e.preventDefault()); // forms are blocked anyway, and this keeps the page on screen
+    document.write(e.data.page); document.close();
+  } });
+  parent.postMessage({ leafmind: 'ready' }, '*');
+}
+</script>
+</head>
+<body></body>
+</html>

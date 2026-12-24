@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Your AI key · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to get a Claude API key, what it costs, how to limit the spending and what each error means.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your AI key · Leafmind">
+<meta property="og:description" content="How to get a Claude API key, what it costs, how to limit the spending and what each error means.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/help/key.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/help/key.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/key.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero slim"><div class="wrap"><div><p class="eyebrow">Your AI key</p><h1>One key, <em>on your account.</em></h1><p class="lead">Leafmind has no AI account of its own. You bring a Claude API key, Anthropic bills you for what you use, and you can switch the key off at any time.</p></div><img class="art" src="../img/desk/settings.webp" alt="" width="190" height="190"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+<div class="wrap doc"><nav class="toc" aria-label="On this page"><b>On this page</b><a href="#get">Get a key</a><a href="#credits">Add credits</a><a href="#retention">Data retention</a><a href="#model">Choose a model</a><a href="#cost">What it costs</a><a href="#limit">Set a spending limit</a><a href="#remove">Remove or revoke</a><a href="#errors">Error messages</a></nav>
+<div class="prose">
+<section id="get"><h2>Get a key</h2><p>Keys are made in the Claude Console, which is separate from the Claude chat app.</p>
+<ol class="todo"><li>Sign in or create an account at <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.</li><li>Open the <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">API keys page</a> and choose <b>Create key</b>. If the window first offers other ways to connect, choose <b>Somewhere else</b>.</li><li>Name it, for example "Leafmind". Under <b>Expires</b>, pick how long it should last. You cannot change that later.</li><li>Under <b>Scope</b>, choose one workspace. A key for the whole organization expects extra information that Leafmind does not send. If there is a <b>Linked account</b> field, choose your own name.</li><li>Copy the key. The Console shows it in full only once.</li><li>In Leafmind, open <a href="../app.html#settings">Settings</a>, paste it into <b>Claude API key</b> and press <b>Save and test</b>.</li></ol>
+<p class="note">If <b>Create key</b> is missing or greyed out, your role may not allow it, or an admin turned off new keys. An admin of your organization can change both.</p>
+<p class="small">These steps follow <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">Anthropic's own guide</a>, read on 23 December 2026 UTC. If the Console looks different, trust the guide.</p></section>
+<section id="credits"><h2>Add credits</h2><p>The API is prepaid for most accounts. On the Billing page of the Console, choose <b>Buy credits</b>. They work at once, expire one year after you buy them and cannot be refunded, so start small.</p><p>API use is billed separately from a Claude plan. Some plans include monthly API credits once you link them to a Console account. Anthropic explains this in <a href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage" target="_blank" rel="noopener">how to pay for API usage</a>.</p>
+<p>Auto-reload is a separate setting there. While it is on, the Console buys more credits whenever your balance runs low.</p></section>
+<section id="retention"><h2>Data retention</h2><p>The default model, Claude Opus 5.6, needs an API account with 30-day data retention. An account with standard settings already meets this.</p><p>If your organization has a zero data retention or HIPAA arrangement, Leafmind will probably not work with its key. Anthropic blocks requests that come straight from a browser for such accounts, whichever model you choose, and no Console setting overrides that. Use a key from an organization without that arrangement. Anthropic lists the rules in <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" target="_blank" rel="noopener">API and data retention</a>.</p></section>
+<section id="model"><h2>Choose a model</h2><p>One choice in Settings covers the whole app, except Model Compare, where you pick two. Change it in the <b>Model</b> list and press <b>Save and test</b>; the key box can stay empty.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Model prices"><table class="tab" id="prices"><thead><tr><th scope="col">Model</th><th scope="col" class="num">Reads, per 1M tokens</th><th scope="col" class="num">Writes, per 1M tokens</th></tr></thead><tbody></tbody></table></div>
+<p class="small">List prices in US dollars, as built into this version of Leafmind. For Haiku 5.5, a request that reads more than 100,000 tokens costs $0.50 and $2.50. Check <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> for today's prices.</p>
+<p>Start with the default. If the answers are good and the bill matters, ask two models the same thing in <a href="../features/model-compare.html">Model Compare</a> and keep the cheaper one if you cannot tell them apart.</p><p>When Opus or Sonnet declines a request for safety reasons, the Claude API may retry it on another Claude model. The receipt names the model that answered.</p></section>
+<section id="cost"><h2>What it costs</h2><p>You pay for tokens, which are pieces of words. In English, 1,000 tokens is very roughly 550 words. The model's own thinking counts as writing.</p>
+<div class="calc" id="calc"><p class="tag">Example sizes, change them</p><div class="seg" role="group" aria-label="Example job"></div><div class="cols2"><div><label for="tin">Tokens it reads</label><input type="number" id="tin" min="0" max="1000000" step="100" inputmode="numeric"></div><div><label for="tout">Tokens it writes</label><input type="number" id="tout" min="0" max="128000" step="100" inputmode="numeric"></div></div><div class="stats" id="sums" aria-live="polite"></div><p class="small" id="hint"></p></div>
+<ul><li>A web search by the assistant adds $0.01 each.</li><li>A long chat costs more per message, because the whole chat is read again each time. A new topic is cheaper in a new chat.</li><li>One learning round in Evolve makes about 11 calls with four lessons. The screen shows the number before you start.</li><li>The app shows an estimate for today, counted per UTC day: at the bottom of the menu on a computer, at the top on a phone. The bill in the Console is what counts.</li></ul><p><a href="../features/cost-planner.html">Cost Planner</a> works out a month, with repeated input and a budget.</p></section>
+<section id="limit"><h2>Set a spending limit</h2><p>Leafmind cannot cap your bill. The Console can.</p><ol><li>Open <a href="https://platform.claude.com/spending/spend-limits" target="_blank" rel="noopener">Spend limits</a> in the Claude Console.</li><li>Next to <b>Monthly spend limit</b>, choose <b>Set limit</b> or <b>Adjust limit</b>.</li><li>Enter the most you want to spend in a month.</li></ol><p>A workspace can have its own lower limit on the same page, so a workspace just for Leafmind keeps it apart from other projects. When your limit is reached, requests fail until the next month or until you raise it. Keep auto-reload off if you want the credits you bought to be the end of it.</p></section>
+<section id="remove"><h2>Remove or revoke</h2><h3>Remove it from this browser</h3><p>Choose <b>Remove my key</b> in Settings. The key is deleted here and still works anywhere else you use it.</p><h3>Switch it off everywhere</h3><p>On the <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">API keys page</a>, <b>Disable</b> stops a key and can be undone. <b>Delete</b> is permanent. Do this first if you lost a device, or if somebody may have seen the key.</p><p class="note warn">The key sits in this browser unencrypted. Anyone who can use this browser profile could read it. <a href="security.html">More on security</a></p></section>
+<section id="errors"><h2>Error messages</h2><p>These are the messages Leafmind shows, with the usual causes.</p>
+<dl class="errs">
+<div><dt>No AI key is connected yet.</dt><dd>Add one in <a href="../app.html#settings">Settings</a>. If you had one, it was probably saved with <b>Remember on this device</b> turned off, and went away with the tab.</dd></div>
+<div><dt>That does not look like a Claude API key.</dt><dd>Nothing was sent. The text is too short or has a space in it. Copy the whole key again.</dd></div>
+<div><dt>The AI key was rejected. Check it in Settings.</dt><dd>The key is mistyped, expired, disabled or deleted. Look at its status in the Console, then make a new one if needed.</dd></div>
+<div><dt>This key is not allowed to do that. Check its workspace and role in the Claude Console.</dt><dd>The key works, but its owner may not use the API there. Ask an admin, or make a key in another workspace.</dd></div>
+<div><dt>This key covers a whole organization. Make a key for one workspace.</dt><dd>Create a new key and choose one workspace under <b>Scope</b>.</dd></div>
+<div><dt>Your key cannot use this model. Choose another one in Settings.</dt><dd>The workspace of the key may not have this model. Pick another in the <b>Model</b> list.</dd></div>
+<div><dt>Your Claude account does not allow requests from a browser.</dt><dd>A setting of your organization blocks them, for example zero data retention or HIPAA readiness. Leafmind runs in the browser, so it needs a key from an account without that block.</dd></div>
+<div><dt>The AI account is out of credits.</dt><dd>Buy credits in the Console and run it again. Nothing in Leafmind was lost.</dd></div>
+<div><dt>The AI is busy right now. Try again in a minute.</dt><dd>Too many requests in a short time, or the Claude API has more work than it can handle. Leafmind already tried again by itself.</dd></div>
+<div><dt>The AI could not accept this request. Try a shorter input.</dt><dd>Something in the request was refused. Try a shorter or simpler text, or a new chat.</dd></div>
+<div><dt>This is more text than the AI can read at once. Shorten it, or start a new chat.</dt><dd>One request can hold about 2.7 million characters, with the whole chat counted. Longer texts are stopped before they are sent.</dd></div>
+<div><dt>The AI could not read this picture. Try another one.</dt><dd>The file may be damaged. Save it again as JPEG or PNG.</dd></div>
+<div><dt>Your Claude account reached its spending limit.</dt><dd>You set a limit in the Claude Console, or your account reached the monthly cap of its usage tier. Raise it there, or wait until it resets at 00:00 UTC on the first day of the month.</dd></div>
+<div><dt>This model needs an account with 30-day data retention.</dt><dd>The workspace of your key does not keep data for 30 days. Try another model in Settings, or a key from an account with standard settings. <a href="#retention">More on this</a></dd></div>
+<div><dt>Your Claude organization does not allow connected apps.</dt><dd>An admin turned them off. Disconnect your apps in Settings, and the assistant works again.</dd></div>
+<div><dt>A connected app could not be reached.</dt><dd>See <a href="apps.html#trouble">when an app does not work</a>.</dd></div>
+<div><dt>Could not reach the AI. Check the internet connection.</dt><dd>You are offline, or a firewall, VPN or browser extension blocks api.anthropic.com.</dd></div>
+<div><dt>The connection broke before the answer was finished. Try again.</dt><dd>The internet dropped in the middle. The assistant keeps the part it already wrote, so you can write "continue".</dd></div>
+<div><dt>The AI service had a problem. Try again shortly.</dt><dd>The fault is on the other side. <a href="https://status.claude.com" target="_blank" rel="noopener">status.claude.com</a> shows known problems.</dd></div>
+<div><dt>The AI declined this request.</dt><dd>The model refused for safety reasons. Say what you need it for, or leave out the part that is not needed. In a chat, the declined message stays on screen but is not sent again.</dd></div>
+<div><dt>The answer was cut off because it got too long. Ask for something shorter.</dt><dd>Split the job into parts, or name a length. The words already written were still billed. The assistant keeps them, so you can write "continue".</dd></div>
+<div><dt>The AI gave an unusable answer. Try again.</dt><dd>The answer came back empty or in the wrong form. A second try usually works.</dd></div>
+<div><dt>Something broke on our side. Try again.</dt><dd>Leafmind itself hit an error. Reload the page and run it again.</dd></div>
+<div><dt>I stopped after 20 steps to protect your budget. Write "continue" to go on.</dt><dd>The assistant pauses itself on long jobs. Write "continue", or give it a smaller job.</dd></div>
+</dl><p>The test in Settings only asks whether the key and the model exist. It cannot see your credits, your limits or your retention setting, so a key can pass the test and still fail on the first job.</p></section>
+</div></div>
+<section class="band cta-end"><div class="wrap"><h2 class="h">Key in hand?</h2><div class="row"><a class="btn go" href="../app.html#settings">Open Settings</a><a class="btn" href="start.html#run">Run your first tool</a></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html" aria-current="page">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/key.js"></script>
+</body>
+</html>

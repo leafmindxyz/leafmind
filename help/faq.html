@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Questions · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Short answers about cost, data, learning, proof, wallets and the token.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Questions · Leafmind">
+<meta property="og:description" content="Short answers about cost, data, learning, proof, wallets and the token.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/help/faq.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/help/faq.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/faq.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero slim"><div class="wrap"><div><p class="eyebrow">Questions</p><h1>Short answers, <em>plainly put.</em></h1><p class="lead">27 questions in five groups. Filter them by a word, or open one group.</p></div><img class="art" src="../img/desk/memory.webp" alt="" width="190" height="190"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+<div class="sift"><div class="wrap"><div class="word"><label for="fq">Filter by a word</label><input type="search" id="fq" autocomplete="off" placeholder="wallet, cost, PDF"></div><div class="seg" role="group" aria-label="Show a group"><button type="button" data-g="" aria-pressed="true">All</button><button type="button" data-g="cost" aria-pressed="false">Cost</button><button type="button" data-g="data" aria-pressed="false">Your data</button><button type="button" data-g="ai" aria-pressed="false">Learning</button><button type="button" data-g="proof" aria-pressed="false">Proof</button><button type="button" data-g="token" aria-pressed="false">Token safety</button></div><p class="small" id="n" role="status">27 questions</p></div></div>
+<div id="qa">
+<section class="wrap ask-page" id="cost" data-group="cost"><h2 class="h">Cost and keys</h2><div>
+<details id="free"><summary>What do I pay, and to whom?</summary><p>You pay Anthropic for the AI, through your own Claude API key. If you seal receipts, you also pay the network fee on Base from your own wallet. Leafmind has no checkout and takes no payment inside the app. <a href="key.html#cost">What a job costs</a></p></details>
+<details id="own-key"><summary>Why do I need my own key?</summary><p>There is no Leafmind server that could hold a shared one. Your browser talks to the Claude API directly, so the account behind the key has to be yours. The good side is that you see the bill, set the limit and can switch the key off.</p></details>
+<details id="claude-plan"><summary>I already pay for a Claude plan. Is that enough?</summary><p>Not by itself. The API is billed separately from the chat app, so you need a key from the Claude Console. Some plans include monthly API credits once you link them. <a href="key.html#credits">Credits and plans</a></p></details>
+<details id="other-ai"><summary>Can I use another AI provider?</summary><p>No. Leafmind works with three Claude models: Opus 5.6, Sonnet 5.6 and Haiku 5.5. You choose one in Settings, and it applies to the whole app, except Model Compare, where you pick two. <a href="key.html#model">Compare them</a></p></details>
+<details id="today-cost"><summary>Is the cost shown in the app exact?</summary><p>It is an estimate from token counts and list prices, and it starts again at 00:00 UTC. It only counts what this browser did. The Claude Console has the real bill.</p></details></div></section>
+<section class="wrap ask-page" id="data" data-group="data"><h2 class="h">Your data</h2><div>
+<details id="account"><summary>Do I need an account?</summary><p>No. There is nothing to sign up for and no password to remember. That also means nobody can recover your work for you, so <a href="start.html#backup">keep a copy</a>.</p></details>
+<details id="where"><summary>Where is my work kept?</summary><p>In this browser, on this device. When you ask the AI something, the text it needs goes to the Claude API, and connected apps receive what the assistant sends them. <a href="security.html">What leaves the browser</a></p></details>
+<details id="sync"><summary>Can I use it on my phone and my laptop?</summary><p>Yes, but they do not share anything. Each browser keeps its own work. You can carry a copy across with a data file, which replaces what the other browser had. <a href="start.html#move">How to move</a></p></details>
+<details id="cleared"><summary>I cleared my browser. Can I get my work back?</summary><p>Only from a file you downloaded earlier with <b>Download my data</b>. There is no other copy. Seals on Base remain, but a seal is a fingerprint and does not contain your text.</p></details>
+<details id="scanned"><summary>Why does my PDF have no text in it?</summary><p>It is probably a scan, which is a set of pictures. Leafmind reads the text inside a file and cannot read text in pictures. Run it through a text recognition tool first, or paste the text. A document can be up to 10 MB.</p></details></div></section>
+<section class="wrap ask-page" id="ai" data-group="ai"><h2 class="h">Answers and learning</h2><div>
+<details id="right"><summary>Are the answers always right?</summary><p>No. The AI can be wrong and sound sure. That is why each Studio answer asks <b>Is this right?</b>, and why Memory shows the original words behind a claim. Check anything that involves money, health or the law with somebody qualified.</p></details>
+<details id="train"><summary>Does Leafmind train the AI on my work?</summary><p>Leafmind does not change the model. When you correct a tool, it rewrites the written instructions for that tool, in your browser, and you can read every version. How Anthropic handles API data is set out in <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" target="_blank" rel="noopener">its own documentation</a>.</p></details>
+<details id="lessons"><summary>How many corrections until a tool improves?</summary><p>Four lessons for the same tool, at least. Then you can start a round in Evolve, and the new version is used only if it scores higher than the old one on lessons it has not seen. Sometimes it does not, and nothing changes. <a href="../product/learning.html">How it learns</a></p></details>
+<details id="undo"><summary>A new version is worse. Can I go back?</summary><p>Yes. Open Evolve, choose the tool, open an earlier version and press <b>Use this version</b>. No version is deleted by this, so you can switch again.</p></details>
+<details id="routine-late"><summary>Why did my routine not run on time?</summary><p>Routines run only while Leafmind is open in a browser tab, with a working key. A missed one starts when you open the app again. Times are UTC, so check the hour you set. <a href="../product/routines.html">About routines</a></p></details></div></section>
+<section class="wrap ask-page" id="proof" data-group="proof"><h2 class="h">Proof and Base</h2><div>
+<details id="need-wallet"><summary>Do I need a wallet?</summary><p>Only to seal receipts or stamp a file. Everything else works without one. Connecting shares your address, costs nothing and sends nothing on chain.</p></details>
+<details id="network"><summary>Which network does it use?</summary><p>Base, for real seals. There is also a practice network, Base Sepolia, which uses free test ETH. You choose on the Proof screen, and Leafmind asks your wallet to switch.</p></details>
+<details id="seal-cost"><summary>What does a seal cost?</summary><p>The network fee, and nothing else. The transaction sends 0 ETH, and one seal covers all receipts that are waiting. Your wallet shows the fee before you confirm, and it changes with the network.</p></details>
+<details id="public"><summary>Does a seal make my text public?</summary><p>No. The chain gets a fingerprint of the batch, a count, your wallet address and the time. The proof file is different: it contains your full text, so only send it to people who may read it.</p></details>
+<details id="proves"><summary>What does a proof really prove?</summary><p>That this wallet had this exact text no later than the time of the seal. It does not prove that the text is true, or that you were the first to write it. <a href="../product/proof.html">Read the details</a></p></details>
+<details id="seal-stuck"><summary>My seal is still waiting. What now?</summary><p>Leafmind checks the chain for about a minute and a half and then stops. Open Proof later and press <b>Finish checking the last transaction</b>. If your wallet shows that it failed, use <b>Send it again</b>.</p></details></div></section>
+<section class="wrap ask-page" id="token" data-group="token"><h2 class="h">Token and wallet safety</h2><div>
+<details id="is-token"><summary>Is there a token?</summary><p>The front page has a line marked CA, for contract address. If it says the address will be posted at launch, no address has been published. If an address stands there, that is the one.</p></details>
+<details id="address"><summary>Where do I find the contract address?</summary><p>On the <a href="../index.html">front page</a> of this site, and only there. Do not trust an address from a direct message, a reply, an advert or a search result, even if the name and logo look right. A name can be copied by anyone; an address cannot.</p></details>
+<details id="need-token"><summary>Do I need a token to use Leafmind?</summary><p>No. No screen in the app asks for a token or checks whether you hold one. The app uses ETH only for the network fee of a seal or a stamp.</p></details>
+<details id="seed"><summary>Will Leafmind ever ask for my seed phrase?</summary><p>Never. Your seed phrase or private key gives full control of your wallet, and no part of Leafmind has a use for it. Anyone who asks for it, in any name, is trying to steal from you.</p></details>
+<details id="sign"><summary>What will my wallet ask me to approve?</summary><p>To share your address, to switch to Base or its practice network or add it, and to send one transaction of 0 ETH to 0x0000...dEaD when you seal or stamp. If a window asks you to approve spending a token, or to send an amount, reject it. It is not from this app.</p></details>
+<details id="check-token"><summary>How can I check a token somebody sent me?</summary><p><a href="../features/base-check.html">Base Check</a> reads plain facts about any address on Base, without a key or a wallet. It reports what the contract says and does. It cannot tell you whether something is a good idea to buy, and neither can we.</p></details></div></section>
+</div>
+<section class="wrap none" id="none" hidden><h2>No question matches that</h2><p>Try a shorter word, or <a href="index.html">search all of Help</a>, which also covers the guides and features.</p><button class="btn" type="button" id="reset">Show all questions</button></section>
+<section class="band sand"><div class="wrap split"><div><h2 class="h">Before you trust an address</h2></div><div><p>Copy the contract address from our front page, never from a message. Compare the whole address, not only the first and last characters. Then look at it in Base Check.</p><p class="row go-check"><a class="btn go" href="../index.html">Front page</a><a class="btn" href="../features/base-check.html">Base Check</a></p></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html" aria-current="page">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/faq.js"></script>
+</body>
+</html>

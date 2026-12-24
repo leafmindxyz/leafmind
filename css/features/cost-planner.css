@@ -1,0 +1,10 @@
+.cp-seg{margin:10px 0 22px}.cp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.cp-f label{margin:18px 0 6px}.cp-f .small,#count{margin-top:6px}.cp-f .bad:empty{display:none}.cp-h{margin-top:30px}#clear{margin-top:12px}
+[aria-invalid=true]{border-color:#b3240b!important;box-shadow:0 0 0 1px #b3240b}
+.cp-out{border-top:1px solid var(--line)}.cp-out>.small{margin-top:6px;max-width:80ch}.cp-out h3{margin:28px 0 10px}.cp-warn{margin-top:20px;background:#fff4dc;border-radius:var(--r);padding:14px 18px}.cp-warn p+p{margin-top:8px}
+.cp-best{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:22px 0 14px;max-width:60ch}.cp-tab tbody th{font-size:16px;font-weight:600;color:var(--ink)}.cp-tab .tag{margin-left:6px}.cp-tab td{overflow-wrap:anywhere}
+.cp-bars{display:grid;gap:12px}.cp-bars li{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:14px;align-items:center}.cp-bars i{height:16px;background:#e8f0f8;border-radius:4px;overflow:hidden}.cp-bars i::after{content:"";display:block;height:100%;width:var(--w);min-width:2px;background:var(--blue);border-radius:4px}.cp-bars b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.cp-lines li{padding:8px 0;border-top:1px solid var(--line)}.cp-lines li:first-child{border-top:0;padding-top:0}.cp-more{margin-bottom:24px}
+@media(max-width:900px){.cp-more{gap:0}}
+@media(max-width:700px){.cp-bars li{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.cp-bars i{grid-area:2/1/3/3}
+.cp-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cp-tab,.cp-tab tbody{display:block}.cp-tab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;border-bottom:1px solid var(--line);padding:12px 0}.cp-tab th[scope=row]{grid-column:1/-1}.cp-tab tbody th,.cp-tab td{border:0;padding:4px 0}.cp-tab td.num{text-align:left}.cp-tab td::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft)}}
+@media(max-width:420px){.cp-pair{grid-template-columns:minmax(0,1fr)}}

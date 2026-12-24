@@ -1,0 +1,5 @@
+Contact: https://github.com/leafmindxyz/leafmind
+Expires: 2027-12-19T00:00:00Z
+Preferred-Languages: en
+Canonical: https://leafmind.xyz/.well-known/security.txt
+Policy: https://leafmind.xyz/help/security.html

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Proof · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Leafmind receipts work, how they are sealed on Base, what a proof shows, and a checker anyone can use.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof · Leafmind">
+<meta property="og:description" content="How Leafmind receipts work, how they are sealed on Base, what a proof shows, and a checker anyone can use.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/product/proof.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/product/proof.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/proof.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html" aria-current="page">Proof</a><a href="../help/index.html">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html" aria-current="page">Proof</a><a href="../help/index.html">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero"><div class="wrap"><div><p class="eyebrow">Proof</p><h1>Accepted work, <em>with a receipt.</em></h1><p class="lead">When you accept an answer, Leafmind writes a receipt for it. Seal your receipts on Base, and anyone you give a proof file to can check that the text is the same one you had at that time.</p><div class="row"><a class="btn go" href="#check">Check a proof</a><a class="btn" href="../app.html#proof">Open Proof in the app</a></div><ul class="facts"><li>Checking needs no key and no wallet</li><li>One transaction seals a whole batch</li></ul></div><img class="art" src="../img/desk/proof.webp" alt="" width="430" height="430"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+
+<section class="bench" id="check"><div class="wrap"><h2 class="h">Check a proof file.</h2>
+<div class="panel checker"><div class="pad"><label class="drop" id="pdrop">Choose a proof file or drop it here<br><span class="small">leafmind-proof-….json</span><input class="vh" type="file" id="pfile" accept=".json"></label>
+<p class="small">The file is read in this tab and is not uploaded. If it is sealed, this page asks public Base servers for that one transaction and its block. They see your IP address and the transaction hash, but none of the text.</p>
+<hr><h3>No proof file at hand?</h3><p class="small">Use our example. Its text was written for this page, without an AI model. Its receipt and fingerprints were made by the app's own code. It was never sealed, and the check will say so.</p>
+<div class="row ex"><button class="btn go" type="button" id="exok">Check the example</button><button class="btn" type="button" id="exbad">Check it with one date changed</button></div><a class="link getex" href="../js/pages/proof-example.json" download="leafmind-proof-example.json">Download the example file</a></div>
+<div class="pad result" id="result" aria-live="polite"><h3>Result</h3><p class="small">The checks appear here, one line for each.</p></div></div><noscript><p>The checker needs JavaScript.</p></noscript></div></section>
+
+<section class="band"><div class="wrap split"><div><h2 class="h">From a click on Accept to a line on Base</h2><ol class="walk">
+<li><b>Accept</b><p>In Studio or Build, choose Accept, or Save and accept after your own edits. The receipt is made in your browser. Accepting an answer as it is sends nothing. If you edited it, both versions go to the Claude API once, on your key, to write a lesson.</p></li>
+<li><b>Seal with my wallet</b><p>On the Proof screen, one button takes every receipt that is waiting and turns them into a single fingerprint. Your wallet shows the fee and asks you to confirm.</p></li>
+<li><b>Wait for the chain</b><p>Leafmind looks for the confirmed transaction for about 90 seconds. If Base is slower, come back and choose Finish checking the last transaction.</p></li>
+<li><b>Download</b><p>Each receipt has its own proof file. Send it to whoever needs to check, and they can use this page.</p></li></ol></div>
+<figure class="shot"><img src="../img/shots/proof-receipts.webp" width="1200" height="1244" loading="lazy" alt="The Proof screen with four receipts waiting to be sealed, a Seal with my wallet button, and a Download link next to each receipt"><figcaption>The Proof screen. Example data.</figcaption></figure></div></section>
+
+<section class="band ink"><div class="wrap"><h2 class="h">Many receipts, <em>one fingerprint.</em></h2><p class="intro">Every receipt has a SHA-256 fingerprint. Leafmind joins them two by two until one is left, and that last one goes to Base. Change a single letter in any receipt and the top changes too.</p>
+<div class="batch"><div class="batch-in"><label for="btext">The accepted text in the selected receipt</label><input type="text" id="btext" maxlength="200" autocomplete="off"><p class="small" id="bnote"></p></div><div id="tree"></div></div>
+<h3 class="dh">What the transaction would carry</h3><div class="data" id="data"></div><p class="small foot">These are four example receipts, and the fingerprints are calculated in your browser as you type. Nothing here is sent to Base.</p></div></section>
+
+<section class="band"><div class="wrap"><h2 class="h">What a proof can and cannot tell you</h2><p class="intro">A seal is strong evidence about one narrow thing: this text existed, unchanged, when the block was made. Read the rest of the receipt as a statement by the person who made it.</p>
+<div class="scroll"><table class="tab says"><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><th scope="row">Is this the same text that was sealed?</th><td><span class="tag good">Shown</span></td><td>The fingerprint of the text has to lead to the one stored on Base.</td></tr>
+<tr><th scope="row">Did it exist by that date?</th><td><span class="tag good">Shown</span></td><td>The date comes from the Base block, not from the person's computer.</td></tr>
+<tr><th scope="row">Which wallet sealed it?</th><td><span class="tag good">Shown</span></td><td>The transaction is signed by that wallet. A wallet is an address, not a name.</td></tr>
+<tr><th scope="row">When was it accepted?</th><td><span class="tag">Stated</span></td><td>The acceptance time comes from the clock of the computer. Only the seal time is independent.</td></tr>
+<tr><th scope="row">Which AI model wrote it?</th><td><span class="tag">Stated</span></td><td>Leafmind records the model name. The AI provider does not sign it.</td></tr>
+<tr><th scope="row">Is the answer correct?</th><td><span class="tag bad">Not shown</span></td><td>A wrong answer can be accepted and sealed like any other.</td></tr>
+<tr><th scope="row">Was this person the first, or the author?</th><td><span class="tag bad">Not shown</span></td><td>Someone else may have had the same text earlier and never sealed it.</td></tr></tbody></table></div></div></section>
+
+<section class="band sky"><div class="wrap"><h2 class="h">Who gets to see what</h2><div class="who"><div class="panel pad"><h3>Everyone, on Base</h3><ul><li>The mark LEAFM1</li><li>The fingerprint of the batch</li><li>How many receipts it holds</li><li>The wallet address and the block time</li></ul><p class="small">This cannot be deleted later. The address also links this seal to everything else that wallet does.</p></div><div class="panel pad"><h3>Whoever you send the proof file to</h3><ul><li>The full answer you accepted</li><li>What you typed in, if you leave it in</li><li>The tool, model, version and times</li><li>The random code used for the fingerprints</li></ul><p class="small">Treat the file like the document itself.</p></div></div>
+<div class="split priv"><div><h3>Why a fingerprint does not give the text away</h3><p>A plain fingerprint of a short text could be guessed: try every likely answer until one matches. Leafmind mixes in 16 random bytes for each receipt before making the fingerprint. Without the proof file there is nothing useful to guess against.</p></div><div><h3>Sharing the answer without your input</h3><p>Open the proof file in a text editor and delete the whole <code>"input"</code> line below the salt. The checker skips that line and still checks the answer. Someone who already suspects a short input could still test that guess with the file.</p></div></div></div></section>
+
+<section class="band"><div class="wrap split costs"><div><h2 class="h">What a seal costs</h2><p>Leafmind adds no fee. You pay the network fee of one transaction, and your wallet shows it before you confirm. The transaction sends 0 ETH and carries 42 bytes, whether the batch holds one receipt or five hundred.</p><p>Waiting until you have several receipts is cheaper than sealing each one. The trade is time: a receipt is only dated from the moment it is sealed.</p></div>
+<div class="scroll"><table class="tab"><thead><tr><td></td><th scope="col">Live network</th><th scope="col">Practice network</th></tr></thead><tbody><tr><th scope="row">Chain</th><td>Base</td><td>Base Sepolia</td></tr><tr><th scope="row">Fee</th><td>Real ETH</td><td>Free test ETH</td></tr><tr><th scope="row">Good for</th><td>Proof you want to keep</td><td>Learning the steps</td></tr><tr><th scope="row">Explorer</th><td><a href="https://basescan.org" target="_blank" rel="noopener">basescan.org</a></td><td><a href="https://sepolia.basescan.org" target="_blank" rel="noopener">sepolia.<wbr>basescan.org</a></td></tr></tbody></table><p class="note warn">A receipt you seal on the practice network stays in that seal. The app cannot seal it again on the live network, so practise with work you do not need to prove.</p></div></div></section>
+
+<section class="ask-page wrap"><h2 class="h">Good to know</h2><div>
+<details><summary>Can I check a proof without this website?</summary><p>Yes. The text fingerprint is SHA-256 of the salt, a line break and the text, in UTF-8. The receipt fingerprint is SHA-256, applied twice, of its ten fields written as a JSON list of name and value pairs, in the order of the file and without spaces. Join it with each value under "proof" in the file, smaller one first, hashing every pair. From the first hash on, always hash the 32 raw bytes, not the 64 characters that show them. The result has to equal the 64 characters after 4c4541464d31 in the transaction data.</p></details>
+<details><summary>What if I clear my browser?</summary><p>Receipts live in your browser. If they are gone, the seal on Base remains but there is nothing to match it with. Download the proof files that matter, or use Download my data in Settings.</p></details>
+<details><summary>The transaction failed or I changed my mind</summary><p>The batch stays on the Proof screen. Choose Send it again, or Cancel this batch to put the receipts back in the waiting list. If the first transaction did go through, it stays on Base.</p><p>Use an ordinary wallet. A smart contract wallet can send the seal in a form that the checker cannot confirm.</p></details>
+<details><summary>Is there a smart contract or a token involved?</summary><p>No. A seal is an ordinary transaction to a well-known burn address, 0x0000…dEaD, with the fingerprint in its data field. No contract holds anything and you do not need a token.</p></details>
+<details><summary>Can I seal a file I made elsewhere?</summary><p>Use <a href="../features/file-stamp.html">File Stamp</a>. It puts the fingerprint of any file up to 200 MB on Base in the same way, and checks it later.</p></details></div></section>
+
+<section class="band cta-end"><div class="wrap"><h2 class="h">Accept one good answer, <em>then look at its receipt.</em></h2><div class="row"><a class="btn go" href="../app.html#studio">Open Studio</a><a class="btn" href="studio.html">How Studio works</a></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html" aria-current="page">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/proof.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Assistant · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What the Leafmind assistant can do, which steps wait for your yes, and where its limits are.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Assistant · Leafmind">
+<meta property="og:description" content="What the Leafmind assistant can do, which steps wait for your yes, and where its limits are.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/product/assistant.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/product/assistant.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/assistant.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero"><div class="wrap"><div><p class="eyebrow">Assistant</p><h1>Hand over the task. <em>Keep the last word.</em></h1><p class="lead">Write what you need in plain words. The assistant works out the steps, uses your tools and documents, and stops to ask before it saves anything there.</p><div class="row"><a class="btn go" href="../app.html#assistant">Open the assistant</a><a class="btn" href="#try">Try an approval</a></div></div><img class="art" src="../img/desk/assistant.webp" alt="" width="430" height="430"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+<section class="band"><div class="wrap as-shot"><figure><img src="../img/shots/assistant-approval.webp" width="1800" height="1398" loading="lazy" alt="A chat about a lease. The assistant searched the documents, answered with a date, and now asks May I do this, showing the note it wants to save with the choices Yes and No"><figcaption>Example data</figcaption></figure><div><h2 class="h">It shows its steps.</h2><ol><li><b>You ask</b><p>Press Enter or Send. A question can hold more than one task.</p></li><li><b>It looks things up</b><p>Every tool it uses is listed in the chat, with the words it searched for.</p></li><li><b>It stops</b><p>Before saving, it shows the full text. Nothing is written yet.</p></li><li><b>You decide</b><p>Choose Yes or No for each step, then press Continue.</p></li></ol></div></div></section>
+<section class="bench" id="try"><div class="wrap"><h2 class="h">Try the approval step</h2><p class="intro">A prepared example. No AI is called and nothing is saved on your device.</p><div class="panel" id="demo"></div><noscript><p>This example needs JavaScript.</p></noscript></div></section>
+<section class="band" id="asks"><div class="wrap"><h2 class="h">What it can use, and <em>what needs a yes.</em></h2><div class="scroll" tabindex="0" role="region" aria-label="What the assistant can use"><table class="tab as-tab"><thead><tr><th>It can</th><th>What happens</th><th>Asks first?</th></tr></thead><tbody>
+<tr><td>Save a note</td><td>Adds a text to your documents in Memory, so it can be found later.</td><td><span class="tag ask">Yes, every time</span></td></tr>
+<tr><td>Use a Studio tool</td><td>Runs any of your tools, including ones you made. The result is kept under Recent work. Press Open and judge to accept or correct it.</td><td>No</td></tr>
+<tr><td>Search your documents</td><td>Reads up to 10 matching passages per search. Those passages go to the Claude API with your request.</td><td>No</td></tr>
+<tr><td>Search the web</td><td>Up to 6 searches per request to the AI. Links it used are listed as sources.</td><td>No</td></tr>
+<tr><td>Read a web page</td><td>Opens up to 6 pages per request to the AI. Long pages are cut.</td><td>No</td></tr>
+<tr><td>Build a page</td><td>Makes a web page and keeps it in Build. It is not put online.</td><td>No</td></tr>
+<tr><td>Use a connected app</td><td>Whatever that app offers, which can include sending or changing things.</td><td><span class="tag once">Once, when you connect it</span></td></tr>
+</tbody></table></div><p class="small as-under">Work that is made without asking, such as a page or a tool result, stays in this browser. You can delete a page in Build, and ignore a tool result you do not want. Both use your key.</p></div></section>
+<section class="band sand"><div class="wrap split as-mcp"><div><h2 class="h">Bring your other apps.</h2><p>Add a service through its public MCP address in Settings. You give it a name, an https address and, if the service needs one, an access token. From then on the assistant can use it in every chat and routine.</p><p><a href="../help/apps.html">Connect an app, step by step</a></p></div><div class="note warn"><h3>Connected apps do not ask each time</h3><p>To connect one, you tick "The assistant may use this app without asking each time". There is no approval card for its actions after that.</p><p>If an app can send, buy or delete, give it a token with fewer rights, or leave it out. Tokens are stored in this browser and are not encrypted. You can disconnect an app at any time in Settings.</p></div></div></section>
+<section class="band"><div class="wrap split flip as-files"><div><h2 class="h">Files go through Memory.</h2><p>The chat has no attach button. Add a file to Memory once, and every chat can search it. PDF, TXT, Markdown, CSV and JSON work, up to 10 MB each.</p><p>A scanned PDF has no text to read, so it cannot be added. For answers that link to the exact words, ask in Memory instead of the chat.</p><p><a href="memory.html">More about Memory</a></p></div><img src="../img/desk/memory.webp" alt="" width="768" height="768" loading="lazy"></div></section>
+<section class="band sky"><div class="wrap"><h2 class="h">Where it stops</h2><ul class="rows"><li><b>20 steps</b><p>After 20 rounds with the AI it stops to protect your budget. Write "continue" to go on.</p></li><li><b>One question at a time</b><p>A chat takes one message at a time. Press Stop to end a reply early.</p></li><li><b>No answer means no</b><p>If you send a new message while it waits for a yes, the waiting step is marked as not approved.</p></li><li><b>Needs an open tab</b><p>It runs in your browser. Close the tab and the work stops. Finished steps are kept in the chat.</p></li><li><b>It can be wrong</b><p>Text from web pages and apps is treated as information, not as orders, but no AI is immune to tricks. Read what you approve.</p></li><li><b>Your key pays</b><p>Each step is a Claude API request, and a web search adds about one cent. The app shows an estimate for today; the bill is in your Claude Console.</p></li></ul></div></section>
+<section class="band cta-end"><div class="wrap"><h2 class="h">Give it something small.</h2><div class="row"><a class="btn go" href="../app.html#assistant">Open the assistant</a><a class="btn" href="routines.html">Put it on a schedule</a></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html" aria-current="page">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/assistant.js"></script>
+</body>
+</html>

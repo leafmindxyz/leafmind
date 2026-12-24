@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Document Compare · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See what was added, removed or reworded between two versions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Document Compare by Leafmind">
+<meta property="og:description" content="See what was added, removed or reworded between two versions.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/features/document-compare.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/features/document-compare.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/features/document-compare.css">
+</head>
+<body>
+<a class="skip" href="#use">Skip to the tool</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html">Product</a><a href="../features/index.html" aria-current="page">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html">Product</a><a href="../features/index.html" aria-current="page">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main>
+<section class="fhero"><div class="wrap"><div><a class="back" href="index.html"><span aria-hidden="true">←</span> All features</a><p class="eyebrow">Document Compare</p><h1>Two versions. <em>Every change.</em></h1><p class="lead">Drop in the old and the new version of a contract, policy or draft. Every change is marked word by word, and the AI can explain what the changes mean for you.</p><a class="btn go" href="#use">Compare two versions</a><ul class="facts"><li>No AI key needed to compare</li><li>PDF, text and Markdown</li><li>Word by word</li></ul></div><img class="art" src="../img/features/document-compare.webp" alt="" width="430" height="430"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+<section class="bench" id="use"><div class="wrap"><h2 class="h">Old on one side, new on the other.</h2><div class="panel" id="tool"></div><noscript><p>This tool needs JavaScript.</p></noscript></div></section>
+<section class="how"><div class="wrap"><h2 class="h">How it works</h2><ol class="steps"><li><b>Add both versions</b><p>Paste the text, drop a file, or pick a document that is already in Memory.</p></li><li><b>Read the changes</b><p>Added words are green and removed words are red. Jump from one change to the next.</p></li><li><b>Ask what it means</b><p>If you want, the AI lists the changes that matter and what to check. This part uses your key.</p></li></ol></div></section>
+<section class="join"><div class="wrap"><h2 class="h">Works well with</h2><ul><li><a href="../app.html#memory"><img src="../img/desk/memory.webp" alt="" width="76" height="76" loading="lazy"><span><b>Memory</b><span>Ask your own documents</span></span></a></li><li><a href="file-stamp.html"><img src="../img/features/file-stamp.webp" alt="" width="76" height="76" loading="lazy"><span><b>File Stamp</b><span>Put the fingerprint of any file on Base, without uploading the file.</span></span></a></li><li><a href="privacy-shield.html"><img src="../img/features/privacy-shield.webp" alt="" width="76" height="76" loading="lazy"><span><b>Privacy Shield</b><span>Hide emails, numbers and keys before any AI reads them.</span></span></a></li></ul></div></section>
+<section class="wrap ask-page"><h2 class="h">Good to know</h2><div><details><summary>Are my documents uploaded?</summary><p>Not for the comparison, which runs in this browser. Only if you ask for an explanation are the changes sent to the Claude API with your key.</p></details><details><summary>Does it work with scanned PDFs?</summary><p>No. A scan is a picture without text. Use a PDF where you can select the words.</p></details><details><summary>Is the explanation legal advice?</summary><p>No. It helps you find what to read closely. For important contracts, ask a lawyer.</p></details></div></section>
+</main>
+<footer class="after"><div class="wrap"><a class="next" href="study-cards.html"><img src="../img/features/study-cards.webp" alt="" width="120" height="120" loading="lazy"><span><small>Next feature</small><b>Study Cards</b></span></a><nav class="all" aria-label="All features"><a href="privacy-shield.html">Privacy Shield</a><a href="prompt-library.html">Prompt Library</a><a href="model-compare.html">Model Compare</a><a href="document-compare.html" aria-current=page>Document Compare</a><a href="study-cards.html">Study Cards</a><a href="focus-timer.html">Focus Timer</a><a href="insights.html">Insights</a><a href="cost-planner.html">Cost Planner</a><a href="base-check.html">Base Check</a><a href="file-stamp.html">File Stamp</a></nav><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../js/vendor/marked.js" defer></script>
+<script src="../js/vendor/purify.js" defer></script>
+<script src="../js/vendor/anthropic.min.js" defer></script>
+<script type="module" src="../js/features/document-compare.js"></script>
+</body>
+</html>

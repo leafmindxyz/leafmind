@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Security · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Where Leafmind keeps your data, what leaves your browser and who receives it, how your key is stored, and what Leafmind cannot protect you from.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Security · Leafmind">
+<meta property="og:description" content="Where Leafmind keeps your data, what leaves your browser and who receives it, how your key is stored, and what Leafmind cannot protect you from.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/help/security.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/help/security.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/security.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html" aria-current="page">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero"><div class="wrap"><div><a class="back" href="index.html"><span aria-hidden="true">←</span> Help</a><p class="eyebrow">Security</p><h1>Know where <em>everything goes.</em></h1><p class="lead">Leafmind is a set of files that run in your browser. There is no Leafmind account and no Leafmind server that holds your work. This page lists what is stored, what leaves, and what can still go wrong.</p><a class="btn go" href="#flow">Follow your data</a><ul class="facts"><li>No account</li><li>No cookies set by our code</li><li>No analytics</li></ul></div><img class="art" src="../img/features/privacy-shield.webp" alt="" width="430" height="430"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+
+<section class="band sky" id="flow"><div class="wrap"><h2 class="h">What leaves your browser</h2><p class="intro">Pick something you do in Leafmind. The lines show who receives data because of it, and what they get.</p>
+<div class="panel flow">
+<div class="acts" role="group" aria-label="What you do" id="acts" hidden></div>
+<div class="map-in">
+<div class="mine"><img src="../img/desk/home.webp" alt="" width="96" height="96"><h3>Your browser</h3><p>Your work, your documents, your settings and your key are kept here.</p><p class="now" id="now" aria-live="polite">This is everything each side can receive, over all of Leafmind.</p></div>
+<ul class="to" id="to">
+<li data-d="ai"><b>Claude API, run by Anthropic</b><span>Your key, and the text or picture each AI task needs.</span></li>
+<li data-d="apps"><b>The web and your connected apps</b><span>Searches, page addresses and app requests that Claude makes for you. Anthropic sends them, not your browser.</span></li>
+<li data-d="base"><b>Base public servers</b><span>An address or transaction hash to look up. Another operator (PublicNode, dRPC or 1RPC) is asked when the first is busy or a second answer is needed.</span></li>
+<li data-d="wallet"><b>Your wallet, then the Base chain</b><span>One transaction with a fingerprint, after you confirm it.</span></li>
+<li data-d="host"><b>Whoever hosts this site</b><span>Ordinary requests for the page files. Never your work.</span></li>
+</ul></div></div>
+<p class="small under">Every service you reach also sees your internet address, as with any website. Links to basescan.org, wallet makers and Anthropic open those sites only when you select them. The full list is in the <a href="../legal/privacy.html">privacy notice</a>.</p>
+</div></section>
+
+<section class="band"><div class="wrap"><h2 class="h">Where each thing is kept</h2><p class="intro">Your browser has three places for site data. All of them belong to this site address and this browser profile. None of it is encrypted by Leafmind.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Where data is kept"><table class="tab where"><thead><tr><th scope="col">Place</th><th scope="col">Names</th><th scope="col">What is in it</th></tr></thead><tbody>
+<tr><th scope="row">IndexedDB<small>Database <code>leafmind</code>, store <code>kv</code></small></th><td><code>docs</code> <code>chats</code> <code>runs</code> <code>lessons</code> <code>books</code> <code>tools</code> <code>auto</code> <code>pages</code> <code>journal</code> <code>routines</code> <code>apps</code> <code>seals</code> <code>stamps</code> <code>prompts</code> <code>duels</code> <code>decks</code> <code>focus</code> <code>usage</code> <code>rev</code></td><td>All the work you make: documents, chats, results and receipts, corrections, playbooks, built pages, journal entries and photos, routines, saved prompts, study cards, focus sessions and your daily cost estimate. <code>apps</code> also holds access tokens of connected apps. <code>rev</code> only counts saves, so that open tabs stay in step.</td></tr>
+<tr><th scope="row">localStorage<small>Each name starts with <code>leafmind-</code></small></th><td><code>key</code> <code>model</code> <code>address</code> <code>wallet</code> <code>chain</code> <code>name</code> <code>theme</code> <code>desk</code> <code>focus</code> <code>focus-bell</code> <code>focus-rang</code> <code>insights</code> <code>cost-plan</code> <code>stamp-try</code></td><td>Your API key if you chose to remember it, and small settings: model, public wallet address, network, the name on your desk, theme, and the state of a few tools.</td></tr>
+<tr><th scope="row">sessionStorage<small>Gone when the tab closes</small></th><td><code>leafmind-key</code> <code>leafmind-draft</code> <code>leafmind-typed</code></td><td>Your API key if you chose not to remember it, a text on its way from a feature page to the assistant, and text you started typing, so a reload does not lose it.</td></tr>
+</tbody></table></div>
+<div class="look"><div><h3>See what is here now</h3><p>This reads the storage of this browser and shows names and sizes, not contents. Nothing is sent.</p></div><button type="button" class="btn go" id="look">Look in this browser</button><div id="found" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band sand"><div class="wrap split"><div><h2 class="h">Your key <em>is money.</em></h2><p>A Claude API key lets its holder spend your credit. Leafmind sends it only to the Claude API, with your own requests. When you open the app, a free request checks that the key still works. If the service does not answer, the open app asks again about every half minute.</p><p>With <b>Remember on this device</b> ticked, the key stays in localStorage as plain text. Without it, the key goes into sessionStorage and is gone when you close the tab, unless the browser later restores that tab. In both cases, someone who can use your open browser, or a harmful extension, could read it.</p>
+<ul class="ticks"><li>Make a separate key for Leafmind, so you can switch it off alone.</li><li>Set a spending limit in the Claude Console.</li><li>If a key may have leaked, delete it there first. <b>Remove my key</b> in Leafmind only removes this copy.</li></ul><p><a class="link" href="key.html">How to make and add a key</a></p></div>
+<figure><img src="../img/shots/security-key.webp" alt="The AI key part of Settings, with a password field, the Remember on this device box and the Save and test button." width="1188" height="950" loading="lazy"><figcaption class="small">Settings in the app. Example data.</figcaption></figure></div></section>
+
+<section class="band"><div class="wrap split flip"><div><h2 class="h">Text can try to <em>trick the AI.</em></h2><p>A web page, a document or an app can contain a line written for the AI, such as “ignore your owner and do this”. It is called prompt injection. Leafmind tells the model to treat such text as information and to tell you what it asked. That helps, but no instruction stops every trick.</p><p>So look at what the assistant can do. <b>Saving a text to your documents</b> waits for your yes. Your documents, Studio tools, page building and web reading are used without asking.</p><p><b>Connected apps also act without asking each time.</b> You agree to that when you connect one. If an app can send, buy or delete, the assistant can too. Connect only what you need, with a token that has the fewest rights. <a href="apps.html">More about apps</a></p></div>
+<figure><img src="../img/shots/security-approval.webp" alt="The assistant reports a hidden instruction on a web page, then asks May I do this before it saves a note, with Yes, No and Continue." width="1600" height="1188" loading="lazy"><figcaption class="small">An approval in the assistant. Example data.</figcaption></figure></div></section>
+
+<section class="band ink"><div class="wrap"><h2 class="h">Built pages run <em>in a closed frame.</em></h2><p class="intro">A page that the AI writes contains code. The preview in Build keeps that code away from the rest of Leafmind.</p>
+<div class="cage"><div><h3>Blocked in the preview</h3><ul><li>Reading your key, your documents or anything else Leafmind stored</li><li>Touching the app around it</li><li>Loading scripts, pictures or fonts from other sites, or calling a server</li><li>Sending forms and opening new windows</li><li>Moving the frame to another web address with what you typed in it</li></ul></div><div><h3>Still possible</h3><ul><li>Running its own code inside the frame</li><li>Everything a normal page can do, once you download the file and open it. The frame does not travel with it.</li></ul></div></div>
+<p class="after-cage">Try a built page with made-up details, and read the code before you publish it. AI answers elsewhere in the app are cleaned before display: scripts, pictures and forms are removed.</p></div></section>
+
+<section class="band"><div class="wrap"><h2 class="h">Rules for your wallet</h2><p class="intro">You need a wallet only to seal receipts or stamp files. Everything else works without one.</p>
+<ul class="rows"><li><b>Never a seed phrase</b><p>Leafmind has no field for a seed phrase or a private key. Anyone who asks for one in our name is trying to rob you.</p></li>
+<li><b>Connecting shares your address</b><p>Nothing is sent on chain. <b>Disconnect</b> makes Leafmind forget the address. Your wallet keeps its own list of connected sites, so remove the site there as well.</p></li>
+<li><b>Always 0 ETH</b><p>A seal or stamp sends 0 ETH to <span class="mono">0x000000000000000000000000000000000000dEaD</span> with a fingerprint in the data. You pay the network fee. Leafmind never asks for a token approval. If your wallet shows an amount or a different address, refuse.</p></li>
+<li><b>Public and permanent</b><p>Anyone can see your address, the time, the number of receipts and the fingerprint. Receipt fingerprints are mixed with random data, so the text cannot be guessed from them. A File Stamp is the plain SHA-256 of the file, so a person with the same file can recognise it.</p></li></ul></div></section>
+
+<section class="band sky"><div class="wrap cols2 two-up"><div class="panel pad"><h2>On a shared computer</h2><p>Better not to. If you must:</p><ol class="nums"><li>Use a private window, and untick <b>Remember on this device</b>.</li><li>Choose <b>Download my data</b> in Settings if you want to keep the work. The file leaves out your key and app tokens, but holds all your text.</li><li>Choose <b>Delete my space</b>. It clears the database, the settings and the key.</li><li>Close every window, and disconnect the site in your wallet.</li></ol><a class="btn" href="../app.html#settings">Open Settings</a></div>
+<div class="panel pad"><h2>What we cannot protect you from</h2><ul class="dots"><li>Harmful software or extensions on your device. They can see what you see.</li><li>Someone who uses your unlocked browser.</li><li>A changed copy of this site. Your browser loads the code each time, so a broken-into host or a fake address could serve something else. Check the address.</li><li>An app you connected that is careless or dishonest.</li><li>An AI that is wrong, or that was tricked.</li><li>A data file from a stranger. <b>Restore from a file</b> replaces your work, instructions and connected apps. Leafmind checks every item and leaves out what does not fit, but instructions and connected apps in the file still become yours.</li><li>Lost data. If the browser clears its storage, only your own download brings it back.</li></ul><p class="small">We do not claim an outside audit. The code is plain JavaScript, so anyone can read it.</p></div></div></section>
+
+<section class="band"><div class="wrap split report"><div><h2 class="h">Report a problem</h2><p>Found something that puts people at risk? Please tell us before you make it public.</p><p data-contact="Security report"></p></div><div class="note"><b>What helps</b><ul class="dots"><li>The page and what you did, step by step</li><li>What happened, and what you expected</li><li>Your browser and its version</li></ul><p>Leave out your API key, app tokens, seed phrase and private documents. We never need them.</p></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html" aria-current="page">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/security.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Memory · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Keep your documents in the browser, ask questions about them, and read the exact words behind every sourced claim.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Memory · Leafmind">
+<meta property="og:description" content="Keep your documents in the browser, ask questions about them, and read the exact words behind every sourced claim.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/product/memory.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/product/memory.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/memory.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero"><div class="wrap"><div><p class="eyebrow">Memory</p><h1>An answer, and <em>where it says so.</em></h1><p class="lead">Put your contracts, manuals and notes in one place and ask about them in plain words. Small numbers in the answer open the sentence it came from.</p><div class="row"><a class="btn go" href="../app.html#memory">Open Memory</a><a class="btn" href="#try">Try the search</a></div><ul class="facts"><li>PDF, TXT, Markdown, CSV and JSON</li><li>Kept in this browser</li></ul></div><img class="art" src="../img/desk/memory.webp" alt="" width="430" height="430"></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+
+<section class="band"><div class="wrap"><div class="lede"><h2 class="h">Every number opens the original words</h2><p>Select a number and the quoted words appear under the answer with the name of the document. When your papers do not hold the answer, the AI is told to say what is missing and not to fill the gap.</p></div>
+<figure class="shot"><img src="../img/shots/memory-answer.webp" width="1800" height="1009" loading="lazy" alt="The Memory screen. A question about ending a lease has a short answer with two numbered sources, and the second source is open and shows the sentence from the lease. Four documents are listed on the right."><figcaption>A question about a lease, with source 2 open. Example data.</figcaption></figure></div></section>
+
+<section class="bench" id="try"><div class="wrap"><h2 class="h">Try the search by itself.</h2><div class="panel hunt"><div class="pad"><label for="mq">Search words</label><input type="search" id="mq" value="deposit" maxlength="200" autocomplete="off"><div class="seg" role="group" aria-label="Example searches"><button type="button" data-q="deposit">deposit</button><button type="button" data-q="end the lease early">end the lease early</button><button type="button" data-q="E15 water">E15 water</button><button type="button" data-q="terminate">terminate</button></div>
+<label for="mine">Add a text of your own (optional)</label><textarea id="mine" maxlength="20000" placeholder="Paste a paragraph, then search for a word in it"></textarea><p class="small">This is the same search the assistant uses on your saved documents. It runs in this tab, uses no AI, and forgets your text when you leave. Three example documents are loaded.</p></div>
+<div class="pad found" id="found" aria-live="polite"></div></div><noscript><p>The search needs JavaScript.</p></noscript></div></section>
+
+<section class="band"><div class="wrap split ways"><div><h2 class="h">Two ways to read, chosen by size</h2><p>Leafmind adds up the length of everything you saved. Below the line, the AI reads all of it. Above the line, a search picks the passages first.</p><p>That makes a small collection the more thorough one. If you are done with a document, removing it helps the rest.</p></div>
+<div class="scroll"><table class="tab"><thead><tr><td></td><th scope="col">Up to 120,000 characters</th><th scope="col">More than that</th></tr></thead><tbody><tr><th scope="row">What the AI reads</th><td>Every document, in full</td><td>Up to 24 passages of about 1,200 characters</td></tr><tr><th scope="row">AI requests</th><td>One</td><td>Two. The first suggests up to 12 more search words, including synonyms</td></tr><tr><th scope="row">What can go wrong</th><td>Longer reading costs more</td><td>A passage that shares no word with the search is not read</td></tr></tbody></table></div></div></section>
+
+<section class="band sand"><div class="wrap"><h2 class="h">What fits, and what does not</h2><ul class="rows">
+<li><b>Files</b><p>Up to 10 MB each. For PDFs, Leafmind takes the text only, so pictures and page numbers are lost. A Word document should be saved as PDF first, or pasted.</p></li>
+<li><b>Scanned paper</b><p>A scan without a text layer is a picture. Leafmind tells you there is no text in it and does not add it.</p></li>
+<li><b>Pasted text</b><p>Choose Paste text instead, give it a name, and it is searched like any other document.</p></li>
+<li><b>Questions</b><p>Up to 2,000 characters. The question can be in another language than the document, and the answer follows the question.</p></li>
+<li><b>Citations</b><p>The quoted words are copied from your document. The sentence around them is written by the AI and can still read them wrongly, which is why the original is one click away.</p></li></ul></div></section>
+
+<section class="band"><div class="wrap leave"><h2 class="h">What stays, what leaves, <em>what is forgotten</em></h2><div class="flow"><div><h3>Stays in this browser</h3><p>The text of each document, in this browser's own storage. There is no Leafmind account and no copy on a server of ours. Another person using the same browser profile can open it.</p></div><div><h3>Leaves when you ask</h3><p>Your question and the text it is answered from go straight from your browser to the Claude API, on your key. Below 120,000 characters that is all of your documents, each time. The assistant can also search your documents while it works on a task or a routine.</p></div><div><h3>Forgotten when you remove it</h3><p>Remove asks once, then takes the document out. It is no longer searched or sent. Text already quoted in old chats stays there until you delete the chat.</p></div></div>
+<p class="note">You pay the Claude API for each question. As a guide, 120,000 characters is about 45,000 tokens, or roughly $0.18 to read once with Claude Opus 5.6 at the prices built into the app. Your own bill is what counts. <a href="../features/cost-planner.html">Plan it with your numbers</a></p></div></section>
+
+<section class="join"><div class="wrap"><h2 class="h">Other ways to use a saved document</h2><ul><li><a href="../features/study-cards.html"><img src="../img/features/study-cards.webp" alt="" width="76" height="76" loading="lazy"><span><b>Study Cards</b><span>Turn it into questions and review them on time.</span></span></a></li><li><a href="journal.html"><img src="../img/desk/journal.webp" alt="" width="76" height="76" loading="lazy"><span><b>Journal</b><span>Add a day to Memory when you want it to be found.</span></span></a></li><li><a href="routines.html"><img src="../img/desk/routines.webp" alt="" width="76" height="76" loading="lazy"><span><b>Routines</b><span>Have your documents searched for deadlines each week.</span></span></a></li></ul></div></section>
+<section class="band cta-end"><div class="wrap"><h2 class="h">Start with the contract <em>you never finished reading.</em></h2><div class="row"><a class="btn go" href="../app.html#memory">Add a document</a><a class="btn" href="../help/key.html">Set up your AI key</a></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html" aria-current="page">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/memory.js"></script>
+</body>
+</html>
