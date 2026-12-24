@@ -12,14 +12,22 @@ export const PAGES = ['index.html', 'app.html', ...FOLDERS.flatMap(d => readdirS
 
 /** The only servers the site may call. A new address in the code has to be added here as well. */
 export const HOSTS = ['https://api.anthropic.com', 'https://mainnet.base.org', 'https://sepolia.base.org', 'https://base-rpc.publicnode.com', 'https://base-sepolia-rpc.publicnode.com', 'https://1rpc.io', 'https://base.drpc.org', 'https://base-sepolia.drpc.org'];
+/** The two pages that open wallets, and what Privy needs there while config.js has its app ID. No other page may reach these servers. */
+export const WALLET_PAGES = ['app.html', 'features/file-stamp.html'];
+export const PRIVY = {
+  connect: ['https://auth.privy.io', 'https://explorer-api.walletconnect.com', 'wss://relay.walletconnect.org'],
+  frame: ['https://auth.privy.io', 'https://verify.walletconnect.org'], img: ['https://explorer-api.walletconnect.com'],
+  style: ["'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='", "'sha256-QlwpTd7Ve6xx/zCJuRcdEKxpvG41xq7uvysQt5tkwaY='"], // an empty style element, which Privy fills through the CSSOM, and one fixed rule of its buttons. No other style block may appear
+};
+const wide = page => WALLET_PAGES.includes(page) && !!config().site.privy;
 /** Fingerprints of the short scripts written inside a page (app.html sets the theme before it draws). Nothing else may run inline. */
 const inline = () => [...new Set([...PAGES, '404.html'].flatMap(p => [...read(p).replace(/<!--[\s\S]*?-->/g, '').matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)))];
 
 /** The policy of every normal page. Styles in attributes are allowed because the app sets sizes and positions that way; style blocks and inline scripts are not. */
-export const policy = () => [
-  "default-src 'self'", ['script-src', "'self'", ...inline()].join(' '), "style-src 'self'", "style-src-attr 'unsafe-inline'", "img-src 'self' data: blob:",
-  `connect-src 'self' ${HOSTS.join(' ')}`, "frame-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
-].join('; ');
+export const policy = page => { const w = wide(page) ? PRIVY : null, add = k => w?.[k].length ? ' ' + w[k].join(' ') : ''; return [
+  "default-src 'self'", ['script-src', "'self'", ...inline()].join(' '), `style-src 'self'${add('style')}`, "style-src-attr 'unsafe-inline'", `img-src 'self' data: blob:${add('img')}`,
+  `connect-src 'self' ${HOSTS.join(' ')}${add('connect')}`, `frame-src 'self'${add('frame')}`, "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+].join('; '); };
 /** The policy of preview.html, the closed frame for pages written by the AI: own code, no network, no access to the site. */
 export const PREVIEW = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; form-action 'none'; base-uri 'none'";
 
@@ -27,13 +35,14 @@ const ALL = [
   ['X-Content-Type-Options', 'nosniff'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Strict-Transport-Security', 'max-age=31536000'],
   ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'],
 ];
-const main = () => ['Content-Security-Policy', `${policy()}; frame-ancestors 'none'`], frame = ['Content-Security-Policy', `${PREVIEW}; sandbox allow-scripts allow-forms; frame-ancestors 'self'`];
+const main = page => ['Content-Security-Policy', `${policy(page)}; frame-ancestors 'none'`], frame = ['Content-Security-Policy', `${PREVIEW}; sandbox allow-scripts allow-forms; frame-ancestors 'self'`];
 const FRESH = ['Cache-Control', 'public, max-age=0, must-revalidate'], KEEP = ['Cache-Control', 'public, max-age=604800'];
 
 /** _headers, read by Netlify and Cloudflare Pages. Both join a header that two rules set, so no path may match two rules with the same header. */
 export function headersFile() {
-  const block = (path, list) => `${path}\n${list.map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n`, pages = ['/', '/index.html', '/404.html', '/app', '/app.html', ...FOLDERS.map(d => `/${d}/*`), '/js/*'];
-  return `# Written by tools/launch.mjs. Read by Netlify and Cloudflare Pages.\n${[block('/*', ALL), ...pages.map(p => block(p, [main(), FRESH])), ...['/preview', '/preview.html'].map(p => block(p, [frame, FRESH])),
+  const block = (path, list) => `${path}\n${list.map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n`, own = WALLET_PAGES.map(p => dirname(p)); // a folder with a wallet page is written page by page, because /features/* would match that page too
+  const pages = ['/', '/index.html', '/404.html', ...FOLDERS.filter(d => !own.includes(d)).map(d => `/${d}/*`), ...own.filter(d => d !== '.').flatMap(d => [`/${d}/`, ...PAGES.filter(p => dirname(p) === d && !WALLET_PAGES.includes(p)).flatMap(p => [`/${p.replace(/\.html$/, '')}`, `/${p}`])]), '/js/*'];
+  return `# Written by tools/launch.mjs. Read by Netlify and Cloudflare Pages.\n${[block('/*', ALL), ...pages.map(p => block(p, [main(), FRESH])), ...WALLET_PAGES.flatMap(p => [`/${p.replace(/\.html$/, '')}`, `/${p}`].map(x => block(x, [main(p), FRESH]))), ...['/preview', '/preview.html'].map(p => block(p, [frame, FRESH])),
     ...['/css/*', '/config.js'].map(p => block(p, [FRESH])), ...['/img/*', '/fonts/*'].map(p => block(p, [KEEP]))].join('\n')}`;
 }
 /** vercel.json. A visit to /help without the last slash would break the links of that page, so it is sent on. */
@@ -42,19 +51,20 @@ export function vercelFile() {
   return JSON.stringify({
     $schema: 'https://openapi.vercel.sh/vercel.json', framework: null, buildCommand: null, installCommand: null, outputDirectory: '.',
     redirects: [...FOLDERS.filter(d => d !== 'legal').map(d => ({ source: `/${d}`, destination: `/${d}/index.html`, permanent: false })), { source: '/legal', destination: '/legal/privacy.html', permanent: false }, { source: '/app', destination: '/app.html', permanent: false }],
-    headers: [rule('/(.*)', [...ALL]), rule('/((?!preview).*)', [main()]), rule('/preview.html', [frame]), rule('/((?!img/|fonts/).*)', [FRESH]), rule('/(img|fonts)/(.*)', [KEEP])],
+    headers: [rule('/(.*)', [...ALL]), rule(`/((?!preview|${WALLET_PAGES.map(p => p.replace('.', '\\.')).join('|')}).*)`, [main()]), ...WALLET_PAGES.map(p => rule(`/${p.replace('.', '\\.')}`, [main(p)])), rule('/preview.html', [frame]), rule('/((?!img/|fonts/).*)', [FRESH]), rule('/(img|fonts)/(.*)', [KEEP])],
   }, null, 2) + '\n';
 }
 export const REDIRECTS = '# Read by Netlify and Cloudflare Pages.\n/legal /legal/privacy.html 302\n/legal/ /legal/privacy.html 302\n';
 
 /** The values of config.js, checked. Returns { site, wrong } where wrong lists what cannot be used. */
 export function config() {
-  const window = {}; new Function('window', read('config.js'))(window); const site = Object.fromEntries(['domain', 'x', 'github', 'ca', 'operator', 'email'].map(k => [k, String(window.SITE?.[k] ?? '').trim()])), wrong = [], raw = window.SITE ?? {};
+  const window = {}; new Function('window', read('config.js'))(window); const site = Object.fromEntries(['domain', 'x', 'github', 'ca', 'privy', 'operator', 'email'].map(k => [k, String(window.SITE?.[k] ?? '').trim()])), wrong = [], raw = window.SITE ?? {};
   for (const [k, v] of Object.entries(site)) if (v !== (raw[k] ?? '')) wrong.push(`${k}: remove the spaces around the value.`);
   const test = (k, ok, say) => { if (site[k] && !ok(site[k])) wrong.push(`${k}: ${say} Found "${site[k]}".`); };
   test('x', v => /^https:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/?$/.test(v), 'use the full link to your profile, like https://x.com/yourname.');
   test('github', v => /^https:\/\/github\.com\/[\w.-]+(\/[\w.-]+)?\/?$/.test(v), 'use the full link, like https://github.com/you/leafmind.');
   test('ca', v => /^0x[0-9a-fA-F]{40}$/.test(v) && !/^0x0+$/.test(v), 'a contract address is 0x followed by 40 characters (0 to 9, a to f).');
+  test('privy', v => /^c[a-z0-9]{24}$/.test(v), 'use the app ID from the Privy dashboard, 25 characters that start with c. Never the app secret.');
   test('email', v => /^[^\s@<>"',;:]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v), 'use one address, like hello@example.com.');
   test('operator', v => v.length <= 120 && !/[<>]/.test(v), 'use a plain name without < or >.');
   if (site.domain) try { site.base = address(site.domain); } catch (e) { wrong.push(`domain: ${e.message}`); }

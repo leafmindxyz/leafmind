@@ -14,6 +14,7 @@ You need a web address and [Node.js](https://nodejs.org) version 20 or newer on 
    | `x` | Full link to your X profile | The X buttons are hidden |
    | `github` | Full link to your code | The GitHub buttons are hidden |
    | `ca` | Token contract address | The front page says it will be posted at launch |
+   | `privy` | App ID of your Privy app: 25 characters that start with c. It is public. Never put the app secret here | Leafmind shows its own list of wallets, without email and WalletConnect |
    | `operator` | Who runs the site | Privacy and Terms say that no name is published |
    | `email` | Public contact address | Help says that no address is published, and points to `github` or `x` if one is set |
 
@@ -46,7 +47,46 @@ You need a web address and [Node.js](https://nodejs.org) version 20 or newer on 
 
 6. **Connect your domain** in the settings of the host, and wait until the address opens with https.
 
-7. **Try it yourself**: open the site on a computer and a phone, add your AI key in the app, run one tool, build one page, and open an address that does not exist.
+7. **Set up Privy**, so that Connect wallet works on your address. The steps are [below](#set-up-privy).
+
+8. **Try it yourself**: open the site on a computer and a phone, add your AI key in the app, run one tool, build one page, connect a wallet, and open an address that does not exist.
+
+### Set up Privy
+
+Privy provides the window behind **Connect wallet**. You set it up once, at [dashboard.privy.io](https://dashboard.privy.io). Choose the app **Leafmind** in the list at the left first.
+
+1. **Compare the app ID.** Open Configuration, App settings, Basics. The app ID there must be the value of `privy` in `config.js`. The same page has app secrets. The site does not need one. If a secret ever ends up in a file or a message, delete it there.
+
+2. **Allow your address.** Open Configuration, App settings, Domains. Under Allowed origins, choose Web & mobile web and enter both lines, with `https://` and without a slash at the end:
+
+   ```text
+   https://leafmind.xyz
+   https://www.leafmind.xyz
+   ```
+
+   On any other address, Privy does not open. Visitors see the list of wallets in their browser instead, without email. That is normal on `localhost` and on preview addresses of your host. Do not allow a general address such as `https://*.vercel.app`, because anyone can publish there.
+
+3. **Choose the ways to connect.** Open Authentication. Turn on **Email** and external wallets for Ethereum. Leave the others off. Leafmind offers only these two, so another one would not appear in the window.
+
+4. **Leave embedded wallets as they are.** An embedded wallet is the one Privy makes for an email address. Leafmind asks for it itself, so automatic creation may stay off in the dashboard. Leafmind does not use the smart wallets of Privy, so leave them off too.
+
+5. **Leave these two off**, because each needs a change in the code first:
+   - **CAPTCHA**, in App settings, Advanced. The security rules of the site block the CAPTCHA server.
+   - **HttpOnly cookies**, in App settings, Domains. Privy would then use a server address under your domain that the security rules do not allow, and the app would work on one exact domain only.
+
+6. **Protect your Privy login.** Click the profile icon, open Account preferences, and choose Enroll to add an authenticator app or a passkey.
+
+7. **Test it on your own address.** Connect a browser wallet and a phone wallet. Then use your own email address: look at the wallet address in Settings, send it a little ETH on Base, seal one receipt, export the key and disconnect.
+
+**Optional: your own WalletConnect project ID.** Phone wallets work without it, through an ID that comes with Privy. For more than a small number of visitors, use your own. The licence of WalletConnect asks for a commercial agreement above 500 monthly active users or 2,500,000 calls a month.
+
+1. Create a project at [dashboard.reown.com](https://dashboard.reown.com) and copy its project ID. If you limit its domains, add leafmind.xyz and www.leafmind.xyz.
+2. Look for the WalletConnect project ID among the wallet settings in the Privy dashboard and enter it there. Privy's guides do not say on which page it is, so ask support@privy.io if you cannot find it.
+3. Or put it in the code: in `tools/privy/main.js`, add `walletConnectCloudProjectId: 'your ID',` next to `loginMethods`, and run `node tools/privy/build.mjs`.
+
+**When somebody asks you to delete their email wallet.** On the Users page of the dashboard you can find a person by email address. Remind them to export the key or move what is in the wallet first. Then [delete the user](https://docs.privy.io/user-management/users/managing-users/deleting-users) through Privy's API. This is the one task that needs an app secret: use it only on your own computer, and delete it afterwards. To have Privy remove the data it still keeps, write to privacy@privy.io with your app ID and the user ID.
+
+Privy's own guides: [allowed domains](https://docs.privy.io/recipes/dashboard/allowed-domains), [login methods](https://docs.privy.io/basics/get-started/dashboard/configure-login-methods), [security checklist](https://docs.privy.io/security/implementation-guide/security-checklist).
 
 ### When you change something later
 
@@ -63,6 +103,6 @@ GitHub Pages does not let a site set its own headers. The main security rules ar
 `_headers` (Netlify and Cloudflare Pages) and `vercel.json` tell the browser what the site may do. `launch.mjs` writes them from `tools/pages.mjs`, so change them there.
 
 - Only script files of the site run. No script written inside a page is allowed, except the short one in `app.html` that sets the theme, which is known by its fingerprint.
-- The browser may call only the Claude API and the public Base servers listed in `tools/pages.mjs`. If you add a server to the code, add it there too. Connected apps are reached by Anthropic, not by the browser.
-- Style attributes are allowed, because the app sets sizes and positions with them. Style blocks are not.
+- The browser may call only the Claude API and the public Base servers listed in `tools/pages.mjs`. If you add a server to the code, add it there too. While `privy` is filled in, `app.html` and `features/file-stamp.html` may also reach `auth.privy.io` and three servers of WalletConnect. No other page may. Connected apps are reached by Anthropic, not by the browser.
+- Style attributes are allowed, because the app sets sizes and positions with them. Style blocks are not, except two fixed ones of Privy on those two pages, which are known by their fingerprints.
 - Pages written by the AI are shown by `preview.html`, a closed frame. Their own code runs there, without network, storage or access to Leafmind.

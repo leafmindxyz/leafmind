@@ -27,6 +27,7 @@ const P = '../product/', F = '../features/', T = [ // title, page, address, what
   ['Is there a token?', 'Questions', 'faq.html#is-token', 'What the CA line on the front page means.', 'coin crypto launch airdrop contract'],
   ['Where the contract address is posted', 'Questions', 'faq.html#address', 'On the front page of this site, and only there.', 'ca token scam fake buy'],
   ['Never share a seed phrase', 'Questions', 'faq.html#seed', 'No part of Leafmind has a use for it.', 'private key recovery wallet scam stolen'],
+  ['Use an email address as a wallet', 'Questions', 'faq.html#privy', 'What Privy is, what it receives and how to fund the wallet.', 'privy connect wallet login sign in embedded walletconnect phone export key'],
   ['What a seal costs', 'Questions', 'faq.html#seal-cost', 'The network fee on Base, shown by your wallet before you confirm.', 'gas fee eth price transaction'],
   ['Which network Leafmind uses', 'Questions', 'faq.html#network', 'Base, and Base Sepolia for practice.', 'chain testnet ethereum l2'],
   ['A seal is still waiting', 'Questions', 'faq.html#seal-stuck', 'Finish checking later, or send it again.', 'pending stuck transaction confirm'],

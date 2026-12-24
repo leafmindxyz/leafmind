@@ -1,4 +1,6 @@
-// Finds the wallets in this browser (EIP-6963, then window.ethereum) and asks which one to use.
+// Connecting a wallet and sending one transaction. With a Privy app id in config.js, Privy shows the window where people
+// choose a wallet or use an email address. Without one, or when Privy cannot be reached, Leafmind shows its own list of
+// the wallets in this browser (EIP-6963, then window.ethereum).
 import { ls } from './store.js';
 import { CHAINS, rpc } from './proof.js';
 import { h } from './ui.js';
@@ -31,12 +33,12 @@ const KNOWN = [
 const plain = s => s.toLowerCase().replace(/wallet|[^a-z0-9]/g, '');
 
 /** Opens the picker. Resolves with { from, provider, name }, or null when the person closes it. */
-export function pick({ title = 'Choose your wallet', text = 'Connecting only shares your address. It costs nothing and sends nothing on chain.', skip = 'Cancel' } = {}) {
+export function pick({ title = 'Choose your wallet', text = 'Connecting only shares your address. It costs nothing and sends nothing on chain.', skip = 'Cancel', note = '' } = {}) {
   return new Promise(done => {
     const box = document.createElement('dialog'); box.className = 'wallets'; box.setAttribute('aria-labelledby', 'wt'); let out = null, busy = '', error = '', turn = 0;
     redraw = () => {
       const all = here(), taken = new Set(all.map(w => plain(w.name))), phone = matchMedia('(pointer:coarse)').matches, url = location.href.split('#')[0];
-      box.innerHTML = `<h2 id="wt">${h(title)}</h2><p>${h(text)}</p>
+      box.innerHTML = `<h2 id="wt">${h(title)}</h2><p>${h(text)}</p>${note && `<p class="small" role="status">${h(note)}</p>`}
         ${all.length ? `<h3>In this browser</h3><ul>${all.map(w => `<li><button type="button" data-w="${h(w.id)}"><img src="${h(w.icon)}" alt=""><b>${h(w.name)}</b><span>${busy === w.id ? 'Check your wallet' : 'Any EVM network'}</span></button></li>`).join('')}</ul>` : ''}
         <p class="bad" role="alert">${h(error)}</p>
         <h3>${all.length ? 'Other wallets' : phone ? 'Open Leafmind inside your wallet app' : 'No wallet found in this browser yet'}</h3>
@@ -61,13 +63,67 @@ const why = (e, net) => no(e) ? 'You cancelled in the wallet.' : e?.code === -32
   : /insufficient funds|gas required exceeds allowance/i.test(`${e?.message} ${e?.data?.message}`) ? `This account does not have enough ETH${net ? ' on ' + net : ''} for the network fee. Nothing was sent.` : (typeof e === 'string' ? e : e?.message) || 'The wallet did not answer.';
 async function open(w) {
   let list; try { list = await ask(w.provider, 'eth_requestAccounts'); } catch (e) { throw new Error(why(e)); }
-  if (!list?.[0]) throw new Error('Unlock your wallet first.'); return { from: list[0], provider: w.provider, name: w.name };
+  if (!list?.[0]) throw new Error('Unlock your wallet first.'); return { from: list[0], provider: w.provider, name: w.name, embedded: w.embedded };
 }
-export async function connect(opt) { const a = await pick(opt); if (a) ls.set('address', a.from); return a; }
+
+/* ---------- Privy ---------- */
+const AUTH = 'https://auth.privy.io', LATER = 'Privy could not be reached. An ad blocker, a strict network or an outage can cause this.';
+export const appId = () => window.SITE?.privy ?? ''; // config.js
+const key = () => ls.get('wallet')?.match(/^privy:(\w+:.*)$/)?.[1] ?? ''; // "injected:io.metamask", "embedded:io.privy.wallet", "wallet_connect_v2:rainbow"
+/** Privy writes down the address of every wallet it sees, also when nobody connected here or after a disconnect. Then nothing of it may stay. */
+const tidy = () => { setTimeout(() => { if (!key()) try { for (const n of Object.keys(localStorage)) if (/^privy:(connections$|.*:active-wallet)/.test(n)) localStorage.removeItem(n); } catch { /* private mode */ } }, 500); };
+let live = null; // Privy is a large package from this site that talks to auth.privy.io, so it loads only when somebody connects or uses a wallet
+const privy = () => live ??= (async () => {
+  const id = appId(); if (!id) return null;
+  const r = await fetch(`${AUTH}/api/v1/apps/${id}`, { headers: { 'privy-app-id': id }, signal: AbortSignal.timeout?.(8000) }).catch(() => null); if (!r?.ok) throw new Error(LATER); // a blocked address is known at once this way
+  const own = (await r.json().catch(() => null))?.allowed_domains ?? []; if (own.length && !own.some(d => d === location.origin || d.includes('*'))) throw new Error('The wallet window is not set up for this address of the site.'); // the list is kept in the Privy dashboard. Without this check a preview address waits in vain
+  const { start } = await import('./vendor/privy/privy.js').catch(() => { throw new Error(LATER); });
+  return start({ id, logo: asset('logo.svg'), terms: asset('legal/terms.html'), privacy: asset('legal/privacy.html'), rpc: Object.fromEntries(Object.values(CHAINS).map(c => [c.id, c.rpc])), changed: tidy }).catch(() => { throw new Error(LATER); });
+})().catch(e => { live = null; throw e; });
+
+/** A small window of our own with one or two buttons. Resolves with true, or with false when the person closes it. */
+const note = (title, text, skip, yes) => {
+  const box = document.createElement('dialog'); box.className = 'wallets ask-first'; box.setAttribute('aria-labelledby', 'wn'); let ok = false;
+  box.innerHTML = `<h2 id="wn">${h(title)}</h2><p>${h(text)}</p><div class="row">${yes ? `<button class="btn go" type="button" data-y>${h(yes)}</button>` : ''}<button class="btn" type="button">${h(skip)}</button></div>`;
+  const gone = new Promise(done => { box.onclose = () => { box.remove(); done(ok); }; }); box.onclick = e => { const b = e.target.closest('button'); if (b) { ok = 'y' in b.dataset; box.close(); } };
+  document.body.append(box); box.showModal(); return { gone, close: () => { ok = true; box.close(); } };
+};
+/** Asks for a wallet. `first` shows a question of our own before anything is loaded from or sent to Privy. */
+export async function connect({ first, ...opt } = {}) {
+  let a; const { skip = 'Cancel' } = opt;
+  if (appId()) {
+    if (first && !await note('Connect a wallet?', 'You need one only to seal receipts and stamp files. No wallet yet? An email address is enough to make one.', skip, 'Connect wallet').gone) return null;
+    let p, failed, stop = false; const ready = privy().catch(e => { failed = e; });
+    p = await Promise.race([ready, new Promise(r => { setTimeout(r, 150); })]);
+    if (!p && !failed) { const box = note('Opening the wallet window', 'This can take a moment the first time.', 'Cancel'); p = await Promise.race([ready, box.gone.then(() => { stop = true; })]); if (stop) return null; box.close(); }
+    if (p) { a = await p.connect(key().startsWith('embedded:')); if (a) ls.set('wallet', 'privy:' + a.id); else tidy(); }
+    else a = await pick({ ...opt, note: `${failed?.message ?? LATER} You can still use a wallet that is in this browser. Email is not available now.` });
+  } else a = await pick(opt);
+  if (a) ls.set('address', a.from); return a;
+}
+/** The wallet that was connected before, ready to be asked. Null when there is none, or when it is gone. */
+async function remembered() {
+  const k = key(), kept = ls.get('wallet'), own = id => here().find(w => w.id === id); if (!k) return own(kept);
+  try { const p = await privy(); const w = await p?.find(k, ls.get('address')); if (w) return w; } catch (e) { if (!k.startsWith('injected:')) throw new Error(`${e.message} Try again later. Nothing was sent.`); }
+  return k.startsWith('injected:') ? own(k.slice(9)) ?? null : null; // an extension answers this page without Privy too. Privy also skips a locked one, which only has to be opened
+}
+export const byEmail = () => key().startsWith('embedded:');
+/** Lets the owner of an email wallet copy its private key, in a frame of Privy that this page cannot read. */
+export async function exportKey() { const p = await privy(); if (!p || !await p.exportKey()) throw new Error('Connect the wallet again, then try once more.'); }
+
+const TRACES = /^(privy[:-]|wc@2:|WALLETCONNECT_|-walletlink:|cbwsdk|-CBWSDK)/i;
+/** Forgets the wallet here, ends the session with Privy and the link to a phone wallet, and removes what they stored in this browser. */
+export async function disconnect() {
+  const k = key(); ls.del('address'); ls.del('wallet'); let error = '';
+  if (live || k && !k.startsWith('injected:')) try { await Promise.race([privy().then(p => p?.leave()), new Promise((_, no) => { setTimeout(no, 12000); })]); } catch { if (k.startsWith('embedded:')) error = 'Privy could not be reached, so only this browser forgot the session.'; }
+  for (const s of ['localStorage', 'sessionStorage']) try { for (const n of Object.keys(window[s])) if (TRACES.test(n)) window[s].removeItem(n); } catch { /* private mode */ }
+  for (const c of document.cookie.split('; ')) if (c.startsWith('privy-')) document.cookie = `${c.split('=')[0]}=; path=/; max-age=0; secure`;
+  try { for (const { name } of await indexedDB.databases()) if (/^WALLET_CONNECT/.test(name)) indexedDB.deleteDatabase(name); } catch { /* an old browser */ } return error;
+}
 
 /** Sends one transaction on the chosen network and returns its hash. `before` gets { from, since } just before the wallet asks, so a lost hash can be found again. */
 export async function send(chain, tx, before) {
-  const c = CHAINS[chain], hex = '0x' + chain.toString(16), usual = here().find(w => w.id === ls.get('wallet'));
+  const c = CHAINS[chain], hex = '0x' + chain.toString(16), usual = await remembered();
   const a = usual ? await open(usual) : await connect({ title: 'Choose a wallet to pay with', text: `This goes on ${c.name}. Your wallet shows the fee before anything is sent.` });
   if (!a) throw new Error('No wallet chosen. Nothing was sent.'); ls.set('address', a.from);
   const p = a.provider, on = async (tries = 5) => { for (let i = 0; i < tries; i++) { if (Number(await ask(p, 'eth_chainId', undefined, 15000)) === chain) return true; await new Promise(r => setTimeout(r, i * 150)); } return false; }; // some wallets report the switch a moment late
@@ -79,6 +135,10 @@ export async function send(chain, tx, before) {
   if (!await on()) throw new Error(`Your wallet is not on ${c.name}. Nothing was sent.`);
   const [code, block] = await Promise.all([rpc(chain, 'eth_getCode', [a.from, 'latest']), rpc(chain, 'eth_blockNumber', [])].map(x => x.catch(() => null)));
   if (code?.length > 2 && !/^0xef0100/i.test(code)) throw new Error('This account is a smart contract wallet. Its transactions go through another contract, so the seal could not be checked. Use an ordinary account. Nothing was sent.');
+  if (a.embedded) { // a new email wallet is empty, and Privy only says that after it asked
+    const [has, price] = await Promise.all([rpc(chain, 'eth_getBalance', [a.from, 'latest']), rpc(chain, 'eth_gasPrice', [])].map(x => x.catch(() => null)));
+    if (has && price && BigInt(has) < BigInt(price) * 23000n) throw new Error(`Your wallet needs a little ETH on ${c.name} for the network fee. Send some to ${a.from}, then try again. Nothing was sent.`);
+  }
   await before?.({ from: a.from, since: block && Number(block) });
   let out; try { out = await ask(p, 'eth_sendTransaction', [{ from: a.from, value: '0x0', chainId: hex, ...tx }]); } catch (e) { throw new Error(why(e, c.name) + (no(e) ? ' Nothing was sent.' : '')); }
   if (!/^0x[0-9a-f]{64}$/i.test(out)) throw new Error('Your wallet did not return a transaction hash. Look at its activity before you try again.'); return out.toLowerCase();

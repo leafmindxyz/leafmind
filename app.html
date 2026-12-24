@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-QlwpTd7Ve6xx/zCJuRcdEKxpvG41xq7uvysQt5tkwaY='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://explorer-api.walletconnect.com; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://auth.privy.io https://explorer-api.walletconnect.com wss://relay.walletconnect.org; frame-src 'self' https://auth.privy.io https://verify.walletconnect.org; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Leafmind</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Leafmind">
@@ -46,6 +46,7 @@
 <script src="js/vendor/marked.js" defer></script>
 <script src="js/vendor/purify.js" defer></script>
 <script src="js/vendor/anthropic.min.js" defer></script>
+<script src="config.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

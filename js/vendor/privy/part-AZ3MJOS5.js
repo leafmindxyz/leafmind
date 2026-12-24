@@ -1,0 +1,1 @@
+import{c as m,d as t}from"./part-UVAVI3U7.js";import"./part-PC3UVPAU.js";import"./part-WM7ZQBMW.js";import"./part-57M3I7BI.js";import"./part-G5GR4SCT.js";import"./part-PGAAKNGB.js";import"./part-NLYN2FXZ.js";import{g as o}from"./part-QCTMBZXS.js";o();export{m as tempo,t as tempoModerato};

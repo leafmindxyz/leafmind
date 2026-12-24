@@ -1,0 +1,13 @@
+{
+  "name": "leafmind-privy",
+  "private": true,
+  "type": "module",
+  "description": "Only for rebuilding js/vendor/privy/. See build.mjs. Visitors and hosts never need this.",
+  "dependencies": {
+    "@privy-io/react-auth": "3.54.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.57.17"
+  }
+}

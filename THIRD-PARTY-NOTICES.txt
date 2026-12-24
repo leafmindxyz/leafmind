@@ -8,6 +8,9 @@ js/vendor/anthropic.min.js: Anthropic TypeScript SDK (MIT)
 js/vendor/marked.js: marked (MIT)
 js/vendor/purify.js: DOMPurify (Apache 2.0 or MPL 2.0)
 js/vendor/pdf*.mjs: PDF.js, Mozilla (Apache 2.0)
+js/vendor/privy/: Privy React SDK (Apache 2.0) with React (MIT), viem (MIT), styled-components (MIT), WalletConnect and
+  others. All 91 packages with their versions and full licence texts are in js/vendor/privy/LICENSES.txt.
+  Portions © 2025 Reown, Inc. All Rights Reserved. (WalletConnect, under the WalletConnect Community License Agreement)
 fonts/: Mona Sans, GitHub, and Source Serif 4, Adobe (SIL Open Font License 1.1)
 
 Full texts follow.

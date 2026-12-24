@@ -35,7 +35,7 @@ Most AI tools forget what you told them yesterday. Leafmind keeps your correctio
 | What | How it works |
 |---|---|
 | **Learns from you** | Correct an answer and it becomes a lesson. A new version of a tool must beat the old one on lessons it has not seen. |
-| **Stays with you** | No account and no Leafmind server. Your work is saved in your browser, and you can download all of it. |
+| **Stays with you** | No Leafmind account and no Leafmind server. Your work is saved in your browser, and you can download all of it. |
 | **Runs on your key** | Requests go from your browser straight to the Claude API. You see an estimate of what you spent each day. |
 | **Proves your work** | One transaction of 0 ETH on Base seals a whole batch of receipts. Anyone can check a proof file for free. |
 
@@ -130,8 +130,24 @@ flowchart TB
 | Value | 0 ETH. The wallet pays only the network fee. |
 | Data | `LEAFM1`, then the 32-byte Merkle root, then the number of receipts as 4 bytes |
 | Contract | None |
+| Wallets | A wallet in the browser, a wallet on the phone, or one made with an email address |
 
 Only fingerprints go on chain, never your text. A proof shows that a wallet had an exact text no later than the time of the block. Checking one needs no key, no wallet and no account.
+
+### Connecting a wallet
+
+**Connect wallet** opens the window of [Privy](https://www.privy.io). Connecting only shares an address: there is no message to sign.
+
+| Wallet | How it connects | Who holds the key |
+|---|---|---|
+| In the browser | Found by itself through EIP-6963 | The wallet |
+| On the phone | WalletConnect | The wallet |
+| Email address | A code by email, then Privy makes a wallet | Privy, in secure hardware. The owner can export it in Settings. |
+
+- Privy loads only when somebody connects or uses a wallet, never on a plain visit.
+- An email wallet starts empty and needs a little ETH on Base for the network fee.
+- Smart contract wallets are refused, because their seals cannot be checked.
+- If Privy is not set up or cannot be reached, Leafmind shows its own list of the wallets in the browser. Email wallets and WalletConnect need Privy.
 
 ## Architecture
 
@@ -140,16 +156,23 @@ flowchart TB
   subgraph Browser["Your browser"]
     UI[Website and app] --> Store[(IndexedDB)]
     UI --> Frame[Closed preview frame]
-    UI --> Wallet[Your wallet]
+    UI -- on Connect wallet --> Window[Wallet window by Privy]
+    Window --> Wallet[Browser wallet]
   end
   UI -- your key --> Claude[Claude API]
   Claude --> MCP[Apps you connect over MCP]
-  UI -- read only --> RPC[Public Base servers]
+  UI -- lookups --> RPC[Public Base servers]
+  Window -- email sign-in and signing --> Privy[Privy]
+  Window -- encrypted messages --> Relay[WalletConnect relay]
+  Relay --> Phone[Phone wallet]
+  Window -- signed seal of an email wallet --> RPC
   Wallet -- seal --> Base[(Base)]
+  Phone -- seal --> Base
+  RPC --- Base
 ```
 
-- **Static.** Plain HTML, CSS and JavaScript modules. No framework, no build step and no backend.
-- **Strict by default.** A Content Security Policy limits scripts to the files of this site and calls to the Claude API and the listed Base servers.
+- **Static.** Plain HTML, CSS and JavaScript modules. No build step and no backend. The one framework, React, comes inside the finished Privy bundle and loads only with the wallet window.
+- **Strict by default.** A Content Security Policy limits scripts to the files of this site, and calls to the Claude API and the listed Base servers. Only `app.html` and `features/file-stamp.html` may also reach Privy and WalletConnect.
 - **Isolated previews.** Pages written by AI run in a frame with no network, no storage and no access to the app.
 - **Steady under load.** Several Base servers per network, saves that merge between tabs, and routines that run in one tab only.
 
@@ -163,7 +186,7 @@ leafmind/
 ├── index.html          Website
 ├── app.html            The app
 ├── preview.html        Closed frame for pages made in Build
-├── config.js           Domain, links, contract address, contact
+├── config.js           Domain, links, contract address, Privy app ID, contact
 ├── product/            One page for each part of the product
 ├── features/           The ten tools
 ├── help/               Getting started, AI key, apps, questions, security
@@ -176,15 +199,17 @@ leafmind/
 │   ├── tools.js        The built-in Studio tools and their instructions
 │   ├── ai.js           Calls to the Claude API, models and prices
 │   ├── proof.js        Receipts, Merkle tree and Base
-│   ├── wallet.js       Finding and using a wallet
+│   ├── wallet.js       Connecting a wallet through Privy, and sending a seal
 │   ├── store.js        Saving in the browser
 │   ├── backup.js       Download and restore
 │   ├── features/       Code of the ten tools
 │   ├── pages/          Code of the product and help pages
 │   └── vendor/         Libraries
+│       └── privy/      Finished Privy bundle and its licences
 ├── img/                Artwork and screenshots
 ├── docs/               Launch guide and README images
 └── tools/              launch.mjs, check.mjs and the rules they share
+    └── privy/          Source and build script of the Privy bundle
 ```
 
 </details>
@@ -203,6 +228,8 @@ To use the AI:
 2. Open the app, go to **Settings** and add the key. It is kept in your browser.
 3. Open **Studio**, pick a tool and run it.
 
+On `localhost`, **Connect wallet** normally shows the list of wallets in your browser, because the Privy app accepts only the addresses in its dashboard. See the [launch guide](docs/LAUNCH.md#set-up-privy).
+
 Claude Opus 5.6, the default model, needs an API account with 30-day data retention. You can choose Sonnet or Haiku in Settings.
 
 ## Configuration
@@ -215,8 +242,11 @@ Everything you set is in [`config.js`](config.js).
 | `x` | X profile |
 | `github` | Repository |
 | `ca` | Token contract address |
+| `privy` | App ID from the [Privy dashboard](https://dashboard.privy.io), which is public. Empty means the wallet list of Leafmind itself, without email and WalletConnect. |
 | `operator` | Name shown in Privacy and Terms |
 | `email` | Public contact address |
+
+The Privy app secret is not needed and must never be in these files. The app ID in this repository works only on leafmind.xyz. For your own copy, create your own Privy app or leave `privy` empty.
 
 Then write the values into the pages and check the result. Both commands need Node.js 20 or newer and install nothing.
 
@@ -226,6 +256,14 @@ node tools/launch.mjs
 
 ```bash
 node tools/check.mjs
+```
+
+### The Privy bundle
+
+Privy is published as a React package, so `js/vendor/privy/` holds a finished build of it: 2.75 MB in 170 files, of which about 0.46 MB compressed is loaded with the first press of **Connect wallet**. Rebuild it only after a change in `tools/privy/`. This needs npm and takes about 20 seconds.
+
+```bash
+node tools/privy/build.mjs
 ```
 
 ## Deployment
@@ -246,17 +284,23 @@ The full steps are in the [launch guide](docs/LAUNCH.md).
 | Area | Used |
 |---|---|
 | AI | Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5 through the Anthropic TypeScript SDK, with MCP for connected apps |
-| Chain | Base, EIP-1193 and EIP-6963 wallets, JSON-RPC |
+| Chain | Base, JSON-RPC, Merkle trees with SHA-256 |
+| Wallets | Privy React SDK 3.54, WalletConnect, EIP-1193 and EIP-6963, bundled with esbuild |
 | Storage | IndexedDB, with Web Locks and BroadcastChannel between tabs |
 | Documents | PDF.js, Marked, DOMPurify |
 | Type | Mona Sans and Source Serif 4 |
 
 ## Security
 
-The key stays in the visitor's browser and is sent only to the Claude API. The [security page](https://leafmind.xyz/help/security.html) lists what is stored, where data goes and how to remove it.
+- The API key stays in the visitor's browser and is sent only to the Claude API.
+- Only the app and File Stamp may contact Privy and WalletConnect: `auth.privy.io`, `explorer-api.walletconnect.com`, `relay.walletconnect.org` and `verify.walletconnect.org`. Every other page is closed to them.
+- Privy receives the internet address, the browser type and usage events of people who connect a wallet, and the email address of those who use one.
+- A seal sends 0 ETH. Leafmind never asks for a token approval, a seed phrase or a signed message.
+
+The [security page](https://leafmind.xyz/help/security.html) lists what is stored, where data goes and how to remove it.
 
 To report a problem, message [@leafmindxyz](https://x.com/leafmindxyz) on X and ask for a private channel. Please do not post details in public.
 
 ## License
 
-[MIT](LICENSE.txt). Based on [Grove](https://github.com/charles-grove/grove). Libraries, fonts and logos are listed in [third-party notices](THIRD-PARTY-NOTICES.txt).
+[MIT](LICENSE.txt). Based on [Grove](https://github.com/charles-grove/grove). Libraries, fonts and logos are listed in [third-party notices](THIRD-PARTY-NOTICES.txt), and the packages inside the Privy bundle in [its own list](js/vendor/privy/LICENSES.txt). Portions © 2025 Reown, Inc. All Rights Reserved.

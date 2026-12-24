@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
-import { config, HOSTS, PAGES, read, ROOT } from './pages.mjs';
+import { config, HOSTS, PRIVY, PAGES, read, ROOT } from './pages.mjs';
 
 const bad = [], warn = [], files = [], folders = new Set(['']);
 (function walk(d) { for (const f of readdirSync(join(ROOT, d), { withFileTypes: true })) { const p = d ? `${d}/${f.name}` : f.name; if (['.git', 'node_modules', '.vercel', '.netlify', '.wrangler'].includes(f.name)) { if (f.name === 'node_modules') bad.push('node_modules is not needed and must not go online. Delete it.'); continue; } if (f.isDirectory()) { folders.add(p); walk(p); } else files.push(p); } })('');
@@ -29,13 +29,17 @@ for (const f of text.filter(f => /^js\/.*\.js$/.test(f))) {
   const t = read(f); for (const m of t.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)'(\.[^']+)'/g)) look(f, m[1]); for (const m of t.matchAll(/new URL\('(\.[^']*[a-z0-9])', import\.meta\.url\)/g)) look(f, m[1]);
   for (const m of t.matchAll(/["'`(]((?:\.\.\/)?img\/[\w/-]+\.\w+)/g)) look(f, m[1].replace('../', ''), '.');
   if (/\.srcdoc\s*=|\ssrcdoc="/.test(t)) bad.push(`${f}: uses srcdoc. The security rules stop scripts in such a frame, so the Build preview would be dead. Write data-page instead of srcdoc and import js/preview.js.`);
-  for (const m of t.matchAll(/https:\/\/[a-z0-9.-]*(?:\brpc\b|rpc\.|\.base\.org|drpc|api\.)[a-z0-9.-]*/g)) if (!HOSTS.includes(m[0]) && !/api-|basescan/.test(m[0])) bad.push(`${f}: calls ${m[0]}, which the security rules do not allow. Add it to HOSTS in tools/pages.mjs and run tools/launch.mjs.`);
+  for (const m of t.matchAll(/https:\/\/[a-z0-9.-]*(?:\brpc\b|rpc\.|\.base\.org|drpc|api\.)[a-z0-9.-]*/g)) if (![...HOSTS, ...PRIVY.connect].includes(m[0]) && !/api-|basescan/.test(m[0])) bad.push(`${f}: calls ${m[0]}, which the security rules do not allow. Add it to HOSTS in tools/pages.mjs and run tools/launch.mjs.`);
 }
 
 /* Values. */
-try { const { site, wrong } = config(); wrong.forEach(w => bad.push(`config.js, ${w}`)); for (const [k, say] of [['domain', 'Link previews on X will have no picture.'], ['x', 'The X buttons stay hidden.'], ['github', 'The GitHub buttons stay hidden.'], ['ca', 'The front page says the contract address follows at launch.'], ['operator', 'Privacy and Terms name nobody.'], ['email', 'Visitors cannot write to you, and there is no security.txt.']]) if (!site[k]) warn.push(`config.js, ${k} is empty. ${say}`); }
+try { const { site, wrong } = config(); wrong.forEach(w => bad.push(`config.js, ${w}`)); for (const [k, say] of [['domain', 'Link previews on X will have no picture.'], ['x', 'The X buttons stay hidden.'], ['github', 'The GitHub buttons stay hidden.'], ['ca', 'The front page says the contract address follows at launch.'], ['privy', 'The app shows its own list of wallets, without email.'], ['operator', 'Privacy and Terms name nobody.'], ['email', 'Visitors cannot write to you, and there is no security.txt.']]) if (!site[k]) warn.push(`config.js, ${k} is empty. ${say}`); }
 catch (e) { bad.push(`config.js cannot be read: ${e.message}`); }
 try { const old = execFileSync(process.execPath, [join(ROOT, 'tools/launch.mjs'), '--check'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); if (old) bad.push(`Out of date: ${old.split('\n').join(', ')}. Run: node tools/launch.mjs`); } catch { bad.push('tools/launch.mjs stopped with a message. Run it to see why.'); }
+
+/* Privy. */
+if (config().site.privy && !there.has('js/vendor/privy/privy.js')) bad.push('config.js, privy is set, but js/vendor/privy/ is missing. Run: node tools/privy/build.mjs');
+if (/privy[^\n]*secret["']?\s*[:=]\s*["'][^"']/i.test(read('config.js')) || text.some(f => !f.startsWith('tools/') && /privy_app_secret_|\bprivy_[A-Za-z0-9]{40,}/i.test(read(f)))) bad.push('An app secret of Privy is in the files. Remove it, and make a new one in the Privy dashboard. The site needs only the app ID.');
 
 /* Leftovers. */
 for (const f of files) {
