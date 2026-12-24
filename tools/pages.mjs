@@ -4,7 +4,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+/** The folder of the project, and the folder that goes online. */
+export const HOME = join(dirname(fileURLToPath(import.meta.url)), '..'), ROOT = join(HOME, 'site');
 export const read = f => readFileSync(join(ROOT, f), 'utf8'), has = f => existsSync(join(ROOT, f));
 export const FOLDERS = ['product', 'features', 'help', 'legal'];
 /** Every page a visitor can open. 404.html and preview.html are handled apart. */
@@ -53,7 +54,7 @@ export function headersFile() {
 export function vercelFile() {
   const apart = special(), rule = (source, list) => ({ source, headers: list.map(([key, value]) => ({ key, value })) });
   return JSON.stringify({
-    $schema: 'https://openapi.vercel.sh/vercel.json', framework: null, buildCommand: null, installCommand: null, outputDirectory: '.',
+    $schema: 'https://openapi.vercel.sh/vercel.json', framework: null, buildCommand: null, installCommand: null, outputDirectory: 'site',
     redirects: [...FOLDERS.filter(d => d !== 'legal').map(d => ({ source: `/${d}`, destination: `/${d}/index.html`, permanent: false })), { source: '/legal', destination: '/legal/privacy.html', permanent: false }, { source: '/app', destination: '/app.html', permanent: false }],
     headers: [rule('/(.*)', [...ALL]), rule(`/((?!preview|${apart.map(p => p.replace('.', '\\.')).join('|')}).*)`, [main()]), ...apart.map(p => rule(`/${p.replace('.', '\\.')}`, [main(p)])), rule('/preview.html', [frame]), rule('/((?!img/|fonts/).*)', [FRESH]), rule('/(img|fonts)/(.*)', [KEEP])],
   }, null, 2) + '\n';

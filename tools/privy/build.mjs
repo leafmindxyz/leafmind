@@ -9,7 +9,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-const here = dirname(fileURLToPath(import.meta.url)), to = join(here, '../../js/vendor/privy'), dir = mkdtempSync(join(tmpdir(), 'leafmind-privy-'));
+const here = dirname(fileURLToPath(import.meta.url)), to = join(here, '../../site/js/vendor/privy'), dir = mkdtempSync(join(tmpdir(), 'leafmind-privy-'));
 for (const f of ['main.js', 'package.json', 'package-lock.json']) cpSync(join(here, f), join(dir, f));
 execFileSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: dir, stdio: 'inherit', shell: process.platform === 'win32' });
 

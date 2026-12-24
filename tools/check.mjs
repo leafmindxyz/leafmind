@@ -1,9 +1,9 @@
 // Looks for mistakes before you upload: node tools/check.mjs
 // Checks every link, picture, script and style, the values in config.js, the security rules, and things that should not go online.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, statSync } from 'node:fs';
-import { dirname, join, posix } from 'node:path';
-import { API_PAGES, config, HOSTS, PRIVY, PAGES, read, ROOT } from './pages.mjs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join, posix, relative } from 'node:path';
+import { API_PAGES, config, HOME, HOSTS, PRIVY, PAGES, read, ROOT } from './pages.mjs';
 
 const bad = [], warn = [], files = [], folders = new Set(['']);
 (function walk(d) { for (const f of readdirSync(join(ROOT, d), { withFileTypes: true })) { const p = d ? `${d}/${f.name}` : f.name; if (['.git', 'node_modules', '.vercel', '.netlify', '.wrangler'].includes(f.name)) { if (f.name === 'node_modules') bad.push('node_modules is not needed and must not go online. Delete it.'); continue; } if (f.isDirectory()) { folders.add(p); walk(p); } else files.push(p); } })('');
@@ -35,7 +35,7 @@ for (const f of text.filter(f => /^js\/.*\.js$/.test(f))) {
 /* Values. */
 try { const { site, wrong } = config(); wrong.forEach(w => bad.push(`config.js, ${w}`)); for (const [k, say] of [['domain', 'Link previews on X will have no picture.'], ['x', 'The X buttons stay hidden.'], ['github', 'The GitHub buttons stay hidden.'], ['ca', 'The front page says the contract address follows at launch.'], ['api', 'There is no free AI. Visitors need their own Claude key.'], ['privy', 'The app shows its own list of wallets, without email.'], ['operator', 'Privacy and Terms name nobody.'], ['email', 'Visitors cannot write to you, and there is no security.txt.']]) if (!site[k]) warn.push(`config.js, ${k} is empty. ${say}`); }
 catch (e) { bad.push(`config.js cannot be read: ${e.message}`); }
-try { const old = execFileSync(process.execPath, [join(ROOT, 'tools/launch.mjs'), '--check'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); if (old) bad.push(`Out of date: ${old.split('\n').join(', ')}. Run: node tools/launch.mjs`); } catch { bad.push('tools/launch.mjs stopped with a message. Run it to see why.'); }
+try { const old = execFileSync(process.execPath, [join(HOME, 'tools/launch.mjs'), '--check'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); if (old) bad.push(`Out of date: ${old.split('\n').join(', ')}. Run: node tools/launch.mjs`); } catch { bad.push('tools/launch.mjs stopped with a message. Run it to see why.'); }
 
 /* The server for free AI. */
 const { api } = config().site;
@@ -43,11 +43,16 @@ for (const p of pages) { const m = /connect-src ([^;"]*)/.exec(read(p))?.[1].spl
 if (api) for (const p of API_PAGES) if (!/<script src="(\.\.\/)?config\.js"/.test(read(p))) bad.push(`${p}: does not load config.js, so it does not know the address of the server for free AI.`);
 if (api && !/id="?allowance"?/.test(read('legal/privacy.html'))) bad.push('config.js, api is set, but legal/privacy.html has no part with id="allowance" that says what the server receives and keeps.');
 
+/* Leftovers, in the site and in the rest of the project. */
+for (const d of ['docs', 'server', 'tools', '.github']) if (existsSync(join(HOME, d))) for (const f of readdirSync(join(HOME, d), { recursive: true, withFileTypes: true })) { const p = `../${relative(HOME, join(f.parentPath, f.name))}`; if (!f.isFile() || /\/(node_modules|\.wrangler)\//.test(p)) continue; files.push(p); if (/\.(js|mjs|json|jsonc|md|yml)$/.test(p) && !p.endsWith('package-lock.json')) text.push(p); }
+text.push('../README.md');
+for (const p of ['../README.md', '../docs/LAUNCH.md', '../server/README.md']) for (const m of read(p).matchAll(/\]\((?!https?:|mailto:|#)([^)#\s]+)|<(?:img|a)[^>]*(?:src|href)="(?!https?:|#)([^"#]+)/g)) { links++; if (!existsSync(join(ROOT, dirname(p), m[1] ?? m[2]))) bad.push(`${p.slice(3)}: "${m[1] ?? m[2]}" does not exist.`); }
+
 /* Privy. */
 if (config().site.privy && !there.has('js/vendor/privy/privy.js')) bad.push('config.js, privy is set, but js/vendor/privy/ is missing. Run: node tools/privy/build.mjs');
-if (/privy[^\n]*secret["']?\s*[:=]\s*["'][^"']/i.test(read('config.js')) || text.some(f => !f.startsWith('tools/') && /privy_app_secret_|\bprivy_[A-Za-z0-9]{40,}/i.test(read(f)))) bad.push('An app secret of Privy is in the files. Remove it, and make a new one in the Privy dashboard. The site needs only the app ID.');
+if (/privy[^\n]*secret["']?\s*[:=]\s*["'][^"']/i.test(read('config.js')) || text.some(f => !/^\.\.\/(tools|server\/test)\//.test(f) && /privy_app_secret_|\bprivy_[A-Za-z0-9]{40,}/i.test(read(f)))) bad.push('An app secret of Privy is in the files. Remove it, and make a new one in the Privy dashboard. The site needs only the app ID.');
 
-/* Leftovers. */
+/* Things that should not be there. */
 for (const f of files) {
   if (/(^|\/)(\.env.*|\.DS_Store|Thumbs\.db|.*\.(log|bak|orig|swp|pem|key|zip))$/i.test(f)) bad.push(`${f}: should not go online. Delete it.`);
   if (statSync(join(ROOT, f)).size > 25 * 1024 * 1024) bad.push(`${f}: is over 25 MB. Cloudflare Pages refuses it.`);
@@ -55,7 +60,7 @@ for (const f of files) {
 for (const f of text) {
   const t = read(f); if (/sk-ant-(?!\.\.\.|…|xxx)[\w-]{20,}/.test(t)) bad.push(`${f}: contains what looks like a real Claude API key. Remove it, and delete that key in the Claude Console.`);
   if (/(private.?key|secret|mnemonic)["']?\s*[:=]\s*["'](0x)?[0-9a-f]{64}/i.test(t)) bad.push(`${f}: contains what looks like a private key.`);
-  if (f.startsWith('tools/')) continue; const m = /\b(TODO|FIXME|[Ll]orem ipsum)\b|https?:\/\/(localhost|127\.0\.0\.1)/.exec(t); if (m && f !== 'README.md') bad.push(`${f}: leftover "${m[0]}".`);
+  if (/^\.\.\/(tools|server\/test)\//.test(f)) continue; const m = /\b(TODO|FIXME|[Ll]orem ipsum)\b|https?:\/\/(localhost|127\.0\.0\.1)/.exec(t); if (m && !f.endsWith('.md')) bad.push(`${f}: leftover "${m[0]}".`);
 }
 if (!/Copyright \(c\) 2026 Grove/.test(read('LICENSE.txt'))) bad.push('LICENSE.txt: the line "Copyright (c) 2026 Grove" is missing. The licence requires it.');
 

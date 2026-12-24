@@ -6,7 +6,7 @@ How to put Leafmind online on Vercel, Netlify, Cloudflare Pages or GitHub Pages.
 
 You need a web address and [Node.js](https://nodejs.org) version 20 or newer on your computer. Node is only for the two helper commands below, which install nothing. Visitors do not need it.
 
-1. **Fill in your details.** Open `config.js` in a text editor. Keep the quotes and commas. An empty value is fine.
+1. **Fill in your details.** Open `site/config.js` in a text editor. Keep the quotes and commas. An empty value is fine.
 
    | Value | What it is | While it is empty |
    |---|---|---|
@@ -25,7 +25,7 @@ You need a web address and [Node.js](https://nodejs.org) version 20 or newer on 
    node tools/launch.mjs
    ```
 
-   It uses the domain in `config.js`. To change the domain in the same step, add it to the command: `--domain example.com`. It checks every value, and writes your address into all pages, `sitemap.xml`, `robots.txt` and the security files. If you gave a contract address, it asks Base for the token name so you can see that it is yours. At the end it lists what is still empty. If a value is wrong, it says why and changes nothing.
+   It uses the domain in `site/config.js`. To change the domain in the same step, add it to the command: `--domain example.com`. It checks every value, and writes your address into all pages, `sitemap.xml`, `robots.txt` and the security files. If you gave a contract address, it asks Base for the token name so you can see that it is yours. At the end it lists what is still empty. If a value is wrong, it says why and changes nothing.
 
 3. **Check the folder.**
 
@@ -35,16 +35,16 @@ You need a web address and [Node.js](https://nodejs.org) version 20 or newer on 
 
    It looks for broken links, missing files, wrong values and things that should not go online. Upload only when it says "No mistakes found".
 
-4. **Read `legal/privacy.html` and `legal/terms.html`.** They describe what the code does and have not been reviewed by a lawyer.
+4. **Read `site/legal/privacy.html` and `site/legal/terms.html`.** They describe what the code does and have not been reviewed by a lawyer.
 
-5. **Upload** the whole folder, including the files that start with a dot or an underscore. On a Mac, press Cmd+Shift+. to see them.
+5. **Upload** the folder `site/`, including the files that start with a dot or an underscore. On a Mac, press Cmd+Shift+. to see them.
 
    | Host | How |
    |---|---|
    | Vercel | Import the repository. Framework: Other. Leave the build command empty. `vercel.json` does the rest. |
-   | Netlify | Import the repository, or drop the folder on the Deploys page. No build command. Publish directory: `.` |
+   | Netlify | Import the repository, or drop the folder on the Deploys page. No build command. Publish directory: `site` |
    | Cloudflare Pages | Import the repository. Framework: None. No build command. Output directory: `/` |
-   | GitHub Pages | Settings, Pages, Deploy from a branch, folder `/ (root)`. Without your own domain, use `--domain yourname.github.io/repository`. |
+   | GitHub Pages | Settings, Pages, Source: GitHub Actions. The workflow in `.github/workflows/deploy.yml` puts `site/` online after every push to `main`. Without your own domain, use `--domain yourname.github.io/repository`. |
 
 6. **Connect your domain** in the settings of the host, and wait until the address opens with https.
 
@@ -56,23 +56,23 @@ You need a web address and [Node.js](https://nodejs.org) version 20 or newer on 
 
 Without this step, everybody needs an own Claude key. With it, visitors open the site and use the AI at once, and you pay up to budgets that you set.
 
-1. **Set up the server** in `server/`. The [server guide](../server/README.md) explains every step: putting it on Cloudflare, making a Claude key with a spending limit, and giving the key to the server. The key belongs only there, never in `config.js` or anywhere else in this folder.
+1. **Set up the server** in `server/`. The [server guide](../server/README.md) explains every step: putting it on Cloudflare, making a Claude key with a spending limit, and giving the key to the server. The key belongs only there, never in `site/config.js` or anywhere else in this folder.
 2. **Check it.** Open the address of the server with `/health` at the end. It has to say `"state":"live"` and `"open":true`.
-3. **Read the texts for it** in `legal/privacy.html` (Free AI and our server) and `legal/terms.html` (Free AI, Token). They describe the server as it is in this folder. If you change what it stores, change them too.
-4. **Switch it on.** Put the address into `api` in `config.js`, with `https://` and without a slash at the end. Run `node tools/launch.mjs` and `node tools/check.mjs`, then upload.
+3. **Read the texts for it** in `site/legal/privacy.html` (Free AI and our server) and `site/legal/terms.html` (Free AI, Token). They describe the server as it is in this folder. If you change what it stores, change them too.
+4. **Switch it on.** Put the address into `api` in `site/config.js`, with `https://` and without a slash at the end. Run `node tools/launch.mjs` and `node tools/check.mjs`, then upload.
 5. **Try it** in a private window without a key: run one Studio tool, and look at Settings to see what is left of the day.
 
 `launch.mjs` does two things with `api`. It allows the address in the security rules, only on the pages that use it. And it switches the texts: a part marked `data-when="key"` shows while `api` is empty, a part marked `data-when="free"` once it is set. If you edit such a sentence, edit both. Never change `hidden` on these parts by hand.
 
 To stop, set `FREE` or `ENABLED` to `off` on the server. New requests stop within seconds, and visitors read that the free AI is switched off. To go back to own keys for good, empty `api`, run both commands and upload.
 
-When the token exists, add its address and the minimum to the server too, as the server guide says, and the same address as `ca` in `config.js`. Compare both letter by letter.
+When the token exists, add its address and the minimum to the server too, as the server guide says, and the same address as `ca` in `site/config.js`. Compare both letter by letter.
 
 ### Set up Privy
 
 Privy provides the window behind **Connect wallet**. You set it up once, at [dashboard.privy.io](https://dashboard.privy.io). Choose the app **Leafmind** in the list at the left first.
 
-1. **Compare the app ID.** Open Configuration, App settings, Basics. The app ID there must be the value of `privy` in `config.js`. The same page has app secrets. The site does not need one. If a secret ever ends up in a file or a message, delete it there.
+1. **Compare the app ID.** Open Configuration, App settings, Basics. The app ID there must be the value of `privy` in `site/config.js`. The same page has app secrets. The site does not need one. If a secret ever ends up in a file or a message, delete it there.
 
 2. **Allow your address.** Open Configuration, App settings, Domains. Under Allowed origins, choose Web & mobile web and enter both lines, with `https://` and without a slash at the end:
 
@@ -107,17 +107,17 @@ Privy's own guides: [allowed domains](https://docs.privy.io/recipes/dashboard/al
 
 ### When you change something later
 
-After any change to `config.js` or to a page, run both commands again and upload. Running them twice does no harm. If `email` or `github` is filled in, the site also has a `security.txt` with an end date about a year ahead. When fewer than 60 days are left, `check.mjs` calls the file out of date, and `launch.mjs` renews it.
+After any change to `site/config.js` or to a page, run both commands again and upload. Running them twice does no harm. If `email` or `github` is filled in, the site also has a `security.txt` with an end date about a year ahead. When fewer than 60 days are left, `check.mjs` calls the file out of date, and `launch.mjs` renews it.
 
 If you replace a picture, give the new file a new name. Browsers may keep pictures and fonts for a week. Pages, scripts and styles are checked for a new version on every visit.
 
 ### GitHub Pages is a little weaker
 
-GitHub Pages does not let a site set its own headers. The main security rules are also written inside every page, so they work there too. The rest of the headers in `_headers` are missing. In practice, another site could show yours inside a frame, and for up to ten minutes after an upload a visitor may get a mix of old and new files. The other three hosts use the full set of rules.
+GitHub Pages does not let a site set its own headers. The main security rules are also written inside every page, so they work there too. The rest of the headers in `site/_headers` are missing. In practice, another site could show yours inside a frame, and for up to ten minutes after an upload a visitor may get a mix of old and new files. The other three hosts use the full set of rules.
 
 ### The security rules
 
-`_headers` (Netlify and Cloudflare Pages) and `vercel.json` tell the browser what the site may do. `launch.mjs` writes them from `tools/pages.mjs`, so change them there.
+`site/_headers` (Netlify and Cloudflare Pages) and `vercel.json` tell the browser what the site may do. `launch.mjs` writes them from `tools/pages.mjs`, so change them there.
 
 - Only script files of the site run. No script written inside a page is allowed, except the short one in `app.html` that sets the theme, which is known by its fingerprint.
 - The browser may call only the Claude API and the public Base servers listed in `tools/pages.mjs`. If you add a server to the code, add it there too. The address in `api` is allowed only on the pages in `API_PAGES`: the app, Study Cards, Document Compare and the token page. While `privy` is filled in, `app.html` and `features/file-stamp.html` may also reach `auth.privy.io` and three servers of WalletConnect. No other page may. Connected apps are reached by Anthropic, not by the browser.

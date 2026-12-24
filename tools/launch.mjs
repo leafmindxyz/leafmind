@@ -41,7 +41,7 @@ out.set('404.html', after(read('404.html').replace(OURS, '').replace(/<base href
 out.set('preview.html', after(read('preview.html').replace(OURS, ''), /<meta charset="utf-8">\r?\n/i, `${guard(PREVIEW)}\n`));
 
 /* 3. Files for the host and for search engines. */
-out.set('_headers', headersFile()); out.set('_redirects', REDIRECTS); out.set('vercel.json', vercelFile()); out.set('.nojekyll', '');
+out.set('_headers', headersFile()); out.set('_redirects', REDIRECTS); out.set('../vercel.json', vercelFile()); out.set('LICENSE.txt', read('../LICENSE.txt')); out.set('.nojekyll', '');
 out.set('robots.txt', `User-agent: *\nAllow: /\n${site.base ? `\nSitemap: ${site.base}sitemap.xml\n` : ''}`);
 out.set('sitemap.xml', site.base ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(p => `  <url><loc>${urlOf(site.base, p)}</loc></url>`).join('\n')}\n</urlset>\n` : null);
 const SEC = '.well-known/security.txt', contact = site.email ? `mailto:${site.email}` : site.github, old = has(SEC) ? /^Expires: (.*)$/m.exec(read(SEC))?.[1] : '', days = (Date.parse(old) - Date.now()) / 864e5;

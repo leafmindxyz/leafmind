@@ -76,18 +76,18 @@ Each one has its own page and does one job. Nine of them do their main job witho
 
 <table>
   <tr>
-    <td align="center" valign="top" width="20%"><img src="img/features/privacy-shield.webp" width="96" alt=""><br><b>Privacy Shield</b><br><sub>Replaces personal details with labels, and puts them back</sub></td>
-    <td align="center" valign="top" width="20%"><img src="img/features/prompt-library.webp" width="96" alt=""><br><b>Prompt Library</b><br><sub>Saves prompts with blanks to fill in</sub></td>
-    <td align="center" valign="top" width="20%"><img src="img/features/model-compare.webp" width="96" alt=""><br><b>Model Compare</b><br><sub>Asks two Claude models the same question</sub></td>
-    <td align="center" valign="top" width="20%"><img src="img/features/document-compare.webp" width="96" alt=""><br><b>Document Compare</b><br><sub>Marks every change between two versions</sub></td>
-    <td align="center" valign="top" width="20%"><img src="img/features/study-cards.webp" width="96" alt=""><br><b>Study Cards</b><br><sub>Flashcards with a review schedule</sub></td>
+    <td align="center" valign="top" width="20%"><img src="site/img/features/privacy-shield.webp" width="96" alt=""><br><b>Privacy Shield</b><br><sub>Replaces personal details with labels, and puts them back</sub></td>
+    <td align="center" valign="top" width="20%"><img src="site/img/features/prompt-library.webp" width="96" alt=""><br><b>Prompt Library</b><br><sub>Saves prompts with blanks to fill in</sub></td>
+    <td align="center" valign="top" width="20%"><img src="site/img/features/model-compare.webp" width="96" alt=""><br><b>Model Compare</b><br><sub>Asks two Claude models the same question</sub></td>
+    <td align="center" valign="top" width="20%"><img src="site/img/features/document-compare.webp" width="96" alt=""><br><b>Document Compare</b><br><sub>Marks every change between two versions</sub></td>
+    <td align="center" valign="top" width="20%"><img src="site/img/features/study-cards.webp" width="96" alt=""><br><b>Study Cards</b><br><sub>Flashcards with a review schedule</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="img/features/focus-timer.webp" width="96" alt=""><br><b>Focus Timer</b><br><sub>Work sessions and a weekly record</sub></td>
-    <td align="center" valign="top"><img src="img/features/insights.webp" width="96" alt=""><br><b>Insights</b><br><sub>Cost, corrections and progress</sub></td>
-    <td align="center" valign="top"><img src="img/features/cost-planner.webp" width="96" alt=""><br><b>Cost Planner</b><br><sub>Estimates a job on each model</sub></td>
-    <td align="center" valign="top"><img src="img/features/base-check.webp" width="96" alt=""><br><b>Base Check</b><br><sub>Reads the facts about an address on Base</sub></td>
-    <td align="center" valign="top"><img src="img/features/file-stamp.webp" width="96" alt=""><br><b>File Stamp</b><br><sub>Puts the fingerprint of a file on Base</sub></td>
+    <td align="center" valign="top"><img src="site/img/features/focus-timer.webp" width="96" alt=""><br><b>Focus Timer</b><br><sub>Work sessions and a weekly record</sub></td>
+    <td align="center" valign="top"><img src="site/img/features/insights.webp" width="96" alt=""><br><b>Insights</b><br><sub>Cost, corrections and progress</sub></td>
+    <td align="center" valign="top"><img src="site/img/features/cost-planner.webp" width="96" alt=""><br><b>Cost Planner</b><br><sub>Estimates a job on each model</sub></td>
+    <td align="center" valign="top"><img src="site/img/features/base-check.webp" width="96" alt=""><br><b>Base Check</b><br><sub>Reads the facts about an address on Base</sub></td>
+    <td align="center" valign="top"><img src="site/img/features/file-stamp.webp" width="96" alt=""><br><b>File Stamp</b><br><sub>Puts the fingerprint of a file on Base</sub></td>
   </tr>
 </table>
 
@@ -153,7 +153,7 @@ Only fingerprints go on chain, never your text. A proof shows that a wallet had 
 
 ## Free AI
 
-A site can let everybody use the AI without a key, an account or a wallet. The server for that is in [`server/`](server/README.md), a small Cloudflare Worker, and `api` in [`config.js`](config.js) switches it on. While `api` is empty, visitors need their own Claude key, and the texts of the site say so. Once it is set, `tools/launch.mjs` shows the texts for free AI instead.
+A site can let everybody use the AI without a key, an account or a wallet. The server for that is in [`server/`](server/README.md), a small Cloudflare Worker, and `api` in [`config.js`](site/config.js) switches it on. While `api` is empty, visitors need their own Claude key, and the texts of the site say so. Once it is set, `tools/launch.mjs` shows the texts for free AI instead.
 
 | | Own key | Free AI |
 |---|---|---|
@@ -207,34 +207,33 @@ flowchart TB
 
 ```text
 leafmind/
-├── index.html          Website
-├── app.html            The app
-├── preview.html        Closed frame for pages made in Build
-├── config.js           Domain, links, contract address, free AI server, Privy app ID, contact
-├── product/            One page for each part of the product
-├── features/           The ten tools
-├── help/               Getting started, AI key, apps, questions, security
-├── legal/              Privacy and terms
-├── css/                Styles
-├── fonts/              Mona Sans and Source Serif 4
-├── js/
-│   ├── app.js          Screens
-│   ├── engine.js       Running tools, lessons, exams, assistant, routines, seals
-│   ├── tools.js        The built-in Studio tools and their instructions
-│   ├── ai.js           Calls to the Claude API, models and prices
-│   ├── proof.js        Receipts, Merkle tree and Base
-│   ├── wallet.js       Connecting a wallet through Privy, and sending a seal
-│   ├── store.js        Saving in the browser
-│   ├── backup.js       Download and restore
-│   ├── features/       Code of the ten tools
-│   ├── pages/          Code of the product and help pages
-│   └── vendor/         Libraries
-│       └── privy/      Finished Privy bundle and its licences
-├── img/                Artwork and screenshots
-├── docs/               Launch guide and README images
-├── server/             Optional server for free AI, a Cloudflare Worker
-└── tools/              launch.mjs, check.mjs and the rules they share
-    └── privy/          Source and build script of the Privy bundle
+├── site/                   Everything that goes online
+│   ├── index.html          Website
+│   ├── app.html            The app
+│   ├── preview.html        Closed frame for pages made in Build
+│   ├── config.js           Domain, links, contract address, free AI server, Privy app ID, contact
+│   ├── product/            One page for each part of the product
+│   ├── features/           The ten tools
+│   ├── help/               Getting started, AI key, apps, questions, security
+│   ├── legal/              Privacy and terms
+│   ├── css/                Styles
+│   ├── fonts/              Mona Sans and Source Serif 4
+│   ├── img/                Artwork and screenshots
+│   └── js/
+│       ├── app.js          Screens
+│       ├── engine.js       Running tools, lessons, exams, assistant, routines, seals
+│       ├── tools.js        The built-in Studio tools and their instructions
+│       ├── ai.js           Calls to the Claude API, models and prices
+│       ├── proof.js        Receipts, Merkle tree and Base
+│       ├── wallet.js       Connecting a wallet through Privy, and sending a seal
+│       ├── store.js        Saving in the browser
+│       ├── backup.js       Download and restore
+│       ├── features/       Code of the ten tools
+│       ├── pages/          Code of the product and help pages
+│       └── vendor/         Libraries, with the finished Privy bundle
+├── server/                 Server for free AI, a Cloudflare Worker
+├── docs/                   Launch guide and README images
+└── tools/                  launch.mjs, check.mjs and the rules they share
 ```
 
 </details>
@@ -242,7 +241,7 @@ leafmind/
 ## Quick start
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory site
 ```
 
 Run it in the project folder and open http://localhost:8000. Any static file server works.
@@ -259,7 +258,7 @@ Claude Opus 5.6, the default model, needs an API account with 30-day data retent
 
 ## Configuration
 
-Everything you set is in [`config.js`](config.js).
+Everything you set is in [`config.js`](site/config.js).
 
 | Value | Purpose |
 |---|---|
@@ -286,7 +285,7 @@ node tools/check.mjs
 
 ### The Privy bundle
 
-Privy is published as a React package, so `js/vendor/privy/` holds a finished build of it: 2.75 MB in 170 files, of which about 0.46 MB compressed is loaded with the first press of **Connect wallet**. Rebuild it only after a change in `tools/privy/`. This needs npm and takes about 20 seconds.
+Privy is published as a React package, so `site/js/vendor/privy/` holds a finished build of it: 2.75 MB in 170 files, of which about 0.46 MB compressed is loaded with the first press of **Connect wallet**. Rebuild it only after a change in `tools/privy/`. This needs npm and takes about 20 seconds.
 
 ```bash
 node tools/privy/build.mjs
@@ -294,14 +293,14 @@ node tools/privy/build.mjs
 
 ## Deployment
 
-The folder is the site. There is no build command, and the output directory is the root of the repository.
+The folder `site/` is the website. There is no build command, and the output directory is `site`. Every push to `main` is checked and put online by [GitHub Actions](.github/workflows/deploy.yml).
 
 | Host | Settings used |
 |---|---|
 | Vercel | `vercel.json` |
 | Netlify | `_headers`, `_redirects` |
 | Cloudflare Pages | `_headers`, `_redirects` |
-| GitHub Pages | `.nojekyll`, and the security policy inside each page |
+| GitHub Pages | `.github/workflows/deploy.yml`, and the security policy inside each page |
 
 The full steps are in the [launch guide](docs/LAUNCH.md).
 
@@ -330,4 +329,4 @@ To report a problem, message [@leafmindxyz](https://x.com/leafmindxyz) on X and 
 
 ## License
 
-[MIT](LICENSE.txt). Based on [Grove](https://github.com/charles-grove/grove). Libraries, fonts and logos are listed in [third-party notices](THIRD-PARTY-NOTICES.txt), and the packages inside the Privy bundle in [its own list](js/vendor/privy/LICENSES.txt). Portions © 2025 Reown, Inc. All Rights Reserved.
+[MIT](LICENSE.txt). Based on [Grove](https://github.com/charles-grove/grove). Libraries, fonts and logos are listed in [third-party notices](site/THIRD-PARTY-NOTICES.txt), and the packages inside the Privy bundle in [its own list](site/js/vendor/privy/LICENSES.txt). Portions © 2025 Reown, Inc. All Rights Reserved.

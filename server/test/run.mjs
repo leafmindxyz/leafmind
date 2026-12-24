@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const here = dirname(fileURLToPath(import.meta.url)), sdk = join(here, '../../js/vendor/anthropic.min.js'), to = process.env.LEAFMIND_TEST || join(tmpdir(), 'leafmind-ai-test');
+const here = dirname(fileURLToPath(import.meta.url)), sdk = join(here, '../../site/js/vendor/anthropic.min.js'), to = process.env.LEAFMIND_TEST || join(tmpdir(), 'leafmind-ai-test');
 if (!existsSync(sdk)) { console.error('The tests need the whole Leafmind project, because they use the SDK in js/vendor/.'); process.exit(1); }
 mkdirSync(to, { recursive: true }); for (const f of ['src', 'test']) rmSync(join(to, f), { recursive: true, force: true });
 cpSync(join(here, '../src'), join(to, 'src'), { recursive: true }); cpSync(here, join(to, 'test'), { recursive: true }); cpSync(join(here, 'package.json'), join(to, 'package.json')); cpSync(join(here, 'package-lock.json'), join(to, 'package-lock.json')); cpSync(sdk, join(to, 'test/anthropic.min.js'));

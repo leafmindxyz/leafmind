@@ -60,7 +60,7 @@ Your server has an address like `https://leafmind.your-name.workers.dev`. It sta
 
 If Cloudflare shows an error page instead, wait a minute and load it again.
 
-Then put the address, without `/health` and without a slash at the end, into `config.js` of the website as `api`. When the website is online again, ask one short question there without a key of your own.
+Then put the address, without `/health` and without a slash at the end, into `site/config.js` of the website as `api`. When the website is online again, ask one short question there without a key of your own.
 
 `/health` cannot see whether Claude accepts the key. If it says `live` but the question is answered with "The free AI is not available right now", then the credit is empty, the key has expired, or its scope is wrong. Put a new key in the same place as before.
 
