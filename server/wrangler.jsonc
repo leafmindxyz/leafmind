@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leafmind-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Settings are typed in the Cloudflare dashboard, and a new deploy must not remove them. The list is in README.md, the starting values in src/settings.js.
+  "keep_vars": true,
+  // Nothing about visitors is logged.
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "Ledger" }, { "name": "RELAY", "class_name": "Relay" }] },
+  "exports": { "Ledger": { "type": "durable-object", "storage": "sqlite" }, "Relay": { "type": "durable-object", "storage": "sqlite" } }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "leafmind-ai-test",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "viem": "2.58.15"
+  }
+}
