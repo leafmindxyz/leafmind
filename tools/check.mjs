@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, statSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
-import { config, HOSTS, PRIVY, PAGES, read, ROOT } from './pages.mjs';
+import { API_PAGES, config, HOSTS, PRIVY, PAGES, read, ROOT } from './pages.mjs';
 
 const bad = [], warn = [], files = [], folders = new Set(['']);
 (function walk(d) { for (const f of readdirSync(join(ROOT, d), { withFileTypes: true })) { const p = d ? `${d}/${f.name}` : f.name; if (['.git', 'node_modules', '.vercel', '.netlify', '.wrangler'].includes(f.name)) { if (f.name === 'node_modules') bad.push('node_modules is not needed and must not go online. Delete it.'); continue; } if (f.isDirectory()) { folders.add(p); walk(p); } else files.push(p); } })('');
@@ -33,9 +33,15 @@ for (const f of text.filter(f => /^js\/.*\.js$/.test(f))) {
 }
 
 /* Values. */
-try { const { site, wrong } = config(); wrong.forEach(w => bad.push(`config.js, ${w}`)); for (const [k, say] of [['domain', 'Link previews on X will have no picture.'], ['x', 'The X buttons stay hidden.'], ['github', 'The GitHub buttons stay hidden.'], ['ca', 'The front page says the contract address follows at launch.'], ['privy', 'The app shows its own list of wallets, without email.'], ['operator', 'Privacy and Terms name nobody.'], ['email', 'Visitors cannot write to you, and there is no security.txt.']]) if (!site[k]) warn.push(`config.js, ${k} is empty. ${say}`); }
+try { const { site, wrong } = config(); wrong.forEach(w => bad.push(`config.js, ${w}`)); for (const [k, say] of [['domain', 'Link previews on X will have no picture.'], ['x', 'The X buttons stay hidden.'], ['github', 'The GitHub buttons stay hidden.'], ['ca', 'The front page says the contract address follows at launch.'], ['api', 'There is no free AI. Visitors need their own Claude key.'], ['privy', 'The app shows its own list of wallets, without email.'], ['operator', 'Privacy and Terms name nobody.'], ['email', 'Visitors cannot write to you, and there is no security.txt.']]) if (!site[k]) warn.push(`config.js, ${k} is empty. ${say}`); }
 catch (e) { bad.push(`config.js cannot be read: ${e.message}`); }
 try { const old = execFileSync(process.execPath, [join(ROOT, 'tools/launch.mjs'), '--check'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); if (old) bad.push(`Out of date: ${old.split('\n').join(', ')}. Run: node tools/launch.mjs`); } catch { bad.push('tools/launch.mjs stopped with a message. Run it to see why.'); }
+
+/* The server for free AI. */
+const { api } = config().site;
+for (const p of pages) { const m = /connect-src ([^;"]*)/.exec(read(p))?.[1].split(' ') ?? []; if (api && m.includes(api) !== API_PAGES.includes(p)) bad.push(`${p}: ${m.includes(api) ? 'may reach the server for free AI, but does not need it' : 'may not reach the server for free AI'}. Run: node tools/launch.mjs`); }
+if (api) for (const p of API_PAGES) if (!/<script src="(\.\.\/)?config\.js"/.test(read(p))) bad.push(`${p}: does not load config.js, so it does not know the address of the server for free AI.`);
+if (api && !/id="?allowance"?/.test(read('legal/privacy.html'))) bad.push('config.js, api is set, but legal/privacy.html has no part with id="allowance" that says what the server receives and keeps.');
 
 /* Privy. */
 if (config().site.privy && !there.has('js/vendor/privy/privy.js')) bad.push('config.js, privy is set, but js/vendor/privy/ is missing. Run: node tools/privy/build.mjs');

@@ -46,7 +46,9 @@ function board() {
 }
 
 const choose = i => `<div><label for="m${i}">${i ? 'Second' : 'First'} model</label><select id="m${i}">${IDS.map(k => `<option value="${k}" ${k === D.m[i] ? 'selected' : ''}>${h(AI.MODELS[k])}</option>`).join('')}</select></div>`;
-const view = () => `${keyless()}<div class="pad"><form data-form="ask"><div class="cols2 mc-models">${choose(0)}${choose(1)}</div>
+/** The free AI has one model, so there is nothing to compare with it. */
+const alone = () => AI.served() ? '<p class="keyless"><b>Comparing two models needs your own Claude API key.</b> <a href="../app.html#settings">Add it in Settings</a><span class="small">The free AI has only one model.</span></p>' : keyless();
+const view = () => `${alone()}<div class="pad"><form data-form="ask"><div class="cols2 mc-models">${choose(0)}${choose(1)}</div>
   <label for="q">Your question</label><textarea id="q" placeholder="Write a task you do often, with the text it needs" aria-describedby="q-err">\n${h(D.q)}</textarea><p id="q-err" class="bad" role="alert">${h(D.error)}</p>
   <label for="system">Style for both answers (optional)</label><input type="text" id="system" placeholder="Short and plain, for a customer" value="${h(D.system)}">
   <div class="row"><label class="switch" for="blind"><input type="checkbox" id="blind" ${D.blind ? 'checked' : ''}>Blind mode: hide the names until I choose</label></div>

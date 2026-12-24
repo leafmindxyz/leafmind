@@ -17,10 +17,6 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
-/product/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
-  Cache-Control: public, max-age=0, must-revalidate
-
 /help/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
@@ -46,14 +42,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /features/cost-planner.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
-  Cache-Control: public, max-age=0, must-revalidate
-
-/features/document-compare
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
-  Cache-Control: public, max-age=0, must-revalidate
-
-/features/document-compare.html
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -105,11 +93,87 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
-/features/study-cards
+/product/
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
-/features/study-cards.html
+/product/assistant
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/assistant.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/build
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/build.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/index
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/journal
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/journal.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/learning
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/learning.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/memory
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/memory.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/proof
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/proof.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/routines
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/routines.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/sorting
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/sorting.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/studio
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/studio.html
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -118,11 +182,11 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /app
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-QlwpTd7Ve6xx/zCJuRcdEKxpvG41xq7uvysQt5tkwaY='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://explorer-api.walletconnect.com; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://auth.privy.io https://explorer-api.walletconnect.com wss://relay.walletconnect.org; frame-src 'self' https://auth.privy.io https://verify.walletconnect.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-QlwpTd7Ve6xx/zCJuRcdEKxpvG41xq7uvysQt5tkwaY='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://explorer-api.walletconnect.com; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev https://auth.privy.io https://explorer-api.walletconnect.com wss://relay.walletconnect.org; frame-src 'self' https://auth.privy.io https://verify.walletconnect.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
 /app.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-QlwpTd7Ve6xx/zCJuRcdEKxpvG41xq7uvysQt5tkwaY='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://explorer-api.walletconnect.com; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://auth.privy.io https://explorer-api.walletconnect.com wss://relay.walletconnect.org; frame-src 'self' https://auth.privy.io https://verify.walletconnect.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-QlwpTd7Ve6xx/zCJuRcdEKxpvG41xq7uvysQt5tkwaY='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://explorer-api.walletconnect.com; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev https://auth.privy.io https://explorer-api.walletconnect.com wss://relay.walletconnect.org; frame-src 'self' https://auth.privy.io https://verify.walletconnect.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
 /features/file-stamp
@@ -131,6 +195,30 @@
 
 /features/file-stamp.html
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-QlwpTd7Ve6xx/zCJuRcdEKxpvG41xq7uvysQt5tkwaY='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://explorer-api.walletconnect.com; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://auth.privy.io https://explorer-api.walletconnect.com wss://relay.walletconnect.org; frame-src 'self' https://auth.privy.io https://verify.walletconnect.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/features/document-compare
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/features/document-compare.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/features/study-cards
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/features/study-cards.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/token
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/token.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=0, must-revalidate
 
 /preview

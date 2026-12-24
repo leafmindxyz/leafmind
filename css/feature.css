@@ -63,6 +63,7 @@ h1 em,.h em{display:block;font-family:"Source Serif 4 Variable",Georgia,serif;fo
 .mos{display:block;width:100%;height:72px}
 .bench{padding:clamp(40px,5vw,72px) 0;background:#e9f1f9}.bench>.wrap>.h{margin-bottom:26px}.panel{background:#fff;border-radius:16px;box-shadow:0 1px 3px #1b3a5e26,0 30px 60px -46px #1b3a5e80;overflow:clip}.panel.pad,.panel .pad{padding:clamp(18px,2.6vw,34px)}.panel .two,.panel .studio{box-shadow:none;border-radius:0}
 #tool:empty::before{content:"Opening the tool";display:block;padding:60px;text-align:center;color:var(--soft)}
+.keyless.keyless.fine{background:#eef5fc;border-color:#d3e2f1}
 .keyless{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#fff4dc;padding:12px clamp(18px,2.6vw,34px);border-bottom:1px solid #f0dcae}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;border:1px solid var(--line)}.stats>*{background:#fff;padding:16px 18px}.stats b{display:block;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stats span{font-size:14px;color:var(--soft)}
 .tab{width:100%;border-collapse:collapse}.tab th,.tab td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tab th{font-size:14px;color:var(--soft);font-weight:500}.tab .num{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}

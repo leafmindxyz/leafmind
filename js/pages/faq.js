@@ -1,5 +1,5 @@
 // Questions: a filter by word and by group, and links that open one answer.
-const $ = s => document.querySelector(s), box = $('#fq'), rows = [...document.querySelectorAll('#qa details')].map(el => ({ el, text: el.textContent.toLowerCase(), group: el.closest('[data-group]').dataset.group })), tabs = [...document.querySelectorAll('.seg [data-g]')];
+const $ = s => document.querySelector(s), box = $('#fq'), rows = [...document.querySelectorAll('#qa details')].map(el => ({ el, text: [...el.children].flatMap(x => x.matches('[hidden]') ? [] : [...x.childNodes].filter(n => !n.hidden)).map(n => n.textContent).join(' ').toLowerCase(), group: el.closest('[data-group]').dataset.group })), tabs = [...document.querySelectorAll('.seg [data-g]')];
 let group = '';
 function draw() {
   const words = box.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;

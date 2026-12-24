@@ -222,8 +222,8 @@ test('web search works only when the owner turns it on, and is paid from the all
 test('other sites, preflight and rate limits', async () => {
   const s = await up({ REQUESTS_PER_MINUTE: '3' }), a = await holder();
   for (const origin of ['https://evil.example', 'http://leafmind.xyz', 'https://leafmind.xyz.evil.example', 'null']) { const r = await refused(s.post('/session', { address: a.address }, { origin }), 403, 'origin'); assert.equal(r.headers.get('access-control-allow-origin'), null); }
-  const pre = o => s.call('/v1/messages?beta=true', { method: 'OPTIONS', headers: { origin: o, 'access-control-request-method': 'POST', 'access-control-request-headers': 'authorization, x-api-key,anthropic-beta,x-stainless-lang, cookie' } });
-  const ok = await pre(SITE); assert.equal(ok.status, 204); assert.equal(ok.headers.get('access-control-allow-headers'), 'authorization, x-api-key, anthropic-beta, x-stainless-lang'); assert.equal((await pre('https://evil.example')).status, 403);
+  const pre = o => s.call('/v1/messages?beta=true', { method: 'OPTIONS', headers: { origin: o, 'access-control-request-method': 'POST', 'access-control-request-headers': 'authorization, x-api-key, User-Agent,anthropic-beta,x-stainless-lang, cookie' } });
+  const ok = await pre(SITE); assert.equal(ok.status, 204); assert.equal(ok.headers.get('access-control-allow-headers'), 'authorization, x-api-key, user-agent, anthropic-beta, x-stainless-lang', 'Firefox and Safari ask for user-agent, which the SDK sets'); assert.equal((await pre('https://evil.example')).status, 403);
   const t = await s.signIn(a), all = await Promise.all(Array.from({ length: 6 }, () => s.post('/v1/messages', raw('Hi'), auth(t)))); assert.ok(all.filter(r => r.status === 429).length >= 2); assert.equal(await codeOf(all.find(r => r.status === 429)), 'rate');
   let last; for (let i = 0; i < 45; i++) last = await s.post('/session', { address: a.address }); await refused(Promise.resolve(last), 429, 'rate');
 });

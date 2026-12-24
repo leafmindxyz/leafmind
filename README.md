@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>AI tools that learn from your corrections, with proof of your work on Base.</b><br>
-  One desk for everyday work. Your own AI key. Your data in your own browser.
+  One desk for everyday work. No account. Your data in your own browser.
 </p>
 
 <p align="center">
@@ -23,6 +23,8 @@
   <a href="#ten-focused-tools">Tools</a> ·
   <a href="#how-it-learns">Learning</a> ·
   <a href="#proof-on-base">Proof</a> ·
+  <a href="#free-ai">Free AI</a> ·
+  <a href="#token">Token</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#deployment">Deployment</a>
@@ -35,8 +37,8 @@ Most AI tools forget what you told them yesterday. Leafmind keeps your correctio
 | What | How it works |
 |---|---|
 | **Learns from you** | Correct an answer and it becomes a lesson. A new version of a tool must beat the old one on lessons it has not seen. |
-| **Stays with you** | No Leafmind account and no Leafmind server. Your work is saved in your browser, and you can download all of it. |
-| **Runs on your key** | Requests go from your browser straight to the Claude API. You see an estimate of what you spent each day. |
+| **Stays with you** | No Leafmind account, and no server that keeps your work. It is saved in your browser, and you can download all of it. |
+| **Runs on Claude** | With your own key, requests go from your browser straight to the Claude API, and you see an estimate of what you spent each day. The site can also offer [free AI](#free-ai) to visitors without a key. |
 | **Proves your work** | One transaction of 0 ETH on Base seals a whole batch of receipts. Anyone can check a proof file for free. |
 
 <p align="center"><img src="docs/images/site-home.webp" alt="The Leafmind website" width="100%"></p>
@@ -47,7 +49,7 @@ Most AI tools forget what you told them yesterday. Leafmind keeps your correctio
 
 | Screen | What you do there |
 |---|---|
-| **Assistant** | Hand over a task. It uses your tools, your documents, the web and the apps you connect. |
+| **Assistant** | Hand over a task. It uses your tools and your documents. With your own key also the web and the apps you connect. |
 | **Studio** | Eleven ready-made tools, from checking a suspicious message to turning meeting notes into actions. Add your own by describing the job. |
 | **Build** | Describe a web page and get working code with a live preview and version history. |
 | **Memory** | Add PDF and text files, then ask questions. Quoted sources open next to the answer. |
@@ -104,7 +106,7 @@ flowchart TB
   E -- not better --> G[Old version stays]
 ```
 
-- Learning starts when you press **Learn now**, or by itself after every four new lessons if you turn that on.
+- Learning starts when you press **Learn now**, or by itself after every four new lessons if you turn that on. The second way needs your own key.
 - Lessons are split in two: up to six recent ones to study, and up to four recent ones kept for the exam.
 - The grader does not know which version wrote an answer.
 - A new version wins only if its average is higher and no exam question got worse.
@@ -136,7 +138,7 @@ Only fingerprints go on chain, never your text. A proof shows that a wallet had 
 
 ### Connecting a wallet
 
-**Connect wallet** opens the window of [Privy](https://www.privy.io). Connecting only shares an address: there is no message to sign.
+**Connect wallet** opens the window of [Privy](https://www.privy.io). Connecting only shares an address: there is no message to sign. Only the sign-in for the [token holder allowance](#token), once it is open, asks for one.
 
 | Wallet | How it connects | Who holds the key |
 |---|---|---|
@@ -149,6 +151,26 @@ Only fingerprints go on chain, never your text. A proof shows that a wallet had 
 - Smart contract wallets are refused, because their seals cannot be checked.
 - If Privy is not set up or cannot be reached, Leafmind shows its own list of the wallets in the browser. Email wallets and WalletConnect need Privy.
 
+## Free AI
+
+A site can let everybody use the AI without a key, an account or a wallet. The server for that is in [`server/`](server/README.md), a small Cloudflare Worker, and `api` in [`config.js`](config.js) switches it on. While `api` is empty, visitors need their own Claude key, and the texts of the site say so. Once it is set, `tools/launch.mjs` shows the texts for free AI instead.
+
+| | Own key | Free AI |
+|---|---|---|
+| Path | Browser to Claude API | Browser to the server to Claude API |
+| Who pays | The visitor | Whoever runs the site |
+| Limit | Set in the Claude Console | Per browser, per network, and a budget per day and month for everybody |
+| Model | Chosen in Settings | Chosen by the server, Claude Haiku 5.5 at the start |
+| Web, connected apps, Model Compare | Yes | No |
+
+- The server stores no prompts and no answers. It counts use under codes, and deletes the entries of visitors soon after the day ends at 00:00 UTC.
+- A saved key always comes first. Requests then do not touch the server.
+- The limits, and how to switch it off, are in the [server guide](server/README.md).
+
+## Token
+
+The Leafmind token on Base has one planned use: a wallet that holds enough of it gets a daily AI allowance, larger than the free one for everybody. It is optional, and nothing in the app is kept back for holders. The [token page](https://leafmind.xyz/product/token.html) shows whether the token exists and whether the allowance is open. If it shows no contract address, there is no token yet, and anything sold under this name is not ours.
+
 ## Architecture
 
 ```mermaid
@@ -160,6 +182,8 @@ flowchart TB
     Window --> Wallet[Browser wallet]
   end
   UI -- your key --> Claude[Claude API]
+  UI -. free AI, if switched on .-> Server[Leafmind server]
+  Server -.-> Claude
   Claude --> MCP[Apps you connect over MCP]
   UI -- lookups --> RPC[Public Base servers]
   Window -- email sign-in and signing --> Privy[Privy]
@@ -171,8 +195,8 @@ flowchart TB
   RPC --- Base
 ```
 
-- **Static.** Plain HTML, CSS and JavaScript modules. No build step and no backend. The one framework, React, comes inside the finished Privy bundle and loads only with the wallet window.
-- **Strict by default.** A Content Security Policy limits scripts to the files of this site, and calls to the Claude API and the listed Base servers. Only `app.html` and `features/file-stamp.html` may also reach Privy and WalletConnect.
+- **Static.** Plain HTML, CSS and JavaScript modules. No build step. The only server part is the optional one for free AI. The one framework, React, comes inside the finished Privy bundle and loads only with the wallet window.
+- **Strict by default.** A Content Security Policy limits scripts to the files of this site, and calls to the Claude API and the listed Base servers. The free AI server is allowed only on the pages that use it. Only `app.html` and `features/file-stamp.html` may also reach Privy and WalletConnect.
 - **Isolated previews.** Pages written by AI run in a frame with no network, no storage and no access to the app.
 - **Steady under load.** Several Base servers per network, saves that merge between tabs, and routines that run in one tab only.
 
@@ -186,7 +210,7 @@ leafmind/
 ├── index.html          Website
 ├── app.html            The app
 ├── preview.html        Closed frame for pages made in Build
-├── config.js           Domain, links, contract address, Privy app ID, contact
+├── config.js           Domain, links, contract address, free AI server, Privy app ID, contact
 ├── product/            One page for each part of the product
 ├── features/           The ten tools
 ├── help/               Getting started, AI key, apps, questions, security
@@ -208,6 +232,7 @@ leafmind/
 │       └── privy/      Finished Privy bundle and its licences
 ├── img/                Artwork and screenshots
 ├── docs/               Launch guide and README images
+├── server/             Optional server for free AI, a Cloudflare Worker
 └── tools/              launch.mjs, check.mjs and the rules they share
     └── privy/          Source and build script of the Privy bundle
 ```
@@ -222,7 +247,7 @@ python3 -m http.server 8000
 
 Run it in the project folder and open http://localhost:8000. Any static file server works.
 
-To use the AI:
+To use the AI with your own key:
 
 1. Create an API key in the [Claude Console](https://platform.claude.com/).
 2. Open the app, go to **Settings** and add the key. It is kept in your browser.
@@ -242,6 +267,7 @@ Everything you set is in [`config.js`](config.js).
 | `x` | X profile |
 | `github` | Repository |
 | `ca` | Token contract address |
+| `api` | Address of the server for free AI ([server/](server/)). Empty: every visitor needs an own Claude key |
 | `privy` | App ID from the [Privy dashboard](https://dashboard.privy.io), which is public. Empty means the wallet list of Leafmind itself, without email and WalletConnect. |
 | `operator` | Name shown in Privacy and Terms |
 | `email` | Public contact address |
@@ -293,9 +319,10 @@ The full steps are in the [launch guide](docs/LAUNCH.md).
 ## Security
 
 - The API key stays in the visitor's browser and is sent only to the Claude API.
+- With free AI, prompts pass through the server in `server/`, which neither stores nor logs them. The site owner's key stays on that server.
 - Only the app and File Stamp may contact Privy and WalletConnect: `auth.privy.io`, `explorer-api.walletconnect.com`, `relay.walletconnect.org` and `verify.walletconnect.org`. Every other page is closed to them.
 - Privy receives the internet address, the browser type and usage events of people who connect a wallet, and the email address of those who use one.
-- A seal sends 0 ETH. Leafmind never asks for a token approval, a seed phrase or a signed message.
+- A seal sends 0 ETH. Leafmind never asks for a token approval or a seed phrase. The only message it can ask to sign is the sign-in for the token holder allowance.
 
 The [security page](https://leafmind.xyz/help/security.html) lists what is stored, where data goes and how to remove it.
 

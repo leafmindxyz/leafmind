@@ -78,7 +78,7 @@ export default {
   async fetch(request, env, ctx) {
     const s = settings(env), origin = request.headers.get('origin'), site = s.sites.includes(origin) ? origin : null; let r;
     if (request.method === 'OPTIONS') {
-      const asked = (request.headers.get('access-control-request-headers') ?? '').toLowerCase().split(',').map(x => x.trim()).filter(x => /^(authorization|content-type|x-api-key|anthropic-(version|beta|dangerous-direct-browser-access)|x-stainless-[a-z-]+)$/.test(x));
+      const asked = (request.headers.get('access-control-request-headers') ?? '').toLowerCase().split(',').map(x => x.trim()).filter(x => /^(authorization|content-type|user-agent|x-api-key|anthropic-(version|beta|dangerous-direct-browser-access)|x-stainless-[a-z-]+)$/.test(x));
       r = new Response(null, { status: site ? 204 : 403, headers: site ? { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': asked.join(', '), 'access-control-max-age': '7200' } : {} });
     } else {
       const work = route(request, env, ctx, s, site).catch(e => answer(e)); ctx.waitUntil(work); r = await work; // goes on when the visitor leaves, so that the cost is still counted

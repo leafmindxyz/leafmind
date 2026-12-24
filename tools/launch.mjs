@@ -27,7 +27,7 @@ const OURS = /^[ \t]*<(?:link rel="canonical"|meta property="og:(?:url|image|ima
 const guard = p => `<meta http-equiv="Content-Security-Policy" content="${p}">`, after = (t, re, add) => { if (!re.test(t)) stop('A page has lost its <meta charset>, <title> or og:description line, so its address cannot be written.', 'The page starts with:', t.slice(0, 200)); return t.replace(re, m => m + add); };
 const rules = policy(), handle = site.x.split('/').filter(Boolean)[2];
 for (const p of PAGES) {
-  let t = read(p).replace(OURS, ''); const up = '../'.repeat(p.split('/').length - 1), full = site.base && urlOf(site.base, p), find = re => re.exec(t)?.[1] ?? '';
+  let t = read(p).replace(OURS, '').replace(/ data-when="(key|free)"(?: hidden)?/g, (_, w) => ` data-when="${w}"${(w === 'free') === !!site.api ? '' : ' hidden'}`); const up = '../'.repeat(p.split('/').length - 1), full = site.base && urlOf(site.base, p), find = re => re.exec(t)?.[1] ?? '';
   if (!/property="og:title"/.test(t)) t = after(t, /<title>.*<\/title>\r?\n/, `<meta property="og:type" content="website">\n<meta property="og:title" content="${find(/<title>(.*?)<\/title>/)}">\n<meta property="og:description" content="${find(/name="description" content="([^"]*)"/)}">\n`);
   t = after(t, /<meta charset="utf-8">\r?\n/i, `${guard(policy(p))}\n`);
   t = after(t, /<meta property="og:description"[^>]*>\r?\n/, [
@@ -72,7 +72,7 @@ console.log(`\n${n ? `${n} files updated.` : 'Everything was already up to date.
 row('domain', `Written into ${PAGES.length} pages, sitemap.xml and robots.txt.`, 'Empty. Link previews on X need it. Run: node tools/launch.mjs --domain example.com');
 row('x', 'Shown on the front page, Help and Contact.', 'Empty. The X buttons stay hidden.'); row('github', 'Shown on the front page and in Contact.', 'Empty. The GitHub buttons stay hidden.');
 row('ca', 'Shown on the front page.', 'Empty. The front page says it will be posted at launch.');
-row('privy', 'Opens the wallet window in the app and in File Stamp.', 'Empty. The app shows its own list of wallets, without email. Take Privy out of Privacy, Terms and Help as well.');
+row('api', 'Free AI for visitors runs through this server. Allowed only on the pages that use it.', 'Empty. Visitors need their own Claude key.'); row('privy', 'Opens the wallet window in the app and in File Stamp.', 'Empty. The app shows its own list of wallets, without email. Take Privy out of Privacy, Terms and Help as well.');
 row('operator', 'Shown in Privacy and Terms.', 'Empty. Privacy and Terms say that no name is published. Some countries require one.'); row('email', 'Shown on Help, Security, Privacy and Terms.', 'Empty. Visitors cannot write to you.');
 if (!contact) console.log('\nThere is no security.txt, because there is no contact to put in it.');
 if (site.base && new URL(site.base).pathname !== '/') notes.push('The site sits in a folder of the domain. Search engines read robots.txt only at the top of a domain, so submit sitemap.xml to them by hand.');

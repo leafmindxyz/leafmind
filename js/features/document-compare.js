@@ -89,9 +89,9 @@ function result() {
     ${none ? '' : `<div class="row key"><span class="small"><del>Removed</del> <ins>Added</ins> Spaces and line breaks are not counted.</span><button type="button" class="link" id="copy-sum" data-act="copySum">Copy a summary</button></div>`}</section>${none ? '' : explain()}`;
 }
 function explain() {
-  const p = passages(); return `<section class="pad explain" aria-labelledby="ex"><h2 id="ex">Explain the changes</h2><p class="small">Sends only the changed passages with a little text around them, about ${num(p.text.length)} characters, to the Claude API with your key.${p.left ? ` This comparison is large, so the first ${num(p.used)} of ${num(p.used + p.left)} changed passages are sent.` : ''}</p>${keyless()}
+  const p = passages(); return `<section class="pad explain" aria-labelledby="ex"><h2 id="ex">Explain the changes</h2><p class="small">Sends only the changed passages with a little text around them, about ${num(p.text.length)} characters, ${AI.served() ? "through Leafmind's server to the Claude API" : 'to the Claude API with your key'}.${p.left ? ` This comparison is large, so the first ${num(p.used)} of ${num(p.used + p.left)} changed passages are sent.` : ''}</p>${keyless()}
     <label for="who">Who are you in this document? (optional)</label><input type="text" id="who" maxlength="120" placeholder="The tenant" value="${h(D.who)}">
-    <div class="row">${D.busy ? '<button type="button" class="btn" id="stop" data-act="stop" data-free>Stop</button><span class="step" role="status">Reading the changes</span>' : `<button type="button" class="btn" id="explain" data-act="explain" ${AI.key() ? '' : 'disabled'}>${D.said ? 'Explain again' : 'Explain the changes'}</button>`}</div>
+    <div class="row">${D.busy ? '<button type="button" class="btn" id="stop" data-act="stop" data-free>Stop</button><span class="step" role="status">Reading the changes</span>' : `<button type="button" class="btn" id="explain" data-act="explain" ${AI.ready() ? '' : 'disabled'}>${D.said ? 'Explain again' : 'Explain the changes'}</button>`}</div>
     <div class="md" id="said">${D.said ? md(D.said) : ''}</div><p class="bad" role="alert">${h(D.state)}</p>${D.said && !D.busy ? `<p class="small">This is not legal advice. Check every point against the text above.</p><div class="row"><button type="button" class="link" id="copy-said" data-act="copySaid">Copy the explanation</button><button type="button" class="link" id="to-chat" data-act="toChat">Continue in the assistant</button></div>` : ''}</section>`;
 }
 const view = () => `<div class="pad"><div class="cols2 sides">${side('a')}${side('b')}</div><div class="row doit"><button type="button" class="btn go" id="compare" data-act="compare">Compare</button><button type="button" class="link" id="example" data-act="example">Load an example</button><button type="button" class="link" id="swap" data-act="swap">Swap the two sides</button></div></div>${result()}`;
@@ -138,6 +138,7 @@ function reveal(i) { const box = $('#diff'), all = $$(`[data-c="${i}"]`, box); f
 const mark = () => { if (D.r && D.now >= 0) for (const e of $$(`#diff [data-c="${D.now}"]`)) e.classList.add('now'); };
 
 const paint = start({
+  uses: true,
   view, painted: mark,
   acts: {
     compare() {

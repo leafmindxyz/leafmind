@@ -121,6 +121,12 @@ export async function disconnect() {
   try { for (const { name } of await indexedDB.databases()) if (/^WALLET_CONNECT/.test(name)) indexedDB.deleteDatabase(name); } catch { /* an old browser */ } return error;
 }
 
+/** The connected wallet, able to sign a plain text (personal_sign). Never a transaction. */
+export async function signer() {
+  const w = await remembered(); if (!w) throw new Error('Connect your wallet first.'); const { from, provider } = await open(w); ls.set('address', from);
+  return { from, sign: async text => { let s; try { s = await ask(provider, 'personal_sign', ['0x' + Array.from(new TextEncoder().encode(text), b => b.toString(16).padStart(2, '0')).join(''), from]); } catch (e) { throw new Error(why(e)); } if (!/^0x([0-9a-f]{2}){64,}$/i.test(s)) throw new Error('Your wallet did not return a signature. Try again.'); return s; } };
+}
+
 /** Sends one transaction on the chosen network and returns its hash. `before` gets { from, since } just before the wallet asks, so a lost hash can be found again. */
 export async function send(chain, tx, before) {
   const c = CHAINS[chain], hex = '0x' + chain.toString(16), usual = await remembered();

@@ -13,7 +13,8 @@ You need a web address and [Node.js](https://nodejs.org) version 20 or newer on 
    | `domain` | Your web address, like `example.com` | Link previews on X have no picture |
    | `x` | Full link to your X profile | The X buttons are hidden |
    | `github` | Full link to your code | The GitHub buttons are hidden |
-   | `ca` | Token contract address | The front page says it will be posted at launch |
+   | `ca` | Token contract address | The front page says it will be posted at launch, and the token page says that there is no token yet |
+   | `api` | Address of the server that gives visitors free AI, from [server/](../server/README.md) | Visitors need their own Claude key, and the site says so. See [free AI](#free-ai-for-visitors) |
    | `privy` | App ID of your Privy app: 25 characters that start with c. It is public. Never put the app secret here | Leafmind shows its own list of wallets, without email and WalletConnect |
    | `operator` | Who runs the site | Privacy and Terms say that no name is published |
    | `email` | Public contact address | Help says that no address is published, and points to `github` or `x` if one is set |
@@ -49,7 +50,23 @@ You need a web address and [Node.js](https://nodejs.org) version 20 or newer on 
 
 7. **Set up Privy**, so that Connect wallet works on your address. The steps are [below](#set-up-privy).
 
-8. **Try it yourself**: open the site on a computer and a phone, add your AI key in the app, run one tool, build one page, connect a wallet, and open an address that does not exist.
+8. **Try it yourself**: open the site on a computer and a phone, add your AI key in the app or use the free AI, run one tool, build one page, connect a wallet, and open an address that does not exist.
+
+### Free AI for visitors
+
+Without this step, everybody needs an own Claude key. With it, visitors open the site and use the AI at once, and you pay up to budgets that you set.
+
+1. **Set up the server** in `server/`. The [server guide](../server/README.md) explains every step: putting it on Cloudflare, making a Claude key with a spending limit, and giving the key to the server. The key belongs only there, never in `config.js` or anywhere else in this folder.
+2. **Check it.** Open the address of the server with `/health` at the end. It has to say `"state":"live"` and `"open":true`.
+3. **Read the texts for it** in `legal/privacy.html` (Free AI and our server) and `legal/terms.html` (Free AI, Token). They describe the server as it is in this folder. If you change what it stores, change them too.
+4. **Switch it on.** Put the address into `api` in `config.js`, with `https://` and without a slash at the end. Run `node tools/launch.mjs` and `node tools/check.mjs`, then upload.
+5. **Try it** in a private window without a key: run one Studio tool, and look at Settings to see what is left of the day.
+
+`launch.mjs` does two things with `api`. It allows the address in the security rules, only on the pages that use it. And it switches the texts: a part marked `data-when="key"` shows while `api` is empty, a part marked `data-when="free"` once it is set. If you edit such a sentence, edit both. Never change `hidden` on these parts by hand.
+
+To stop, set `FREE` or `ENABLED` to `off` on the server. New requests stop within seconds, and visitors read that the free AI is switched off. To go back to own keys for good, empty `api`, run both commands and upload.
+
+When the token exists, add its address and the minimum to the server too, as the server guide says, and the same address as `ca` in `config.js`. Compare both letter by letter.
 
 ### Set up Privy
 
@@ -103,6 +120,6 @@ GitHub Pages does not let a site set its own headers. The main security rules ar
 `_headers` (Netlify and Cloudflare Pages) and `vercel.json` tell the browser what the site may do. `launch.mjs` writes them from `tools/pages.mjs`, so change them there.
 
 - Only script files of the site run. No script written inside a page is allowed, except the short one in `app.html` that sets the theme, which is known by its fingerprint.
-- The browser may call only the Claude API and the public Base servers listed in `tools/pages.mjs`. If you add a server to the code, add it there too. While `privy` is filled in, `app.html` and `features/file-stamp.html` may also reach `auth.privy.io` and three servers of WalletConnect. No other page may. Connected apps are reached by Anthropic, not by the browser.
+- The browser may call only the Claude API and the public Base servers listed in `tools/pages.mjs`. If you add a server to the code, add it there too. The address in `api` is allowed only on the pages in `API_PAGES`: the app, Study Cards, Document Compare and the token page. While `privy` is filled in, `app.html` and `features/file-stamp.html` may also reach `auth.privy.io` and three servers of WalletConnect. No other page may. Connected apps are reached by Anthropic, not by the browser.
 - Style attributes are allowed, because the app sets sizes and positions with them. Style blocks are not, except two fixed ones of Privy on those two pages, which are known by their fingerprints.
 - Pages written by the AI are shown by `preview.html`, a closed frame. Their own code runs there, without network, storage or access to Leafmind.

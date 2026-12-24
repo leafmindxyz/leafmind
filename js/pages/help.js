@@ -1,13 +1,16 @@
 // Search over the help topics and the feature pages, and the contact block. The list below is the whole index.
 import { h } from '../ui.js';
 
+const FREE = !!window.SITE?.api; // free AI through our server, see config.js
 const P = '../product/', F = '../features/', T = [ // title, page, address, what it answers, other words people use
   ['Open the app for the first time', 'Getting started', 'start.html#open', 'The desk, the screens and the wallet window you can skip.', 'begin first install sign up account login'],
   ['Add your key in Settings', 'Getting started', 'start.html#add-key', 'Paste the key, press Save and test, and decide whether this browser remembers it.', 'api save connect setup remember'],
   ['Run your first tool', 'Getting started', 'start.html#run', 'Use "Is this a scam?" in Studio as a first job.', 'studio begin try example'],
   ['Accept, fix or reject an answer', 'Getting started', 'start.html#judge', 'What each button under an answer does.', 'judge correct lesson not right edit wrong'],
   ['Find a receipt', 'Getting started', 'start.html#receipt', 'Where accepted answers go, and how to download the proof file.', 'proof download'],
-  ['Use Leafmind without a key', 'Getting started', 'start.html#no-key', 'A table of what works now and what waits for a key.', 'free offline no api trial'],
+  ['Use Leafmind without a key', 'Getting started', 'start.html#no-key', FREE ? 'A table of what the free AI does and what needs your own key.' : 'A table of what works now and what waits for a key.', 'free offline no api trial'],
+  ...(FREE ? [['The free AI and its limits', 'Your AI key', 'key.html#free', 'What you get each day without a key, and when it starts again.', 'free without key limit used up allowance daily reset server cost'],
+    ['What our server sees', 'Privacy', '../legal/privacy.html#allowance', 'What passes through with the free AI, what is kept and for how long.', 'privacy data stored prompts log cloudflare free ai']] : []),
   ['Back up your work', 'Getting started', 'start.html#backup', 'Download one file with your work, and what is not in it.', 'backup export save copy data lost missing download'],
   ['Move to another browser or device', 'Getting started', 'start.html#move', 'Six steps to carry your work across.', 'sync phone laptop restore import transfer computer'],
   ['Get a Claude API key', 'Your AI key', 'key.html#get', 'The steps in the Claude Console, and which scope to choose.', 'create anthropic console workspace'],
@@ -24,14 +27,15 @@ const P = '../product/', F = '../features/', T = [ // title, page, address, what
   ['Disconnect an app', 'Connect apps', 'apps.html#remove', 'Remove its address and token from this browser.', 'mcp delete revoke token'],
   ['A connected app does not answer', 'Connect apps', 'apps.html#trouble', 'One broken app can stop every message to the assistant.', 'mcp error fail not working sign in oauth'],
   ['Security', 'Security', 'security.html', 'Where your key and work are kept, and what leaves the browser.', 'safe privacy encrypted hack key storage'],
-  ['Is there a token?', 'Questions', 'faq.html#is-token', 'What the CA line on the front page means.', 'coin crypto launch airdrop contract'],
-  ['Where the contract address is posted', 'Questions', 'faq.html#address', 'On the front page of this site, and only there.', 'ca token scam fake buy'],
+  ['Is there a token?', 'Questions', 'faq.html#is-token', 'Where to see its current state, and what to ignore.', 'coin crypto launch airdrop contract'],
+  ['What the token does', 'Product', P + 'token.html', 'One use: a daily AI allowance for wallets that hold enough. Also checks an address.', 'holder allowance free ai without key minimum balance staking utility coin'],
+  ['Where the contract address is posted', 'Questions', 'faq.html#address', 'On the front page, the token page and our X profile.', 'ca token scam fake buy'],
   ['Never share a seed phrase', 'Questions', 'faq.html#seed', 'No part of Leafmind has a use for it.', 'private key recovery wallet scam stolen'],
   ['Use an email address as a wallet', 'Questions', 'faq.html#privy', 'What Privy is, what it receives and how to fund the wallet.', 'privy connect wallet login sign in embedded walletconnect phone export key'],
   ['What a seal costs', 'Questions', 'faq.html#seal-cost', 'The network fee on Base, shown by your wallet before you confirm.', 'gas fee eth price transaction'],
   ['Which network Leafmind uses', 'Questions', 'faq.html#network', 'Base, and Base Sepolia for practice.', 'chain testnet ethereum l2'],
   ['A seal is still waiting', 'Questions', 'faq.html#seal-stuck', 'Finish checking later, or send it again.', 'pending stuck transaction confirm'],
-  ['A routine did not run on time', 'Questions', 'faq.html#routine-late', 'Routines need an open tab and a working key.', 'schedule late missed time utc'],
+  ['A routine did not run on time', 'Questions', 'faq.html#routine-late', FREE ? 'Routines need an open tab, and a key or some free AI left.' : 'Routines need an open tab and a working key.', 'schedule late missed time utc'],
   ['A PDF has no text in it', 'Questions', 'faq.html#scanned', 'Scans are pictures. What to do instead.', 'document file ocr upload scan size'],
   ['Does Leafmind train the AI?', 'Questions', 'faq.html#train', 'It rewrites instructions, not the model.', 'privacy learn data model'],
   ['Assistant', 'Product', P + 'assistant.html', 'Give it a whole task. It uses tools, your documents and the web.', 'chat ask search'],

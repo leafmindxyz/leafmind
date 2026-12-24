@@ -109,7 +109,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const site = window.SITE ?? {}, bar = $('.ca');
 $$('[data-link]').forEach(a => { const u = site[a.dataset.link]; if (/^https:/.test(u ?? '')) Object.assign(a, { href: u, target: '_blank', rel: 'noopener', hidden: false }); }); // a link without an address stays hidden
 if (/^0x[0-9a-fA-F]{40}$/.test(site.ca ?? '')) {
-  bar.querySelector('span').remove(); bar.insertAdjacentHTML('beforeend', `<code id="ca">${site.ca}</code><button id="cacopy" type="button" aria-label="Copy the contract address">Copy</button>`);
+  bar.querySelector('span').remove(); bar.querySelector('b').insertAdjacentHTML('afterend', `<code id="ca">${site.ca}</code><button id="cacopy" type="button" aria-label="Copy the contract address">Copy</button>`);
   const b = $('#cacopy'); b.onclick = async () => { try { await navigator.clipboard.writeText(site.ca); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#ca')); b.textContent = 'Press Ctrl+C'; } setTimeout(() => { b.textContent = 'Copy'; }, 1800); };
 }
 const menu = $('.menu'), nav = $('#nav');

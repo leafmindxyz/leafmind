@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-l5OuFnW5xlgS9z270S7APcjPAvSDBPT4l+QwuhdHrl8='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://mainnet.base.org https://sepolia.base.org https://base-rpc.publicnode.com https://base-sepolia-rpc.publicnode.com https://1rpc.io https://base.drpc.org https://base-sepolia.drpc.org https://leafmind.leafmindxyz.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Token · Leafmind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Leafmind token on Base has one use: a daily AI allowance for wallets that hold enough of it. See whether it exists yet and what it takes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Token · Leafmind">
+<meta property="og:description" content="The Leafmind token on Base has one use: a daily AI allowance for wallets that hold enough of it. See whether it exists yet and what it takes.">
+<meta property="og:site_name" content="Leafmind">
+<meta property="og:url" content="https://leafmind.xyz/product/token.html">
+<meta property="og:image" content="https://leafmind.xyz/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leafmind, AI tools that learn from your corrections">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@leafmindxyz">
+<link rel="canonical" href="https://leafmind.xyz/product/token.html">
+<meta name="theme-color" content="#d2e5f3">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/feature.css">
+<link rel="stylesheet" href="../css/page.css">
+<link rel="stylesheet" href="../css/pages/token.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="34" height="26">Leafmind</a><nav aria-label="Main"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav><details class="mnav"><summary>Menu</summary><nav aria-label="Menu"><a href="../product/index.html" aria-current="page">Product</a><a href="../features/index.html">Features</a><a href="../product/proof.html">Proof</a><a href="../help/index.html">Help</a></nav></details><a class="btn" href="../app.html">Open Studio</a></div></header>
+<main id="main">
+<section class="fhero"><div class="wrap"><div><p class="eyebrow">Token</p><h1>One token, <em>one job.</em></h1><p class="lead"><span id="all" data-when="free">Everybody can use the AI here for free, up to a set amount per day. </span>The Leafmind token has one use: <span id="once">once it exists and the holder allowance is open, </span>a wallet that holds enough of it gets a <span data-when="free">larger </span>daily AI allowance<span data-when="key" hidden>, without a Claude key</span>. With a key of your own, <span data-when="key" hidden>everything works without the token.</span><span data-when="free">there is no daily limit from us.</span></p><div class="row"><a class="btn go" href="#status">See where it stands</a><a class="btn" href="#how">How it works</a></div><ul class="facts"><li id="chip">On Base</li><li>Optional</li><li>No staking, no lock</li></ul></div><canvas class="art grow" id="tree" width="860" height="860" aria-hidden="true"></canvas></div></section>
+<canvas class="mos" aria-hidden="true"></canvas>
+
+<section class="bench" id="status"><div class="wrap"><h2 class="h">Where it stands.</h2>
+<div class="panel stand"><div class="pad" id="now"><h3>Status</h3><p class="small">Reading the settings of this site.</p><noscript><p>The status needs JavaScript. Once there is a contract address, it is also posted on <a href="https://x.com/leafmindxyz">x.com/leafmindxyz</a>.</p></noscript></div>
+<div class="pad result" id="check"><h3>Check an address</h3><p class="small" id="cnote">See whether a wallet holds enough. You do not connect anything.</p>
+<form id="cform" novalidate><label for="caddr">Wallet address on Base</label><div class="ask"><input type="text" id="caddr" class="mono" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cnote" disabled><button class="btn go" id="cgo" disabled>Check</button></div></form><div id="cout" aria-live="polite"></div>
+<p class="small foot">Your browser asks public Base servers for the balance. They see the address you check and your IP address. Leafmind does not receive the address.</p></div></div></div></section>
+
+<section class="how" id="how"><div class="wrap"><h2 class="h">Hold, sign, use.</h2><p class="intro"><span id="tense">These are the steps once the token and the holder allowance are live.</span><span data-when="free"> The free AI needs none of them.</span></p>
+<ol class="steps"><li><b>1. Hold it</b><p>Keep at least the minimum in a wallet on Base, for the whole holding time without a break. Nothing is locked, but tokens that have just arrived do not count yet.</p><p class="set" data-min>Minimum: announced with the contract address</p><p class="set" data-hold>Holding time: announced with the contract address</p></li>
+<li><b>2. Connect and sign</b><p>Connect that wallet in the app and sign a short message. It proves that the wallet is yours. It is not a transaction, so it costs nothing and moves nothing.</p><p class="set">Network fee: none</p></li>
+<li><b>3. Use the allowance</b><p>AI tasks run without a Claude key until the allowance of the day is used up. What you do not use is not carried over.</p><p class="set" data-usd>Holder allowance: announced with the contract address</p></li></ol>
+<div class="day"><div><h3>A new day starts at 00:00 UTC</h3><p id="clock">The same moment everywhere, whatever your own clock says.</p></div><div class="hours" id="hours" aria-hidden="true"></div></div></div></section>
+
+<section class="band ink"><div class="wrap"><h2 class="h">Two roads <em>to the same AI.</em></h2><p class="intro">The difference is whose key is used, and so who stands between you and Anthropic.</p>
+<div class="roads"><div class="road"><h3>With your own key</h3><ol><li><b>Your browser</b><span>your prompt and your key</span></li><li><b>Anthropic</b><span>answers, and bills you</span></li></ol></div>
+<div class="road via"><h3><span data-when="key" hidden>With the holder allowance</span><span data-when="free">With the free AI or the holder allowance</span></h3><ol><li><b>Your browser</b><span data-when="key" hidden>your prompt and a pass for your wallet</span><span data-when="free">your prompt and a pass for this browser or your wallet</span></li><li class="us"><b>Leafmind's server</b><span>checks the allowance, adds our key, keeps no prompts</span></li><li><b>Anthropic</b><span>answers, and bills us</span></li></ol></div></div></div></section>
+
+<section class="band" data-when="key" hidden><div class="wrap"><h2 class="h">Own key or allowance?</h2><p class="intro">If you have a key, it is the more private and the more flexible way. The allowance is for people who would rather not set one up.</p>
+<div class="scroll"><table class="tab versus"><thead><tr><td></td><th scope="col">Your own key</th><th scope="col">Holder allowance</th></tr></thead><tbody>
+<tr><th scope="row">What you need</th><td data-l="Own key">A Claude API key</td><td data-l="Allowance">The minimum balance, held for the holding time, and a signature to sign in</td></tr>
+<tr><th scope="row">Who pays for the AI</th><td data-l="Own key">You, billed by Anthropic</td><td data-l="Allowance">Leafmind, up to the daily limit</td></tr>
+<tr><th scope="row">Which model</th><td data-l="Own key">You choose Opus, Sonnet or Haiku</td><td data-l="Allowance">One we set, to keep the bill in check. Receipts name the model that answered</td></tr>
+<tr><th scope="row">How much</th><td data-l="Own key">As much as your Claude account allows</td><td data-l="Allowance">A fixed amount per wallet, new at 00:00 UTC, as long as the budget for all holders together lasts</td></tr>
+<tr><th scope="row">What it covers</th><td data-l="Own key">Everything in Leafmind</td><td data-l="Allowance">The AI tasks, with a limit on length. Connected apps, web pages and very long texts need your own key</td></tr>
+<tr><th scope="row">Where prompts go</th><td data-l="Own key">Straight from your browser to Anthropic</td><td data-l="Allowance">Through Leafmind's own server, then to Anthropic</td></tr>
+<tr><th scope="row">What we keep</th><td data-l="Own key">Nothing</td><td data-l="Allowance">Whether your wallet holds enough and what it used that day, under a code instead of its address. Not your prompts or the answers</td></tr>
+<tr><th scope="row">Whose terms with Anthropic</th><td data-l="Own key">Yours</td><td data-l="Allowance">Ours. Anthropic may keep requests for a time, as its <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" target="_blank" rel="noopener">data retention page</a> explains</td></tr></tbody></table></div></div></section>
+<section class="band" id="ways" data-when="free"><div class="wrap"><h2 class="h">Three ways to use the AI.</h2><p class="intro">The free AI is for everybody. Holders get more of it per day. Your own key is the most private and the most flexible way.</p>
+<div class="scroll"><table class="tab versus three"><thead><tr><td></td><th scope="col">Free for everyone</th><th scope="col">Holder allowance</th><th scope="col">Your own key</th></tr></thead><tbody>
+<tr><th scope="row">Can you use it now?</th><td data-l="Free"><span id="wfree">Yes, up to the daily amount</span></td><td data-l="Holders"><span id="wheld">Not yet. There is no token</span></td><td data-l="Own key">Yes</td></tr>
+<tr><th scope="row">What you need</th><td data-l="Free">Nothing. No account, no wallet, no token</td><td data-l="Holders">The minimum balance, held for the holding time, and a signature to sign in</td><td data-l="Own key">A Claude API key</td></tr>
+<tr><th scope="row">Who pays for the AI</th><td data-l="Free">Leafmind</td><td data-l="Holders">Leafmind</td><td data-l="Own key">You, billed by Anthropic</td></tr>
+<tr><th scope="row">How much</th><td data-l="Free">A set amount per browser and day, within a limit for your network and a budget everybody shares</td><td data-l="Holders">A larger amount per wallet and day, as long as the budget everybody shares lasts</td><td data-l="Own key">No daily limit from us. Your Claude account sets it</td></tr>
+<tr><th scope="row">Which model</th><td data-l="Free">One we set. Receipts name the model that answered</td><td data-l="Holders">The same one</td><td data-l="Own key">You choose Opus, Sonnet or Haiku</td></tr>
+<tr><th scope="row">What it covers</th><td data-l="Free">The AI tasks, with a limit on length. No web search, web pages, connected apps or Model Compare</td><td data-l="Holders">The same as the free AI</td><td data-l="Own key">Everything in Leafmind</td></tr>
+<tr><th scope="row">Where prompts go</th><td data-l="Free">Through Leafmind's own server, then to Anthropic</td><td data-l="Holders">Through Leafmind's own server, then to Anthropic</td><td data-l="Own key">Straight from your browser to Anthropic</td></tr>
+<tr><th scope="row">What we keep</th><td data-l="Free">What your browser and your network used that day, under codes. Not your prompts or the answers</td><td data-l="Holders">Whether your wallet holds enough and what it used that day, under a code instead of its address. Not your prompts or the answers</td><td data-l="Own key">Nothing</td></tr>
+<tr><th scope="row">Whose terms with Anthropic</th><td data-l="Free">Ours. Anthropic may keep requests for a time, as its <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" target="_blank" rel="noopener">data retention page</a> explains</td><td data-l="Holders">Ours, as with the free AI</td><td data-l="Own key">Yours</td></tr></tbody></table></div></div></section>
+
+<section class="band sand"><div class="wrap split flip nots"><ul class="rows"><li><b>No staking and no lock</b><p>There is nothing to deposit. A balance in your own wallet is enough.</p></li><li><b>No promise about money</b><p>The token pays no yield and no share of revenue, and we promise nothing about its price.</p></li><li><b>No spending approval</b><p>The allowance only needs a signed message. If a window asks you to approve or send tokens for it, refuse. It is not ours.</p></li><li><b>No closed doors</b><p>No tool, screen or proof is kept back for holders. <span data-when="free">The free AI stays free for everybody without the token. </span>You can do everything with a key of your own.</p></li></ul><div><h2 class="h">What it <em>does not do</em></h2><p>A token with one clear job is easier to judge than one with ten vague ones. So here is the other side of the list.</p></div></div></section>
+
+<section class="ask-page wrap"><h2 class="h">Good to know</h2><div>
+<details><summary>Do I need the token to use Leafmind?</summary><p>No. <span data-when="key" hidden>Leafmind is free to use with your own Claude key, and several tools need no key at all.</span><span data-when="free">The free AI is for everybody, and with your own Claude key there is no daily limit from us.</span> Seals and file stamps need a wallet with a little ETH for the network fee, but not this token.</p></details>
+<details><summary>What if I sell or move my tokens?</summary><p>Nothing stops you. If the balance falls below the minimum, the holder allowance ends. Once the balance is back, the holding time starts again.<span data-when="free"> The free AI does not depend on any balance.</span></p></details>
+<details><summary>Why is there a holding time?</summary><p>Without one, the same tokens could go from wallet to wallet and be used many times a day. The server reads the balance now, at the start of the holding time and at moments in between that nobody can know beforehand. One reading below the minimum is enough to start the time again.</p></details>
+<details><summary>What if the allowance runs out during the day?</summary><p><span data-when="key" hidden>AI tasks without a key stop until 00:00 UTC.</span><span data-when="free">AI tasks without a key stop until 00:00 UTC. That goes for the free AI and for the holder allowance.</span> Your work stays in your browser, and you can carry on at once with a key of your own.</p></details>
+<details><summary>Can the minimum or the allowance change?</summary><p>Yes. We pay the AI bill, so both are settings, and so is the holding time. We can change them, pause the allowance or end it. <span data-when="key" hidden>There is also a daily and a monthly budget for all holders together.</span><span data-when="free">The same goes for the free AI. There is also a daily and a monthly budget that all visitors and holders share.</span> If it is used up, the allowance stops for everybody until the next day or month begins, 00:00 UTC. Once the allowance is open, the current numbers stand on this page.</p></details>
+<details><summary>Can I add up two wallets?</summary><p>No. Each wallet is looked at by itself, and tokens held at an exchange do not count, because that wallet is not yours to sign with.</p></details>
+<details><summary>How do I know an address is really ours?</summary><p>It has to be the same on this page and on our X profile, in all 42 characters. If the two differ, trust neither. A name and a logo can be copied by anyone, so ignore addresses from messages, replies and adverts. <a href="../features/base-check.html">Base Check</a> shows the plain facts about any contract.</p></details></div></section>
+
+<section class="band cta-end"><div class="wrap"><h2 class="h">No token? <em data-when="key" hidden>Nothing is missing.</em><em data-when="free">The AI is free anyway.</em></h2><div class="row"><a class="btn go" href="../app.html">Open Studio</a><a class="btn" data-when="key" hidden href="../help/key.html">Set up your own key</a><a class="btn" data-when="free" href="../help/key.html#free">How the free AI works</a></div></div></section>
+</main>
+<footer class="after"><div class="wrap"><div class="map"><nav aria-label="Product"><h2>Product</h2><a href="../product/index.html">Overview</a><a href="../product/assistant.html">Assistant</a><a href="../product/studio.html">Studio</a><a href="../product/build.html">Build</a><a href="../product/sorting.html">Sorting</a><a href="../product/routines.html">Routines</a><a href="../product/token.html" aria-current="page">Token</a></nav><nav aria-label="Your work"><h2>Your work</h2><a href="../product/memory.html">Memory</a><a href="../product/journal.html">Journal</a><a href="../product/learning.html">How it learns</a><a href="../product/proof.html">Proof</a></nav><nav aria-label="Features"><h2>Features</h2><a href="../features/index.html">All features</a><a href="../features/privacy-shield.html">Privacy Shield</a><a href="../features/prompt-library.html">Prompt Library</a><a href="../features/base-check.html">Base Check</a><a href="../features/file-stamp.html">File Stamp</a></nav><nav aria-label="Help"><h2>Help</h2><a href="../help/index.html">Help</a><a href="../help/start.html">Getting started</a><a href="../help/key.html">Your AI key</a><a href="../help/apps.html">Connect apps</a><a href="../help/faq.html">Questions</a></nav><nav aria-label="Trust"><h2>Trust</h2><a href="../help/security.html">Security</a><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms</a></nav></div><p class="fine">Leafmind ©2026. Built on Base.</p></div></footer>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script>
+<script type="module" src="../js/strip.js"></script>
+<script type="module" src="../js/pages/token.js"></script>
+</body>
+</html>
