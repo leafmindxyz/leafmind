@@ -10,3 +10,4 @@
 @media(max-width:900px){.uses a,.more a{display:inline-flex;align-items:center;min-height:44px}}
 .runs .shot img{background:#f7fbff;padding:14px 0 12px}.may .shot img{background:#fff;padding:12px}
 #pt:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+@media(min-width:901px) and (max-width:1200px){.fhero .btn{padding:0 18px}}

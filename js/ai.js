@@ -112,7 +112,8 @@ function refused(x) {
   return Object.assign(new Error(message), { code, plain: true });
 }
 async function call(path, { body, token } = {}) {
-  let r, j; try { r = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { ...(body && { 'content-type': 'application/json' }), ...(token && { authorization: `Bearer ${token}` }) }, ...(body && { body: JSON.stringify(body) }), signal: AbortSignal.timeout?.(20000) }); j = await r.json(); lost = false; } catch { lost = true; fail(AWAY, 'offline'); }
+  const was = lost; let r, j; try { r = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { ...(body && { 'content-type': 'application/json' }), ...(token && { authorization: `Bearer ${token}` }) }, ...(body && { body: JSON.stringify(body) }), signal: AbortSignal.timeout?.(20000) }); j = await r.json(); lost = false; } catch { lost = true; if (!was) on.tell(); fail(AWAY, 'offline'); }
+  if (was) on.tell();
   if (!r.ok) throw refused(j?.error); return j;
 }
 const health = async () => H && Date.now() - asked < (H.free?.open ? 6e5 : 6e4) ? H : asking ??= call('/health').then(j => { if (!j?.limits?.models?.length) fail(AWAY, 'offline'); H = j; asked = Date.now(); if (j.state === 'off' || j.state === 'setup') H.free = null; return H; }).finally(() => { asking = null; });

@@ -15,3 +15,4 @@ kbd{font:500 13px/1 inherit;font-family:inherit;border:1px solid #9fb2c8;border-
 @media(max-width:560px){.stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grades{gap:6px}.grades button{padding:8px 4px}.grades kbd,.under kbd,.keys{display:none}.decks .list li{flex-wrap:wrap}.go-row .btn.go{width:100%}.btn.go kbd{display:none}}
 .seg [aria-pressed=true]:hover{background:var(--ink)}#end,#deckhead,#madehead{outline:0}.make form,.pre-form{margin-top:18px}.cards.pre li>:first-child{flex:none!important;white-space:normal}
 @media(max-width:560px){.stats:not(.four){grid-template-columns:repeat(3,minmax(0,1fr))}.stats>*{padding:12px 10px}.stats b{font-size:22px}}
+@media(min-width:901px){.two:has(>.make){grid-template-columns:repeat(2,minmax(0,1fr))}.make textarea{min-height:130px}}

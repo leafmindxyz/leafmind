@@ -9,3 +9,5 @@
 @media(max-width:620px){.lp-tabs span{display:none}.lp-tabs button{min-height:56px;padding:12px 4px;text-align:center}.lp-tabs b{font-size:16px}.dir li a{grid-template-columns:64px minmax(0,1fr) 16px;gap:16px;min-height:92px}.dir img{width:64px;height:64px}
 .ov-out,.ov-out tbody,.ov-out tr,.ov-out td{display:block}.ov-out thead{display:none}.ov-out tr{padding:16px 0;border-bottom:1px solid #2a3654}.ink .ov-out td{border:0;padding:3px 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}.ov-out td::before{content:attr(data-l);color:#9fb0cd;font-weight:400;font-size:14px;padding-top:2px}}
 @media(max-width:900px){.ov-own .rows a,.lp a{display:inline-flex;align-items:center;min-height:44px}}
+@media(min-width:901px){.lp h3{text-wrap:balance}.dir span span{text-wrap:pretty}}
+@media(min-width:901px) and (max-width:1200px){.dir{column-gap:40px}.dir li a{grid-template-columns:72px minmax(0,1fr) 16px;gap:16px;min-height:126px}.dir img{width:72px;height:72px}}

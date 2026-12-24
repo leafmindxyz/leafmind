@@ -83,3 +83,15 @@ input[type=number],input[type=search],input[type=date],input[type=url]{width:100
 @media(max-width:900px){.mnav{display:block}.site .btn{padding:0 14px}}
 .map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px;margin-top:40px;padding-top:28px;border-top:1px solid #aab6cc}.map h2{font-size:15px;font-weight:600;margin-bottom:6px;letter-spacing:0}.map a{display:flex;align-items:center;min-height:36px;color:#28324c;text-decoration:none;font-size:15px}.map a:hover,.map [aria-current]{color:var(--blue)}
 @media(max-width:1000px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map a{min-height:44px}}
+/* ---------- Desktop and "Request Desktop Website" (about 980px): wider gutters, a compact footer, no stray last items ---------- */
+@media(min-width:901px){
+.wrap{width:min(1240px,100% - 80px)}
+.map{grid-template-columns:repeat(5,minmax(0,1fr))}.map a{min-height:38px}.map:first-child{margin-top:0;padding-top:0;border-top:0}
+.fine{padding-top:18px;border-top:1px solid #1b2a4a1f}
+.intro,.fhero .lead,.steps p,.rows p,.split p,.join span span,.prose p,.tab td{text-wrap:pretty}.cta-end p,.steps b,.rows b{text-wrap:balance}
+}
+@media(min-width:901px) and (max-width:1200px){
+.all{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 20px}
+.fhero .facts{width:max-content;gap:6px;position:relative;z-index:1}.fhero .facts li{padding:7px 12px;white-space:nowrap}
+.join li a{gap:14px;padding:16px}.join img{width:64px;height:64px}
+}

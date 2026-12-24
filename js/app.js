@@ -35,7 +35,7 @@ function cost() {
 const rough = p => p > 0 && p < .01 ? 'under 1%' : `${Math.floor(p * 100 + 1e-9)}%`, ofDay = p => p === null ? 'part' : `roughly ${Math.max(1, Math.round(p * 100))}%`;
 function home() {
   const H = new Date().getHours(), runs = S.runs.slice(0, 3), wait = S.routines.filter(r => S.chats.find(c => c.id === r.chat)?.pending), learn = E.allTools().map(t => [t, E.lessonsOf(t.id).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 3), open = E.open().length, broke = S.routines.filter(r => r.error);
-  return `<div class="home"><div id="area"><div class="top"><img class="face" src="img/island-640.webp" alt=""><div><h1>Good ${H < 4 || H > 17 ? 'evening' : H < 12 ? 'morning' : 'afternoon'},</h1> <input id="name" type="text" maxlength="24" autocomplete="off" aria-label="Your name" placeholder="your name" value="${h(ls.get('name') ?? '')}"><p>This is your desk. Pick something up to use it${wide() ? ', or drag things where you like them' : ''}.</p></div></div>
+  return `<div class="home"><div id="area"><div class="top"><img class="face" src="img/island-640.webp" alt=""><div><h1>Good ${H < 4 || H > 17 ? 'evening' : H < 12 ? 'morning' : 'afternoon'},</h1> <input id="name" type="text" maxlength="24" autocomplete="off" aria-label="Your name" placeholder="your name" value="${h(ls.get('name') ?? '')}"><p>This is your desk. Pick something up to use it${wide() && matchMedia('(any-pointer:fine)').matches ? ', or drag things where you like them' : ''}.</p></div></div>
     <div class="objs">${THINGS.map(([k, sub], i) => `<a class="obj" style="--i:${i}" href="#${k}" draggable="false"><img src="img/desk/${k}.webp" alt="" draggable="false">${NAME(k)}<small>${sub()}</small></a>`).join('')}</div></div>
     <div class="wid"><section class="themes"><h2>Theme</h2><div>${Object.entries(THEMES).map(([k, [a, b]]) => `<button type="button" data-act="theme" data-v="${k}" aria-label="${NAME(k)}" aria-pressed="${k === theme()}"><i style="--a:${a};--b:${b}"></i></button>`).join('')}</div></section>
       <section><h2><label for="qk" style="all:unset">Ask the assistant</label></h2><form id="quick" data-form="quick">${area('qk', 'Write a polite reply to my landlord', 'required data-enter')}<button class="btn go">Ask</button></form></section>
@@ -186,7 +186,7 @@ let peek; async function recover() {
 let chiming = false; async function chime() {
   if (chiming) return; chiming = true;
   try {
-    await recover(); if (!AI.any()) return; if (!D.ai?.ok && D.ai?.code !== 'no_key') { D.ai = await AI.status(); chrome(); } if (AI.served() && !AI.seen()) return;
+    await recover(); if (!AI.any()) return; if (!D.ai?.ok && D.ai?.code !== 'no_key') { D.ai = await AI.status(); aiState(); } if (AI.served() && !AI.seen()) return;
     for (const { id } of S.routines.filter(x => x.on && x.next && x.next <= Date.now())) { if (!D.ai?.ok) return; await perform(id, true).catch(e => { if (!/another tab/.test(e.message)) toast(`${byId(S.routines, id)?.name ?? 'Routine'}: ${e.message}`); }); }
   } catch (e) { console.error(e); } finally { chiming = false; }
 }
@@ -259,7 +259,7 @@ async function sealNow(again) { if (D.seal) return; D.seal = 'Starting'; D.sealE
 /* ---------- Settings ---------- */
 /** The ways to use the AI, only when config.js has the address of our server. */
 function ways() {
-  const m = AI.mode(), H = AI.offers(), k = AI.known(), L = AI.left(), t = AI.holder(), a = ls.get('address'), tier = H?.holders === 'live' && H.tiers?.[0], use = x => m === x ? ' <span class="good">In use</span>' : '', usd = n => '$' + n.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+  const m = AI.mode(), H = AI.offers(), k = AI.known(), L = AI.left(), t = AI.holder(), a = ls.get('address'), tier = H?.holders === 'live' && H.tiers?.[0], use = x => m === x ? k.ok || x === 'key' ? ' <span class="good">In use</span>' : ` <span class="bad">${k.code === 'offline' ? 'Cannot be reached' : 'Not available now'}</span>` : '', usd = n => '$' + n.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
   const name = i => AI.MODELS[i]?.split(',')[0] ?? i, state = !k.ok ? h(k.message.replace('Add it in Settings', 'Add it below')) : `${L ? `${rough(L.part)} left today` : 'Nothing used yet today'}. New at 00:00 UTC.`;
   return `<ul class="list ways"><li><span><b>Free AI</b>${use('free')}<br><span class="small">${m === 'free' || m === '' ? state : 'For everyone, a set amount per day. New at 00:00 UTC.'}<br>No key and no account. ${H?.limits ? `${h(name(H.limits.models[0]))} answers. ` : ''}Your text goes through Leafmind's server to Anthropic.</span></span></li>
     ${tier ? `<li><span><b>Token holders</b>${use('holder')}<br><span class="small">${t ? `${state}<br>Signed in as ${h(short(t.address))} until ${when(t.expires_at)}, in this tab.` : `${usd(tier.allowance_usd)} of AI use a day for a wallet that has held ${h(Number(tier.min_tokens).toLocaleString('en'))} tokens${H.hold_hours ? ` for ${plural(H.hold_hours, 'hour')}` : ''}.${a ? '' : ' Connect your wallet below first.'}`}<br>Same way as the free AI. Signing in is a message, not a transaction. <a href="product/token.html">About the token</a></span></span>${t ? btn('signOut', 'Sign out', 'link') : a && m !== 'key' ? btn('signIn', 'Sign in', 'btn') : ''}</li>` : ''}
@@ -292,7 +292,9 @@ function chrome() {
 }
 /** Without a key: nothing while all is well, except where the text goes, until the first request. */
 const free = ai => ai && !ai.ok ? `${h(ai.message.replace(' Add it in Settings.', ''))} <a href="#settings">Open Settings</a>` : AI.seen() ? '' : `Free AI is on, no key needed. What you send goes through Leafmind's server to Anthropic. <a href="#settings">Your options</a>`;
-AI.on.tell = () => { if (AI.served()) D.ai = AI.known(); const c = $('#cost'), w = $('#ways'); if (c) draw(c, cost()); if (w) draw(w, ways()); chrome(); };
+/** Draws every place that shows the state of the AI, so that none of them stays behind. */
+const aiState = () => { const c = $('#cost'), w = $('#ways'); if (c) draw(c, cost()); if (w) draw(w, ways()); chrome(); };
+AI.on.tell = () => { if (AI.served()) D.ai = AI.known(); aiState(); };
 /** How to find the same control again after drawing. */
 const mark = a => a.id ? '#' + CSS.escape(a.id) : a.dataset.act ? `[data-act="${CSS.escape(a.dataset.act)}"]${a.dataset.v === undefined ? '' : `[data-v="${CSS.escape(a.dataset.v)}"]`}` : a.dataset.day ? `[data-day="${a.dataset.day}"]` : a.dataset.file ? `[data-file="${a.dataset.file}"]` : a.form?.dataset.form ? `[data-form="${a.form.dataset.form}"] .go` : null;
 const HOLD = 'input[type=password],#rem,#mok,#md'; // typed or chosen, but not kept in D.t

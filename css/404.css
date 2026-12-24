@@ -22,3 +22,5 @@ nav a:hover{background:#f1f6fc}nav .go{background:#d92d10;color:#fff;box-shadow:
 @keyframes hover{0%,100%{transform:translateY(-5px) rotate(-1deg)}50%{transform:translateY(7px) rotate(1.2deg)}}
 @media(max-width:520px){nav{grid-template-columns:1fr 1fr;display:grid}nav .go{grid-column:1/-1}nav a{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:901px){header,main{width:min(1240px,100% - 80px)}main{max-width:720px}}
+@media(min-width:901px) and (min-height:1200px){main{margin-top:15vh}.field{height:36vh}.land{padding-top:260px}}

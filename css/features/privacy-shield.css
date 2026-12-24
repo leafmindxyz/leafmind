@@ -6,3 +6,4 @@
 .back-in{border-top:1px solid var(--line)}.back-in .cols2{margin-top:18px}.back-in .act+.small{margin-top:8px}
 @media(min-width:901px){#rows{max-height:430px;overflow:auto}}
 @media(max-width:900px),(pointer:coarse){#preview{line-height:44px}.hit::after{content:"";position:absolute;inset:-8px 0}}
+@media(min-width:901px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.types .switch{line-height:1.3}#preview{min-height:300px}#preview>.small{display:block;line-height:1.55}}

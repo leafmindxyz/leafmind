@@ -12,3 +12,4 @@
 @media(max-width:620px){#no-key .tab{min-width:0;display:block}#no-key thead{display:none}#no-key tbody,#no-key tr{display:block}#no-key .tab tbody th,#no-key .tab td{display:block;width:auto;border:0;padding:6px 18px}#no-key tr{padding:14px 0;border-bottom:1px solid var(--line)}#no-key tr:last-child{border:0}#no-key td::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft)}}
 #run .shot img{aspect-ratio:2/1;object-fit:cover;object-position:0 0}
 @media(max-width:620px){#run .shot img{width:139.6%;max-width:none;margin-left:-39.6%;aspect-ratio:1800/650}#receipt .shot img{aspect-ratio:1106/858;object-fit:cover;object-position:0 0}}
+@media(min-width:901px){#add-key .shot,#judge .shot{max-width:none}}

@@ -17,3 +17,5 @@ figure img{border:1px solid #c9d4e2;background:#fff}figcaption{margin-top:10px}
 @media(max-width:900px){.map-in{grid-template-columns:minmax(0,1fr);gap:44px}.mine{padding:20px}.mine .now{min-height:0}.mine::after{left:28px;top:100%;margin:2px 0 0;width:0;height:44px;border-top:0;border-left:2px solid #b9c8d9}.to{padding-left:24px}.to::before{left:28px;margin-left:-26px;top:-2px}.to li::before{width:22px}.to::before{left:28px;margin-left:0;display:none}.to li::before{display:none}.to{padding-left:0}.to li::after{left:26px;top:-7px;margin:0}.look,.cage{grid-template-columns:minmax(0,1fr)}.look .btn{justify-self:start}.split.flip figure{order:0}}
 .rows p b{font-size:inherit;letter-spacing:0}
 @media(max-width:640px){.where{min-width:0}.where thead{display:none}.where tr,.where th[scope=row],.where td,.where td:nth-child(2){display:block;width:auto}.where tr{padding:16px 0;border-bottom:1px solid var(--line)}.where th,.where td{border:0;padding:0 0 10px}}
+@media(min-width:901px) and (max-width:1200px){.acts button{padding:0 11px;font-size:15px}.acts{gap:8px 7px}}
+@media(min-width:901px){.two-up{align-items:stretch}}

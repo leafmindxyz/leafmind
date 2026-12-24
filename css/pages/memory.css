@@ -5,3 +5,4 @@
 @media(max-width:900px){.lede,.hunt,.flow{grid-template-columns:minmax(0,1fr)}.found{border-left:0;border-top:1px solid var(--line);min-height:420px}.flow div,.flow div+div{padding:18px 0 24px}}
 @media(max-width:900px){.leave .note a{display:flex;align-items:center;min-height:44px}}
 @media(max-width:620px){.shot img{aspect-ratio:1106/1009;object-fit:cover;object-position:0 0}}
+@media(min-width:901px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)}}

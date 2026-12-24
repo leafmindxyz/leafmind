@@ -15,3 +15,4 @@
 @media(max-width:900px){.costs td a,.ask-page details a{display:inline-flex;align-items:center;min-height:44px}}
 .costs .tab th[scope=row],.costs .tab td:first-child{padding-left:0}@media(max-width:600px){.costs .tab th,.costs .tab td{padding-right:6px;font-size:15px;overflow-wrap:anywhere}.costs .tab{table-layout:fixed}.costs .tab tr>:first-child{width:25%}}
 @media(max-width:600px){.node b{white-space:normal}}
+@media(min-width:901px) and (max-width:1200px){.costs tbody th{white-space:nowrap}.batch{grid-template-columns:310px minmax(0,1fr);gap:24px}.node{padding-inline:7px}.lv{gap:0 8px}.node b{letter-spacing:-.01em}}
