@@ -169,7 +169,16 @@ A site can let everybody use the AI without a key, an account or a wallet. The s
 
 ## Token
 
-The Leafmind token on Base has one planned use: a wallet that holds enough of it gets a daily AI allowance, larger than the free one for everybody. It is optional, and nothing in the app is kept back for holders. The [token page](https://leafmind.xyz/product/token.html) shows whether the token exists and whether the allowance is open. If it shows no contract address, there is no token yet, and anything sold under this name is not ours.
+| | |
+|---|---|
+| Name | LeafMind |
+| Symbol | LMIND |
+| Network | Base (`8453`) |
+| Contract | [`0x293d7F2a9B9281ACb91f131a65c65da07Aa2cccc`](https://basescan.org/token/0x293d7F2a9B9281ACb91f131a65c65da07Aa2cccc) |
+
+The token has one use: once the holder allowance is open, a wallet that holds enough of it gets a daily AI allowance, larger than the free one for everybody. It is optional, and nothing in the app is kept back for holders. The [token page](https://leafmind.xyz/product/token.html) shows the minimum, the allowance and whether it is open.
+
+The address is the same in this file, on the website and on [X](https://x.com/leafmindxyz). A token with another address is not ours, whatever its name.
 
 ## Architecture
 
